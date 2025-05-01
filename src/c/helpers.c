@@ -22,7 +22,7 @@ void create_pasien(pasien pasien, String username, String password);
 // Lupa password
 String run_length_encoding(String username){
     String res;
-    res.data = malloc(username.length * 2 + 1);
+    res.data = malloc(username.length * 2 + 1); //kata chatgpt segini dah aman aowakowakoawk 
     int sum = 1;
     int j = 0;
     for (int i = 1; i <= username.length; i++){
