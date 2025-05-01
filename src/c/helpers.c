@@ -31,8 +31,8 @@ String run_length_encoding(String username){
         }
         else {
             if (sum > 1){
-                char digit = sum + '0';
-                res.data[j] = digit;
+                char digit = sum + '0'; // Ini baru bisa menangani kasus klo characternya berulang kurang dr 10 kali 
+                res.data[j] = digit; // jd klo misalnya AAAAAAAAAA dia bakal error, nanti mau gw ubah lagi
                 res.data[j+1] = username.data[i-1];
                 j += 2;
             }
