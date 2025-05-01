@@ -12,7 +12,15 @@ void load_config();
 
 void binarysearch_pasien();
 void mergesort_pasien();
-void to_lower();
+
+void to_lower(String str){
+    for (int i = 0; i < str.length; i++) {
+        char c = str.data[i];
+        if (c >= 'A' && c <= 'Z') { // Jika c itu huruf besar
+            str.data[i] = c + ('a' - 'A'); // Ubah jd huruf kecil
+        }
+    }
+}
 
 // Registrasi
 boolean validasi_syntax_password(String password); // syntax
