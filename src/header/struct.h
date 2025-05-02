@@ -4,18 +4,42 @@
 #define STRUCT_H
 
 #include "boolean.h"
-// String
+#include  "string.h"
+
+#define MAX_STRING 100
+#define MAX_READLINE 1024
+
+// data user
 typedef struct
 {
-    int length;
-    char* data;
-}String;
+    int id;
+    char username[MAX_STRING];
+    char password[MAX_STRING];
+    char role[MAX_STRING];
+    char riwayat_penyakit[MAX_STRING];
+
+    // Info medisnya
+    float suhu_tubuh;
+    int tekanan_darah_sistolik;
+    int tekanan_darah_diastolik;
+    int detak_jantung;
+    float saturasi_oksigen;
+    int kadar_gula_darah;
+    float berat_badan;
+    int tinggi_badan;
+    int kadar_kolesterol;
+    int kadar_kolesterol_ldl;
+    int trombosit;
+} user;
+
+
+
 
 // Manager
 typedef struct
 {
-    String username;
-    String password;
+    char username[MAX_STRING];
+    char password[MAX_STRING];
 }manager;
 
 // Obat
@@ -30,11 +54,11 @@ typedef struct
 typedef struct
 {
     int id;
-    String username;
-    String password;
-    String role;
-    String ruangan;
-    String riwayat_penyakit;
+    char username[MAX_STRING];
+    char password[MAX_STRING];
+    char role[MAX_STRING];
+    char ruangan[MAX_STRING];
+    char riwayat_penyakit[MAX_STRING];
 }dokter;
 
 
@@ -42,10 +66,10 @@ typedef struct
 typedef struct
 {
     int id;
-    String username;
-    String password;
-    String role;
-    String riwayat_penyakit;
+    char username[MAX_STRING];
+    char password[MAX_STRING];
+    char role[MAX_STRING];
+    char riwayat_penyakit[MAX_STRING];
 
     // Info medisnya
     float suhu_tubuh;
@@ -61,21 +85,21 @@ typedef struct
     int trombosit;
 
     // Penyakit sm obatnya
-    String nama_penyakit;
+    char nama_penyakit;
     obat* inventory; // simpan obat apa aja yg disuruh minum
     obat* perut; // obat yg udh dikonsum
     int status_obat; // 0 = blm habis, 1 = dh habis (mungkin bs dibuatin boolnya)
 
     // Antreannya
     int antrean; // urutan ke brp
-    String nama_dokter;
+    char nama_dokter[MAX_STRING];
 }pasien;
 
 // Ruangan
 typedef struct
 {
     int kapasitas;
-    String dokter;
+    char dokter[MAX_STRING];
     pasien* all;
     pasien* queue;
 }ruangan;
@@ -85,7 +109,7 @@ typedef struct
 typedef struct
 {
     int id;
-    String nama_penyakit;
+    char nama_penyakit;
 
     // range diagnosis
     float suhu_tubuh_min;
