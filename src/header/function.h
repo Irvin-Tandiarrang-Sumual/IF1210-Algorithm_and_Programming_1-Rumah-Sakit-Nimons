@@ -3,13 +3,13 @@
 
 #include "struct.h"
 
-int login(manager manager, pasien arr_dokter[], pasien arr_pasien[]);
+int login (manager manager, ListDokter dokter, ListPasien pasien);
 
-void register_pasien(pasien arr_pasien[]);
+void register_pasien(ListPasien* pasien);
 
 void logout(int status);
 
-void lupa_password(manager* manager, pasien arr_pasien[], dokter arr_dokter[]);
+void lupa_password(manager* manager, ListDokter* dokter, ListPasien* pasien);
 
 void menu_help(int status);
 
@@ -37,5 +37,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void exit(manager manager, dokter arr_dokter[], pasien arr_pasien[]);
+void exit(manager manager, ListDokter *dokter, ListPasien *pasien);
 #endif
