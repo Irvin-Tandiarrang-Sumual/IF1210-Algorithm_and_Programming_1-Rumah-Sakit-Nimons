@@ -25,6 +25,6 @@ void own_fscanf();
 void own_strtok();
 void own_sscanf();
 
-void saving_to_csv(manager manager, dokter arr_dokter[], pasien arr_pasien[]);
+void saving_to_csv(manager manager, ListDokter dokter, ListPasien pasien);
 
 #endif

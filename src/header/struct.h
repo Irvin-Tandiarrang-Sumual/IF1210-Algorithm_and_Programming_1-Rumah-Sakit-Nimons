@@ -5,12 +5,7 @@
 
 #include "boolean.h"
 
-// String
-typedef struct
-{
-    int length;
-    char* data;
-}String;
+// Hrsnya udh fix
 
 // Manager
 typedef struct
@@ -18,6 +13,29 @@ typedef struct
     String username;
     String password;
 }manager;
+
+typedef struct
+{
+    pasien *buffer;
+    int nEff;
+    int capacity; // ni tolong kabarin perlu atau ga
+}ListPasien;
+
+typedef struct
+{
+    dokter *buffer;
+    int nEff;
+    int capacity; // ni tolong kabarin perlu atau ga
+}ListDokter;
+
+// String
+typedef struct
+{
+    int length;
+    char* data;
+}String;
+
+// Msh adjust"
 
 // Dokter
 typedef struct
