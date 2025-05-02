@@ -4,8 +4,12 @@
 #define STRUCT_H
 
 #include "boolean.h"
-
-// Hrsnya udh fix
+// String
+typedef struct
+{
+    int length;
+    char* data;
+}String;
 
 // Manager
 typedef struct
@@ -14,28 +18,13 @@ typedef struct
     String password;
 }manager;
 
+// Obat
 typedef struct
 {
-    pasien *buffer;
-    int nEff;
-    int capacity; // ni tolong kabarin perlu atau ga
-}ListPasien;
-
-typedef struct
-{
-    dokter *buffer;
-    int nEff;
-    int capacity; // ni tolong kabarin perlu atau ga
-}ListDokter;
-
-// String
-typedef struct
-{
-    int length;
-    char* data;
-}String;
-
-// Msh adjust"
+    int obat_id;
+    int penyakit_id;
+    int urutan_minum; // ideal yg dari dokter
+}obat;
 
 // Dokter
 typedef struct
@@ -45,6 +34,7 @@ typedef struct
     String password;
     String role;
     String ruangan;
+    String riwayat_penyakit;
 }dokter;
 
 
@@ -120,13 +110,18 @@ typedef struct
     int trombosit_max;
 }penyakit;
 
-
-// Obat
 typedef struct
 {
-    int obat_id;
-    int penyakit_id;
-    int urutan_minum; // ideal yg dari dokter
-}obat;
+    pasien *buffer;
+    int nEff;
+    int capacity; // ni tolong kabarin perlu atau ga
+}ListPasien;
+
+typedef struct
+{
+    dokter *buffer;
+    int nEff;
+    int capacity; // ni tolong kabarin perlu atau ga
+}ListDokter;
 
 #endif
