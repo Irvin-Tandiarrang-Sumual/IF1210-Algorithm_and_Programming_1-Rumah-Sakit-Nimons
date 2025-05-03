@@ -6,13 +6,14 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
 {
     // FALSE -> Gagal untuk load file | True - > Berhasil untuk load file
     // Default buat 100 orang
-    dataUser.capacity = 100;
-    dataUser.buffer = malloc(users.nEff * sizeof(user));
-    dataUser.jumlah_manager = 1;
-    dataUser.jumlah_pasien = 0;
-    dataUser.jumlah_dokter = 0;
+    dataUser->capacity = 100;
+    dataUser->buffer = malloc(dataUser->capacity * sizeof(user));
+    dataUser->jumlah_manager = 1;
+    dataUser->jumlah_pasien = 0;
+    dataUser->jumlah_dokter = 0;
+    dataUser->nEff = 0;
 
-    FILE *file = fopen("user.csv", "r");
+    FILE *file = fopen(filename, "r");
     if (file == NULL)
     {
         return FALSE;
@@ -27,12 +28,12 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
     {
         char *token = strTokenize(buffer, ";");
         int spek = 0;
-        dataUser.neff = user_index + 1;
+        dataUser->nEff = user_index + 1;
 
         // Cek apakah full atau engga, kalo full reallocate memmory
-        if (dataUser.neff == dataUser.capacity)
+        if (dataUser->nEff == dataUser->capacity)
         {
-            if(!expandUserBuffer(dataUser));
+            if(!expandUserBuffer(dataUser))
             {
                 printf("Data User Telah Penuh\n");
                 break;
@@ -43,113 +44,113 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
         {
             if (spek == 0) // ID
             {
-                users.buffer[user_index].id = atoi(token);
+                dataUser->buffer[user_index].id = atoi(token);
                 // printf("%i\n", users.buffer[user_index].id);
             }
             else if (spek == 1) // Username
             {
-                setString(&users.buffer[user_index].username, token);
+                setString(&dataUser->buffer[user_index].username, token);
                 // printf("%s\n", users.buffer[user_index].username.data);
             }
             else if (spek == 2) // Password
             {
-                setString(&users.buffer[user_index].password, token);
+                setString(&dataUser->buffer[user_index].password, token);
                 // printf("%s\n", users.buffer[user_index].password.data);
             }
             else if (spek == 3) // Role
             {
-                setString(&users.buffer[user_index].role, token);
+                setString(&dataUser->buffer[user_index].role, token);
                 if (strcmp(token, "pasien") == 0)
                 {
-                    dataUser.jumlah_pasien += 1;
+                    dataUser->jumlah_pasien += 1;
                 }
                 else if (strcmp(token, "dokter") == 0)
                 {
-                    dataUser.jumlah_dokter += 1;
+                    dataUser->jumlah_dokter += 1;
                 }
                 // printf("%s\n", users.buffer[user_index].role.data);
             }
             else if (spek == 4) // Riwayat penyakit
             {
-                setString(&users.buffer[user_index].role, token);
+                setString(&dataUser->buffer[user_index].riwayat_penyakit, token);
                 // printf("%s\n", users.buffer[user_index].riwayat_penyakit.data);
             }
             else if (spek == 5) // Suhu tubuh
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].suhu_tubuh = strtof(token, NULL);
+                    dataUser->buffer[user_index].suhu_tubuh = strtof(token, NULL);
                 }
                 // printf("%.1f\n", users.buffer[user_index].suhu_tubuh);
             }
             else if (spek == 6) // Tekanan darah sistolik
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].tekanan_darah_sistolik = atoi(token);
+                    dataUser->buffer[user_index].tekanan_darah_sistolik = atoi(token);
                 }
             }
             else if (spek == 7) // Tekanan darah diastolik
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].tekanan_darah_diastolik = atoi(token);
+                    dataUser->buffer[user_index].tekanan_darah_diastolik = atoi(token);
                 }
             }
             else if (spek == 8) // Detak jantung
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].detak_jantung = atoi(token);
+                    dataUser->buffer[user_index].detak_jantung = atoi(token);
                 }
             }
             else if (spek == 9) // Saturasi oksigen
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].saturasi_oksigen = strtof(token, NULL);
+                    dataUser->buffer[user_index].saturasi_oksigen = strtof(token, NULL);
                 }
             }
             else if (spek == 10) // Kadar gula darah
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].kadar_gula_darah = atoi(token);
+                    dataUser->buffer[user_index].kadar_gula_darah = atoi(token);
                 }
             }
             else if (spek == 11) // Berat badan
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].berat_badan = strtof(token, NULL);
+                    dataUser->buffer[user_index].berat_badan = strtof(token, NULL);
                 }
             }
             else if (spek == 12) // Tinggi badan
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].tinggi_badan = atoi(token);
+                    dataUser->buffer[user_index].tinggi_badan = atoi(token);
                 }
             }
             else if (spek == 13) // Kadar kolesterol
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].kadar_kolesterol = atoi(token);
+                    dataUser->buffer[user_index].kadar_kolesterol = atoi(token);
                 }
             }
             else if (spek == 14) // Kadar kolesterol ldl
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].kadar_kolesterol_ldl = atoi(token);
+                    dataUser->buffer[user_index].kadar_kolesterol_ldl = atoi(token);
                 }
             }
             else if (spek == 15) // Trombosit
             {
-                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                if (strcmp(dataUser->buffer[user_index].role.data, "pasien") == 0)
                 {
-                    users.buffer[user_index].trombosit = atoi(token);
+                    dataUser->buffer[user_index].trombosit = atoi(token);
                 }
             }
             else // Not valid
