@@ -1,59 +1,270 @@
 #include "struct.h"
+#include <stdlib.h>
+#include <stdio.h>
 
-// Loader from a file
-void load_user();
-void load_penyakit();
-void load_obat();
-void load_obat_penyakit();
-void load_config();
+boolean loadDataUser(const char* filename, ListUser* dataUser)
+{
+    // FALSE -> Gagal untuk load file | True - > Berhasil untuk load file
+    // Default buat 100 orang
+    dataUser.capacity = 100;
+    dataUser.buffer = malloc(users.nEff * sizeof(user));
+    dataUser.jumlah_manager = 1;
+    dataUser.jumlah_pasien = 0;
+    dataUser.jumlah_dokter = 0;
 
-void binarysearch_pasien();
-void mergesort_pasien();
+    FILE *file = fopen("user.csv", "r");
+    if (file == NULL)
+    {
+        return FALSE;
+    }
 
-void to_lower(String str){
-    for (int i = 0; i < str.length; i++) {
-        char c = str.data[i];
-        if (c >= 'A' && c <= 'Z') { // Jika c itu huruf besar
-            str.data[i] = c + ('a' - 'A'); // Ubah jd huruf kecil
+    char buffer[512];
+    fgets(buffer, sizeof(buffer), file); // Skip header filenya
+
+    // Urutan user
+    int user_index = 0;
+    while (fgets(buffer, sizeof(buffer), file))
+    {
+        char *token = strTokenize(buffer, ";");
+        int spek = 0;
+        dataUser.neff = user_index + 1;
+
+        // Cek apakah full atau engga, kalo full reallocate memmory
+        if (dataUser.neff == dataUser.capacity)
+        {
+            if(!expandUserBuffer(dataUser));
+            {
+                printf("Data User Telah Penuh\n");
+                break;
+            }
         }
+
+        while (token != NULL)
+        {
+            if (spek == 0) // ID
+            {
+                users.buffer[user_index].id = atoi(token);
+                // printf("%i\n", users.buffer[user_index].id);
+            }
+            else if (spek == 1) // Username
+            {
+                setString(&users.buffer[user_index].username, token);
+                // printf("%s\n", users.buffer[user_index].username.data);
+            }
+            else if (spek == 2) // Password
+            {
+                setString(&users.buffer[user_index].password, token);
+                // printf("%s\n", users.buffer[user_index].password.data);
+            }
+            else if (spek == 3) // Role
+            {
+                setString(&users.buffer[user_index].role, token);
+                if (strcmp(token, "pasien") == 0)
+                {
+                    dataUser.jumlah_pasien += 1;
+                }
+                else if (strcmp(token, "dokter") == 0)
+                {
+                    dataUser.jumlah_dokter += 1;
+                }
+                // printf("%s\n", users.buffer[user_index].role.data);
+            }
+            else if (spek == 4) // Riwayat penyakit
+            {
+                setString(&users.buffer[user_index].role, token);
+                // printf("%s\n", users.buffer[user_index].riwayat_penyakit.data);
+            }
+            else if (spek == 5) // Suhu tubuh
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].suhu_tubuh = strtof(token, NULL);
+                }
+                // printf("%.1f\n", users.buffer[user_index].suhu_tubuh);
+            }
+            else if (spek == 6) // Tekanan darah sistolik
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].tekanan_darah_sistolik = atoi(token);
+                }
+            }
+            else if (spek == 7) // Tekanan darah diastolik
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].tekanan_darah_diastolik = atoi(token);
+                }
+            }
+            else if (spek == 8) // Detak jantung
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].detak_jantung = atoi(token);
+                }
+            }
+            else if (spek == 9) // Saturasi oksigen
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].saturasi_oksigen = strtof(token, NULL);
+                }
+            }
+            else if (spek == 10) // Kadar gula darah
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].kadar_gula_darah = atoi(token);
+                }
+            }
+            else if (spek == 11) // Berat badan
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].berat_badan = strtof(token, NULL);
+                }
+            }
+            else if (spek == 12) // Tinggi badan
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].tinggi_badan = atoi(token);
+                }
+            }
+            else if (spek == 13) // Kadar kolesterol
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].kadar_kolesterol = atoi(token);
+                }
+            }
+            else if (spek == 14) // Kadar kolesterol ldl
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].kadar_kolesterol_ldl = atoi(token);
+                }
+            }
+            else if (spek == 15) // Trombosit
+            {
+                if (strcmp(users.buffer[user_index].role.data, "pasien") == 0)
+                {
+                    users.buffer[user_index].trombosit = atoi(token);
+                }
+            }
+            else // Not valid
+            {
+                break;
+            }
+            spek++;
+            token = strTokenize(NULL, ";");
+        }
+        user_index++;
+    }
+    return TRUE;
+}
+
+boolean expandUserBuffer(ListUser* dataUser)
+{
+    dataUser -> capacity *= 2;
+    user* temp = realloc(dataUser->buffer, dataUser->capacity * sizeof(user));
+    if (temp == NULL)
+    {
+        return FALSE; // Failed to expand
+    }
+    dataUser->buffer = temp;
+    return TRUE; // Success
+}
+
+void setString(String* str, const char* token)
+{
+    // Kalo udah pernah di-set, kosongin dulu
+    if (str->data != NULL)
+    {
+        free(str->data);
+    }
+
+    str->length = strlen(token);
+    str->data = malloc((str->length + 1) * sizeof(char));
+    // Kalo berhasil malloc
+    if (str->data != NULL)
+    {
+        strcpy(str->data, token);
     }
 }
 
-// Registrasi
-boolean validasi_syntax_password(String password); // syntax
-boolean validasi_syntax_username(String username); // syntax
-void create_pasien(pasien pasien, String username, String password);
-
-// Lupa password
-String run_length_encoding(String username){
-    String res;
-    res.data = malloc(username.length * 2 + 1); //kata chatgpt segini dah aman aowakowakoawk 
-    int sum = 1;
-    int j = 0;
-    for (int i = 1; i <= username.length; i++){
-        if (i < username.length && username.data[i] == username.data[i-1]){
-            sum++;
-        }
-        else {
-            if (sum > 1){
-                char digit = sum + '0'; // Ini baru bisa menangani kasus klo characternya berulang kurang dr 10 kali 
-                res.data[j] = digit; // jd klo misalnya AAAAAAAAAA dia bakal error, nanti mau gw ubah lagi
-                res.data[j+1] = username.data[i-1];
-                j += 2;
-            }
-            else {
-                res.data[j] = username.data[i-1];
-                j++;
-            }
-            sum = 1;
-        }
+char* strTokenize(char* str, const char* pemisah)
+{
+    static char* buffer = NULL; // Inisialisasi string dengan NULL
+    if (str != NULL)
+    {
+        buffer = str;
     }
-    res.length = j;
-    res.data[j] = '\0';
-    return res;
-}
-void own_fscanf();
-void own_strtok();
-void own_sscanf();
 
-void saving_to_csv(manager manager, ListDokter dokter, ListPasien pasien);
+    if (buffer == NULL)
+    {
+        return NULL;
+    }
+
+    // Skip pemisah yg di awal
+    while (*buffer && strchr(pemisah, *buffer))
+    {
+        buffer++;
+    }
+
+    if (*buffer == '\0')
+    {
+        return NULL;
+    }
+
+    char* start = buffer;
+
+    // Find the next delimiter
+    while (*buffer && !strchr(pemisah, *buffer))
+    {
+        buffer++;
+    }
+
+    if (*buffer)
+    {
+        *buffer = '\0';
+        buffer++;
+    }
+    else
+    {
+        buffer = NULL;
+    }
+    return start;
+}
+
+void createUser(user* u)
+{
+    user new =
+    { // Default value
+        .id = 0,
+        .username = {0, NULL},
+        .password = {0, NULL},
+        .role = {0, NULL},
+        .riwayat_penyakit = {0, NULL},
+        .suhu_tubuh = 0.0f,
+        .tekanan_darah_sistolik = 0,
+        .tekanan_darah_diastolik = 0,
+        .detak_jantung = 0,
+        .saturasi_oksigen = 0.0f,
+        .kadar_gula_darah = 0,
+        .berat_badan = 0.0f,
+        .tinggi_badan = 0,
+        .kadar_kolesterol = 0,
+        .kadar_kolesterol_ldl = 0,
+        .trombosit = 0
+    };
+    *u = new;
+}
+
+void loadPenyakit(const char* filename, ListPenyakit* dataPenyakit);
+
+void loadObat(const char* filename, ListObat* dataObat);
+
+void loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+
+
