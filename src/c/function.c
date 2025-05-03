@@ -59,11 +59,41 @@ int Menentukan_Role(){
 
 void register_pasien(ListUser* DataUser)
 {
+    String username, password;
     // Minta input username
+    printf("Masukkan username: ");
+    scanf("%s", username.data);
     // Minta input password
+    printf("Masukkan password: ");
+    scanf("%s", password.data);
+    printf("\n");
     // Cek ada/ga di arr_pasien && cek syntax keduanya
-    // Create pasiennya
-    // Tambahin ke arr_pasien[]
+    int found = 0;
+    ListUser dataUser;
+    loadDataUser("user.csv", &dataUser);
+    char *cari = username.data;
+    for (int i = 0; i < dataUser.nEff; i++) {
+        if (strcmp(dataUser.buffer[i].username.data, cari) == 0) {
+            found = 1;
+            break;
+        }
+    }
+    if (found){
+        printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username.data);
+    }
+    else {
+        if (validasi_syntax_username(username) && validasi_syntax_password(password)){
+            // Create pasiennya
+            user pas;
+            createUser(&pas);
+            // Tambahin ke arr_pasien[]
+            char line[256];
+            sprintf(line, "0,%s,%s,pasien,0,0,0,0,0,0,0,0,0,0,0,0", username.data, password.data);
+            load_user(line, &pas);
+            
+            printf("Pasien %s berhasil ditambahkan!\n", username.data);
+        }
+    }
 }
 
 void logout (int status)
