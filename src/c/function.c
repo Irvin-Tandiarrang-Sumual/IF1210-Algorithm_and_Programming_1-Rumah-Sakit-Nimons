@@ -1,6 +1,6 @@
 #include "struct.h"
 #include "helpers.h"
-int login (manager manager, ListDokter dokter, ListPasien pasien)
+int login (ListUser DataUser)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
     // Minta input username
@@ -14,7 +14,7 @@ int login (manager manager, ListDokter dokter, ListPasien pasien)
             // return value sesuai role
 }
 
-void register_pasien(ListPasien* pasien)
+void register_pasien(ListUser* DataUser)
 {
     // Minta input username
     // Minta input password
@@ -29,7 +29,7 @@ void logout (int status)
     // Kalo ga 0, ga bs logout
 }
 
-void lupa_password(manager* manager, ListDokter* dokter, ListPasien* pasien)
+void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
     // kalo salah kasih pesan peringatan
@@ -74,7 +74,7 @@ void minum_obat();
 
 void minum_penawar();
 
-void exit(manager manager, ListDokter *dokter, ListPasien *pasien)
+void exit(ListUser* DataUser)
 {
     // Nanya mau save atau ga
     // kalo ga, lgsg keluar aja
