@@ -30,5 +30,10 @@ int compareInSensitive(String a, String b);
 void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascending, char* field);
 
 void mergeSortString(ListUser* DataUser, int left, int right, boolean ascending, char* field);
+
+boolean validateUsernameSyntax(String username);
+
+boolean validatePasswordSyntax(String password);
+
 #endif
 
