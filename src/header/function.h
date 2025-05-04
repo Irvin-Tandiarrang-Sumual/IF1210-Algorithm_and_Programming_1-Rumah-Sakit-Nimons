@@ -9,7 +9,7 @@ user* get_user_data(ListUser DataUser, const char *username);
 
 void register_pasien(ListUser* DataUser);
 
-void logout(int status);
+void logout(int *state, char *username);
 
 void lupa_password(ListUser* DataUser);
 

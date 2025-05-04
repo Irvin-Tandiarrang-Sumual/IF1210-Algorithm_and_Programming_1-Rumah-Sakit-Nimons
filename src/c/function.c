@@ -96,8 +96,17 @@ int Menentukan_Role(){
 //     }
 // }
 
-void logout (int status)
+void logout (int *state, char *username)
 {
+    if (*state == 0) {
+        printf("Logout gagal!\n");
+        printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
+    }
+    else {
+        printf("Sampai jumpa!\n");
+        *state = 0;
+        username[0] = '\0';
+    }
     // status = 0 (false), = 1 (manager), = 2 (dokter), 3 (pasien)
     // Kalo ga 0, ga bs logout
 }
@@ -181,12 +190,14 @@ void master_menu(int status, ListUser DataUser){
         if (strcmp(command, "HELP") == 0){
             int len = DataUser.nEff;
             int i = 0;
-            menu_help(status, &username, DataUser);
+            menu_help(status, username, DataUser);
         } else if(strcmp(command, "EXIT") == 0){
             printf("Keluar dari program...\n");
             break;
         }  else if (strcmp(command, "LOGIN") == 0 && status == 0){
             login(DataUser, &status, username);
+        }  else if (strcmp(command, "LOGOUT") == 0) {
+            logout(&status, username);
         }
         else{
             printf("waduhh itu apa yaa?\n");
