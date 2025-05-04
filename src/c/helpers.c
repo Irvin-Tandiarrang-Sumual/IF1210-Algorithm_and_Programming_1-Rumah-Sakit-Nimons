@@ -1,4 +1,5 @@
-#include "struct.h"
+#include "../header/struct.h"
+#include "../header/helpers.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -14,8 +15,7 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
     dataUser->nEff = 0;
 
     FILE *file = fopen(filename, "r");
-    if (file == NULL)
-    {
+    if (file == NULL){
         return FALSE;
     }
 
@@ -24,17 +24,14 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
 
     // Urutan user
     int user_index = 0;
-    while (fgets(buffer, sizeof(buffer), file))
-    {
-        char *token = strTokenize(buffer, ";");
+    while (fgets(buffer, sizeof(buffer), file)){
+        char *token = strTokenize(buffer, ",");
         int spek = 0;
         dataUser->nEff = user_index + 1;
 
         // Cek apakah full atau engga, kalo full reallocate memmory
-        if (dataUser->nEff == dataUser->capacity)
-        {
-            if(!expandUserBuffer(dataUser))
-            {
+        if (dataUser->nEff == dataUser->capacity){
+            if(!expandUserBuffer(dataUser)){
                 printf("Data User Telah Penuh\n");
                 break;
             }
@@ -45,17 +42,17 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
             if (spek == 0) // ID
             {
                 dataUser->buffer[user_index].id = atoi(token);
-                // printf("%i\n", users.buffer[user_index].id);
+                // printf("%i\n", dataUser->buffer[user_index].id);
             }
             else if (spek == 1) // Username
             {
                 setString(&dataUser->buffer[user_index].username, token);
-                // printf("%s\n", users.buffer[user_index].username.data);
+                // printf("%s\n", dataUser->buffer[user_index].username.data);
             }
             else if (spek == 2) // Password
             {
                 setString(&dataUser->buffer[user_index].password, token);
-                // printf("%s\n", users.buffer[user_index].password.data);
+                // printf("%s\n", dataUser->buffer[user_index].password.data);
             }
             else if (spek == 3) // Role
             {
@@ -68,12 +65,12 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
                 {
                     dataUser->jumlah_dokter += 1;
                 }
-                // printf("%s\n", users.buffer[user_index].role.data);
+                // printf("%s\n", dataUser->buffer[user_index].role.data);
             }
             else if (spek == 4) // Riwayat penyakit
             {
                 setString(&dataUser->buffer[user_index].riwayat_penyakit, token);
-                // printf("%s\n", users.buffer[user_index].riwayat_penyakit.data);
+                // printf("%s\n", dataUser->buffer[user_index].riwayat_penyakit.data);
             }
             else if (spek == 5) // Suhu tubuh
             {
@@ -158,15 +155,14 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
                 break;
             }
             spek++;
-            token = strTokenize(NULL, ";");
+            token = strTokenize(NULL, ",");
         }
         user_index++;
     }
     return TRUE;
 }
 
-boolean expandUserBuffer(ListUser* dataUser)
-{
+boolean expandUserBuffer(ListUser* dataUser){
     dataUser -> capacity *= 2;
     user* temp = realloc(dataUser->buffer, dataUser->capacity * sizeof(user));
     if (temp == NULL)
@@ -177,11 +173,9 @@ boolean expandUserBuffer(ListUser* dataUser)
     return TRUE; // Success
 }
 
-void setString(String* str, const char* token)
-{
+void setString(String* str, const char* token){
     // Kalo udah pernah di-set, kosongin dulu
-    if (str->data != NULL)
-    {
+    if (str->data != NULL){
         free(str->data);
     }
 
@@ -194,45 +188,37 @@ void setString(String* str, const char* token)
     }
 }
 
-char* strTokenize(char* str, const char* pemisah)
-{
+char* strTokenize(char* str, const char* pemisah){
     static char* buffer = NULL; // Inisialisasi string dengan NULL
-    if (str != NULL)
-    {
+    if (str != NULL){
         buffer = str;
     }
 
-    if (buffer == NULL)
-    {
+    if (buffer == NULL){
         return NULL;
     }
 
     // Skip pemisah yg di awal
-    while (*buffer && strchr(pemisah, *buffer))
-    {
+    while (*buffer && strchr(pemisah, *buffer)){
         buffer++;
     }
 
-    if (*buffer == '\0')
-    {
+    if (*buffer == '\0'){
         return NULL;
     }
 
     char* start = buffer;
 
     // Find the next delimiter
-    while (*buffer && !strchr(pemisah, *buffer))
-    {
+    while (*buffer && !strchr(pemisah, *buffer)){
         buffer++;
     }
 
-    if (*buffer)
-    {
+    if (*buffer){
         *buffer = '\0';
         buffer++;
     }
-    else
-    {
+    else{
         buffer = NULL;
     }
     return start;
