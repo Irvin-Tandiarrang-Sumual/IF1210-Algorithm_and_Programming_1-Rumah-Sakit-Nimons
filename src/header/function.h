@@ -3,15 +3,19 @@
 
 #include "struct.h"
 
-int login (ListUser DataUser);
+int login (ListUser DataUser, int *state, char *username);
+
+user* get_user_data(ListUser DataUser, const char *username);
 
 void register_pasien(ListUser* DataUser);
 
-void logout(int status);
+void logout(int *state, char *username);
 
 void lupa_password(ListUser* DataUser);
 
-void menu_help(int status);
+void menu_help(int status, const char *username, ListUser DataUser );
+
+void master_menu(int status, ListUser *DataUser);
 
 void denah_rumah_sakit ();
 
@@ -37,5 +41,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void exit(ListUser* DataUser);
+void exitprogram(ListUser* DataUser);
 #endif
