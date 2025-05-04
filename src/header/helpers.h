@@ -19,8 +19,16 @@ void loadObat(const char* filename, ListObat* dataObat);
 
 void loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
 
-void mergeID(ListUser* DataUser, int left, int mid, int right, boolean Ascending);
+void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending);
 
-void mergeSortID(ListUser* DataUser, int left, int right, boolean Ascending);
+void mergeSortID(ListUser* DataUser, int left, int right, boolean ascending);
+
+char toLower(char c);
+
+int compareInSensitive(String a, String b);
+
+void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascending, char* field);
+
+void mergeSortString(ListUser* DataUser, int left, int right, boolean ascending, char* field);
 #endif
 
