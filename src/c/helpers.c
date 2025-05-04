@@ -254,4 +254,74 @@ void loadObat(const char* filename, ListObat* dataObat);
 
 void loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
 
+void mergeID(ListUser* DataUser, int left, int mid, int right, boolean Ascending){
+    // Nentuin size masing-masing sublist
+    int leftSub = mid - left + 1;
+    int rightSub = right - mid;
+
+    // Mindahin dari list utama ke bagian kiri maupun kanan
+    user* leftUser = malloc (leftSub* sizeof(user));
+    user* rightUser = malloc (rightSub* sizeof(user));
+
+    for (int i = 0; i < leftSub; i++){
+        leftUser[i] = DataUser->buffer[left + i];
+    }
+
+    for (int i = 0; i < rightSub; i++){
+        rightUser[i] = DataUser->buffer[mid + 1 + i];
+    }
+
+    // Merge listnya kembali
+    int i = 0;
+    int j = 0;
+    int k = left;
+
+    // Masukkan balik ke list awal
+    while (i < leftSub && j < rightSub){
+        if (Ascending) {
+            if (leftUser[i].id <= rightUser[j].id){
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        } else{
+            if (leftUser[i].id >= rightUser[j].id) {
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        }
+        k++;
+    }
+
+    // Masukkan sisanya
+    while (i < leftSub){
+        DataUser->buffer[k] = leftUser[i];
+        i++;
+        k++;
+    }
+
+    while (j < rightSub){
+        DataUser->buffer[k] = rightUser[j];
+        j++;
+        k++;
+    }
+
+    free(leftUser);
+    free(rightUser);
+}
+
+void mergeSortID(ListUser* DataUser, int left, int right, boolean Ascending){
+    // Recursive
+    if (left < right){
+        int mid = (left + right) / 2;
+        mergeSortID(DataUser, left, mid, Ascending);
+        mergeSortID(DataUser, mid + 1, right, Ascending);
+        mergeID(DataUser, left, mid, right, Ascending);
+    }
+}
 
