@@ -9,6 +9,16 @@ int login(ListUser DataUser, int *state, char *username) {
     printf("Password: ");
     scanf("%s", password);
 
+    if (!validasiNama(user)) {
+        printf("Username hanya boleh huruf!\n");
+        *state = 0;
+        return 0;
+    }
+
+    for (int k = 0; user[k]; k++) {
+        user[k] = toLower(user[k]);
+    }
+
     int len = DataUser.nEff;
     int i = 0;
     while (i < len && strcmp(DataUser.buffer[i].username.data, user) != 0) {
@@ -196,6 +206,7 @@ void master_menu(int status, ListUser DataUser){
             break;
         }  else if (strcmp(command, "LOGIN") == 0 && status == 0){
             login(DataUser, &status, username);
+            continue;
         }  else if (strcmp(command, "LOGOUT") == 0) {
             logout(&status, username);
         }

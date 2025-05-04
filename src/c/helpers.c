@@ -440,3 +440,45 @@ void mergeSortString(ListUser* DataUser, int left, int right, boolean ascending,
         mergeString(DataUser, left, mid, right, ascending, field);
     }
 }
+
+boolean cekUsername(const ListUser *L, const char *username) {
+    if (!validasiNama(username)) {
+        return FALSE;
+    }
+
+    char inpLower[MAX_STRING];
+    int len = strlen(username);
+    for (int i = 0; i < len; i++) {
+        inpLower[i] = toLower(username[i]);
+    }
+    inpLower[len] = '\0';
+
+    for (int j = 0; j < L->nEff; j++) {
+        const char *orig = L->buffer[j].username.data;
+        int origLen = strlen(orig);
+
+        char storedLower[MAX_STRING];
+        for (int k = 0; k < origLen; k++) {
+            storedLower[k] = toLower(orig[k]);
+        }
+        storedLower[origLen] = '\0';
+
+        if (strcmp(inpLower, storedLower) == 0) {
+            return TRUE; 
+        }
+    }
+
+    return FALSE; 
+}
+
+boolean validasiNama(const char *s) {
+    int i = 0;
+    while (s[i] != '\0') {
+        char c = s[i];
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))) {
+            return FALSE;
+        }
+        i++;
+    }
+    return TRUE;
+}
