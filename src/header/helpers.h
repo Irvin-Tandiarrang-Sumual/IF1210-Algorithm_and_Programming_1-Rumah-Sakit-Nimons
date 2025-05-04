@@ -18,5 +18,9 @@ void loadPenyakit(const char* filename, ListPenyakit* dataPenyakit);
 void loadObat(const char* filename, ListObat* dataObat);
 
 void loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+
+void mergeID(ListUser* DataUser, int left, int mid, int right, boolean Ascending);
+
+void mergeSortID(ListUser* DataUser, int left, int right, boolean Ascending);
 #endif
 
