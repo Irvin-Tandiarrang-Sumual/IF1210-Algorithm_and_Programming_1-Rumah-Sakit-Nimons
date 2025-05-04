@@ -35,5 +35,6 @@ boolean validateUsernameSyntax(String username);
 
 boolean validatePasswordSyntax(String password);
 
+String runLengthEncoding(String word);
 #endif
 
