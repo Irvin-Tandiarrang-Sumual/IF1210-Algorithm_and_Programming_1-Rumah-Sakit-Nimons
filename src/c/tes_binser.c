@@ -35,53 +35,144 @@ typedef struct
     int trombosit;
 } user;
 
-
-int strcmpIgCase(const String *str1, const String *str2) {
-    const char* s1 = str1->data;
-    const char* s2 = str2->data;
-    while (*s1 && *s2) {
-        char c1 = *s1;
-        char c2 = *s2;
-        if (c1 >= 'A' && c1 <= 'Z'){
-            c1 += 32; 
+void to_lower(String str){
+    for (int i = 0; i < str.length; i++) {
+        char c = str.data[i];
+        if (c >= 'A' && c <= 'Z') { // Jika c itu huruf besar
+            str.data[i] = c + ('a' - 'A'); // Ubah jd huruf kecil
         }
-        if (c2 >= 'A' && c2 <= 'Z'){
-            c2 += 32;
-        }  
-        if (c1 != c2) return c1 - c2;
-        s1++;
-        s2++;
     }
-    return *s1 - *s2;  // jika satu string lebih panjang dr yang lain
 }
 
-bool binarysearch_pasien(user arr[], int size, const String *target){
+
+// Binser buat int field
+typedef int (*IntFieldGetter)(const user*);
+
+int get_id(const user* u) {
+    return u->id;
+}
+
+bool binary_search_int_field(
+    user arr[], 
+    int size, 
+    int target,
+    IntFieldGetter get_field
+) {
     int left = 0;
     int right = size - 1;
+
     while (left <= right) {
         int mid = left + (right - left) / 2;
-        int cmp = strcmpIgCase(target, &arr[mid].username);
-        if (cmp == 0){
-            return TRUE; 
-        } else if (cmp < 0) {
-            right = mid - 1;
-        } else {
-            left = mid + 1;
-        }
+        int value = get_field(&arr[mid]);
+        if (target == value) return TRUE;
+        else if (target < value) right = mid - 1;
+        else left = mid + 1;
     }
-    return FALSE; //kasus gak ketemu
+
+    return FALSE;
+}
+
+
+
+// Function Binary Search buat String field
+typedef String* (*StringFieldGetter)(const user*);
+
+String* get_username(const user* user) {
+    return (String*)&user->username;  
+}
+
+String* get_penyakit(const user* user) {
+    return (String*)&user->riwayat_penyakit;
+}
+
+bool string_binary_search_field(
+    user arr[], 
+    int size, 
+    const String* target,
+    StringFieldGetter get_field
+) {
+    int left = 0;
+    int right = size - 1;
+
+    char target_buf[256]; //asumsi maks buffer
+    strncpy(target_buf, target->data, target->length);
+    target_buf[target->length] = '\0';
+    for (int i = 0; i < target->length; ++i)
+        if (target_buf[i] >= 'A' && target_buf[i] <= 'Z')
+            target_buf[i] += 'a' - 'A';
+
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        String* field = get_field(&arr[mid]);
+
+        //lower case
+        char field_buf[256];
+        strncpy(field_buf, field->data, field->length);
+        field_buf[field->length] = '\0';
+        for (int i = 0; i < field->length; ++i)
+            if (field_buf[i] >= 'A' && field_buf[i] <= 'Z')
+                field_buf[i] += 'a' - 'A';
+
+        int cmp = strcmp(target_buf, field_buf);
+        if (cmp == 0) return TRUE;
+        else if (cmp < 0) right = mid - 1;
+        else left = mid + 1;
+    }
+    return FALSE;
 }
 
 // Tester
 int main() {
-    user patients[] = {
-        {1, {5, "alice"}, {8, "pass123"}},  // Initialize other fields as needed
-        {2, {3, "bob"}, {8, "pass456"}},
-        {3, {7, "charlie"}, {8, "pass789"}}
+    // Initialize test data (sorted by username and penyakit)
+    user test_users[] = {
+        {1, {5, "alice"}, {8, "pass123"}, {4, "user"}, {8, "None"}},
+        {2, {3, "bob"}, {8, "pass456"}, {4, "user"}, {9, "Diabetes"}},
+        {3, {7, "charlie"}, {8, "pass789"}, {5, "admin"},{13, "Hypertension"}},
+        {4, {4, "dave"}, {8, "pass101"}, {4, "user"}, {6, "Asthma"}}
     };
-    int patientCount = sizeof(patients) / sizeof(patients[0]);
+    int user_count = sizeof(test_users) / sizeof(test_users[0]);
 
-    String target = {5, "bob"};  // Case-insensitive search
-    int index = binarysearch_pasien(patients, patientCount, &target);
-    printf("Found at index: %d\n", index);  // Output: 0 (for "alice")
+    // Test 1: Search by username (case-insensitive)
+    printf("=== Testing Username Search ===\n");
+    String search_username = {3, "BoB"};  // Mixed case
+    bool found_username = string_binary_search_field(
+        test_users, 
+        user_count, 
+        &search_username,
+        get_username
+    );
+    printf("Search for 'BoB': %s\n", found_username ? "FOUND" : "NOT FOUND");
+
+    // Test 2: Search non-existent username
+    String search_username2 = {5, "eve"};
+    bool found_username2 = string_binary_search_field(
+        test_users,
+        user_count,
+        &search_username2,
+        get_username
+    );
+    printf("Search for 'eve': %s\n", found_username2 ? "FOUND" : "NOT FOUND");
+
+    // Test 3: Search by penyakit (case-insensitive)
+    printf("\n=== Testing Penyakit Search ===\n");
+    String search_penyakit = {7, "DIABETES"};  // Uppercase
+    bool found_penyakit = string_binary_search_field(
+        test_users,
+        user_count,
+        &search_penyakit,
+        get_penyakit
+    );
+    printf("Search for 'DIABETES': %s\n", found_penyakit ? "FOUND" : "NOT FOUND");
+
+    // Test 4: Search non-existent penyakit
+    String search_penyakit2 = {6, "Cancer"};
+    bool found_penyakit2 = string_binary_search_field(
+        test_users,
+        user_count,
+        &search_penyakit2,
+        get_penyakit
+    );
+    printf("Search for 'Cancer': %s\n", found_penyakit2 ? "FOUND" : "NOT FOUND");
+
+    return 0;
 }
