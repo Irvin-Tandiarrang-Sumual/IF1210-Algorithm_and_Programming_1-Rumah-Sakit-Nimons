@@ -462,3 +462,56 @@ boolean validatePasswordSyntax(String password){
     }
     return TRUE;
 }
+
+String runLengthEncoding(String word){
+    if (word.length == 0) {
+        String empty = {0, NULL};
+        return empty;
+    }
+    // Maksimal 2 digit
+    String temp;
+    temp.data = malloc(((word.length * 3) + 1) * sizeof(char));
+
+    int enIdx = 0;
+    int count = 1;
+    for (int i = 1; i < word.length; i++){
+        // Hitung kalo ketemu huruf yang sama
+        if (word.data[i - 1] == word.data[i]){
+            count ++;
+        }
+        else{
+            // store resultnya dulu
+            if (count > 1){ // Case 2 digit
+                if (count >= 10){
+                    temp.data[enIdx] = (count / 10) + '0';
+                    enIdx ++;
+                }
+                temp.data[enIdx] = (count % 10) + '0';
+                enIdx++;
+            }
+            temp.data[enIdx] = word.data[i - 1];
+            enIdx++;
+            count = 1; // resetting
+        }
+    }
+    // Final char
+    if (count > 1){ // Case 2 digit
+        if (count >= 10){
+            temp.data[enIdx] = (count / 10) + '0';
+            enIdx ++;
+        }
+        temp.data[enIdx] = (count % 10) + '0';
+        enIdx++;
+    }
+    temp.data[enIdx] = word.data[word.length - 1];
+    enIdx ++;
+    temp.data[enIdx] = '\0';
+
+    // Copying to compress the size fitted perfectly
+    String encoded = {0, NULL};
+    setString(&encoded, temp.data);
+    free(temp.data);
+
+    // Free temp
+    return encoded;
+}
