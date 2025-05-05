@@ -248,11 +248,11 @@ void createUser(user* u)
     *u = new;
 }
 
-void loadPenyakit(const char* filename, ListPenyakit* dataPenyakit);
+boolean loadPenyakit(const char* filename, ListPenyakit* dataPenyakit);
 
-void loadObat(const char* filename, ListObat* dataObat);
+boolean loadObat(const char* filename, ListObat* dataObat);
 
-void loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
 
 void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending){
     // Nentuin size masing-masing sublist
@@ -380,7 +380,7 @@ void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascen
 
     // Masukkan balik ke list awal
     while (i < leftSub && j < rightSub){
-        // Cek dulu mau berdasarkan username atau role
+        // Cek dulu mau berdasarkan username atau role atau riwayat_penyakit
         String fromLeft;
         String fromRight;
         if (strcmp(field, "username") == 0){
@@ -389,6 +389,9 @@ void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascen
         } else if (strcmp(field, "role") == 0){
             fromLeft = leftUser[i].role;
             fromRight = rightUser[j].role;
+        } else if (strcmp(field, "riwayat_penyakit") == 0){
+            fromLeft = leftUser[i].riwayat_penyakit;
+            fromRight = rightUser[j].riwayat_penyakit;
         } else {
             return;
         }
