@@ -36,5 +36,9 @@ boolean validateUsernameSyntax(String username);
 boolean validatePasswordSyntax(String password);
 
 String runLengthEncoding(String word);
+
+boolean binarySearchID(user* DataUser, int left, int right, int target);
+
+boolean binarySearchString(user* DataUser, int left, int right, String target, char* field);
 #endif
 
