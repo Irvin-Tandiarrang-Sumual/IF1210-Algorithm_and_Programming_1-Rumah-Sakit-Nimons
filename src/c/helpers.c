@@ -352,7 +352,8 @@ int compareInSensitive(String a, String b){
     }
     return a.length - b.length; // Salah satu tu awalan dari yg lain
     // < 0 -> a duluan
-    // >= 0 -> b duluan
+    // > 0 -> b duluan
+    // = 0 -> sama
 }
 
 void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascending, char* field){
@@ -514,4 +515,45 @@ String runLengthEncoding(String word){
 
     // Free temp
     return encoded;
+}
+
+boolean binarySearchID(user* DataUser, int left, int right, int target){
+    while (left <= right){
+        int mid = (left + right) / 2;
+        if (DataUser[mid].id == target){
+            return TRUE; // Found
+        } else if (DataUser[mid].id > target){
+            right = mid - 1; // Cari di sebelah kiri
+        } else {
+            left = mid + 1; // Cari di sebelah kanan
+        }
+     }
+     return FALSE;
+}
+
+boolean binarySearchString(user* DataUser, int left, int right, String target, char* field){
+    while (left <= right){
+        int mid = (left + right) / 2;
+
+        int compareResult = 0;
+
+        // Compare sesuai field
+        if (strcmp(field, "username") == 0){
+            compareResult = compareInSensitive(DataUser[mid].username, target);
+            } else if (strcmp(field, "riwayat_penyakit") == 0) {
+                compareResult = compareInSensitive(DataUser[mid].riwayat_penyakit, target);
+            }
+
+        // Nentuin apakah ketemu atau ga
+        if (compareResult == 0){
+            return TRUE;
+        } else if(compareResult < 0){
+            // Cari di sebelah kiri
+            right = mid - 1;
+        } else {
+            // Cari di sebelah kanan
+            left = mid + 1;
+        }
+    }
+    return FALSE;
 }
