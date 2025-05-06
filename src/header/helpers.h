@@ -65,5 +65,8 @@ boolean binarySearchID(user* DataUser, int left, int right, int target);
 
 boolean binarySearchString(user* DataUser, int left, int right, String target, char* field);
 /* Melakukan binarysearch berdasarkan username ataupun riwayat penyakit*/
+
+int randomIDGenerator(ListUser* DataUser);
+/* Mengembalikan angka random 7 digit sebagai id*/
 #endif
 
