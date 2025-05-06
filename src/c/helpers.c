@@ -561,6 +561,19 @@ boolean binarySearchString(user* DataUser, int left, int right, String target, c
     return FALSE;
 }
 
+int randomIDGenerator(ListUser* DataUser){
+    // Sort dulu
+    mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
+    /*Menghasilkan ID random yang belum terdaftar*/
+    int min = 1000000;
+    int max = 9999999;
+    int random;
+    do{
+        random = min + rand() % (max - min + 1);
+    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random)));
+    return random;
+}
+
 void readString(String* str) {
     char buffer[256]; // Buffer sementara untuk menampung input dari pengguna
 
