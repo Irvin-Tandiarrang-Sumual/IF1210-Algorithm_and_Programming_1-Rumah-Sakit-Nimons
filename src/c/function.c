@@ -1,17 +1,46 @@
 #include "struct.h"
 #include "helpers.h"
-int login (ListUser DataUser)
+void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
     // Minta input username
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn); // Buat prevent overflow
+
     // Minta input password
+    char pw[512];
+    printf("Password: ");
+    scanf("%511s", pw); // Buat prevent overflow
+
+    String usrname,  pword;
+    setString(&usrname, usn);
+    setString(&pword, pw);
+
+    // Indeks login
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
 
     // Cek username
-    // Kalo gagal lgsg return 0
-    // Kalo berhasil cek dulu password
-        // kalo gagal lgsg return 0
-        // kalo berhasil cek cek rolenya
-            // return value sesuai role
+    // Cek sudah terdaftar atau belum
+    *idPengakses = -1; // Default (gagal)
+    *state = 0; // Default (gagal)
+    if (idx == -1){
+        // Belum terdaftar
+        printf("Pengguna dengan nama %s belum terdaftar.\n", usrname.data);
+    } else {
+        // Sudah terdaftar
+        // Cek passwordnya
+        if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0){
+            // Password valid
+            printf("%s Berhasil login.\n", usrname.data);
+            *idPengakses = DataUser->buffer[idx].id;
+            *state = cekRole(DataUser, idx);
+        } else {
+            // Password ga valid
+            printf("Password salah! Silahkan login ulang.\n");
+        }
+    }
 }
 
 void register_pasien(ListUser* DataUser){
