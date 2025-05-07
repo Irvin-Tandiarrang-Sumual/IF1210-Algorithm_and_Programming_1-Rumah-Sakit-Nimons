@@ -45,6 +45,36 @@ boolean expandUserBuffer(ListUser* dataUser){
     return TRUE; // Success
 }
 
+boolean expandObatBuffer(ListObat* dataObat){
+    dataObat->capacity *= 2;
+    obat* temp = realloc(dataObat->buffer, dataObat->capacity * sizeof(obat));
+    if (temp == NULL) {
+        return FALSE; // Failed to expand
+    }
+    dataObat->buffer = temp;
+    return TRUE; // Success
+}
+
+boolean expandObatPenyakitBuffer(ListObatPenyakit* dataObatPenyakit){
+    dataObatPenyakit->capacity *= 2;
+    obat_penyakit* temp = realloc(dataObatPenyakit->buffer, dataObatPenyakit->capacity * sizeof(obat_penyakit));
+    if (temp == NULL) {
+        return FALSE; // Failed to expand
+    }
+    dataObatPenyakit->buffer = temp;
+    return TRUE; // Success
+}
+
+boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
+    dataPenyakit->capacity *= 2;
+    penyakit* temp = realloc(dataPenyakit->buffer, dataPenyakit->capacity * sizeof(penyakit));
+    if (temp == NULL) {
+        return FALSE; // Failed to expand
+    }
+    dataPenyakit->buffer = temp;
+    return TRUE; // Success
+}
+
 void setString(String* str, const char* token){
     // Kalo udah pernah di-set, kosongin dulu
     if (str->data != NULL){
