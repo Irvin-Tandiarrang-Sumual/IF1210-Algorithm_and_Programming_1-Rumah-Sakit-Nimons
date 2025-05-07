@@ -573,3 +573,17 @@ int randomIDGenerator(ListUser* DataUser){
     } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != -1));
     return random;
 }
+
+int cekRole(ListUser* DataUser, int indeks){
+    // 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)
+    if(indeks > 0){
+        if (strcmp(DataUser->buffer[indeks].role.data, "manager") == 0){
+            return 1;
+        } else if (strcmp(DataUser->buffer[indeks].role.data, "dokter") == 0){
+            return 2;
+        } else if (strcmp(DataUser->buffer[indeks].role.data, "pasien") == 0){
+            return 3;
+        }
+    }
+    return 0;
+}
