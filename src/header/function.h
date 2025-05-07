@@ -3,7 +3,7 @@
 
 #include "struct.h"
 
-int login (ListUser DataUser);
+void login (ListUser* DataUser, int* state, int* idPengakses);
 
 void register_pasien(ListUser* DataUser);
 
