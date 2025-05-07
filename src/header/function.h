@@ -16,7 +16,7 @@ void logout (int* state, int* idPengakses);
 
 void lupa_password(ListUser* DataUser);
 
-void menu_help(int status);
+void menu_help(int status, char* name);
 
 void denah_rumah_sakit ();
 
@@ -42,5 +42,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void exit(ListUser* DataUser);
+void exitProgram(ListUser* DataUser);
 #endif
