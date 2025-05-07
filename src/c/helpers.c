@@ -520,21 +520,21 @@ String runLengthEncoding(String word){
     return encoded;
 }
 
-boolean binarySearchID(user* DataUser, int left, int right, int target){
+int binarySearchID(user* DataUser, int left, int right, int target){
     while (left <= right){
         int mid = (left + right) / 2;
         if (DataUser[mid].id == target){
-            return TRUE; // Found
+            return mid; // Found
         } else if (DataUser[mid].id > target){
             right = mid - 1; // Cari di sebelah kiri
         } else {
             left = mid + 1; // Cari di sebelah kanan
         }
      }
-     return FALSE;
+     return -1;
 }
 
-boolean binarySearchString(user* DataUser, int left, int right, String target, char* field){
+int binarySearchString(user* DataUser, int left, int right, String target, char* field){
     while (left <= right){
         int mid = (left + right) / 2;
 
@@ -549,7 +549,7 @@ boolean binarySearchString(user* DataUser, int left, int right, String target, c
 
         // Nentuin apakah ketemu atau ga
         if (compareResult == 0){
-            return TRUE;
+            return mid;
         } else if(compareResult < 0){
             // Cari di sebelah kiri
             right = mid - 1;
@@ -558,7 +558,7 @@ boolean binarySearchString(user* DataUser, int left, int right, String target, c
             left = mid + 1;
         }
     }
-    return FALSE;
+    return -1; // Not found
 }
 
 int randomIDGenerator(ListUser* DataUser){
@@ -570,7 +570,7 @@ int randomIDGenerator(ListUser* DataUser){
     int random;
     do{
         random = min + rand() % (max - min + 1);
-    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random)));
+    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != -1));
     return random;
 }
 
