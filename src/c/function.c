@@ -105,12 +105,51 @@ void logout (int* state, int* idPengakses)
 void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
-    // kalo salah kasih pesan peringatan
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn);
+    String usrname;
+    setString(&usrname, usn);
 
-    // kalo bener
-    // Minta input kode unik
-    // minta input password
+    // Cari dulu ada atau engga
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    if (found == -1){
+        printf("Username tidak terdaftar\n");
+        return;
+    }
+
+    // Kalo username sudah terdaftar, test kode unik
+    String kodeUnik = runLengthEncoding(usrname);
+    printf("Kode Unik: ");
+    char kodeInput[512];
+    scanf("%511s", kodeInput);
+    printf("\n");
+    if (strcmp(kodeUnik.data, kodeInput) != 0){
+        printf("Kode Unik Salah!\n");
+        return;
+    }
+
+    // Minta input password
+    char pw[512];
+    printf("Password baru: ");
+    scanf("%511s", pw); // Buat prevent overflow
+    printf("\n");
+    String pword;
+    setString(&pword, pw);
+    if (!(validatePasswordSyntax(pword))){
+        printf("Penggantian password gagal! Syntax password tidak valid.\n");
+        return;
+    }
+
     // ganti password di database
+    setString(&DataUser->buffer[found].password, pword.data);
+    printf("Password berhasil diganti: \n");
+
+    // dealokasi string yang sudah tidak dipakai
+    free (kodeUnik);
+    free (usrname);
+    free (pword);
 }
 
 void menu_help(int status, char* name){
