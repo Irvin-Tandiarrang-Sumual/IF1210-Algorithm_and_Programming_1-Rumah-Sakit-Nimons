@@ -7,7 +7,7 @@ void login (ListUser* DataUser, int* state, int* idPengakses);
 
 void register_pasien(ListUser* DataUser);
 
-void logout(int status);
+void logout (int* state, int* idPengakses);
 
 void lupa_password(ListUser* DataUser);
 
