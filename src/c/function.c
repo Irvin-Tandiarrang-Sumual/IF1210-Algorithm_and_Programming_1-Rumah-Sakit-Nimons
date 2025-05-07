@@ -20,6 +20,19 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     setString(&usrname, usn);
     setString(&pword, pw);
 
+    printf("ID  | Username  | Password  | Role     | Riwayat Penyakit\n");
+    printf("----|-----------|-----------|----------|-----------------\n");
+    for (int i = 0; i < DataUser->nEff; i++) {
+        const user* u = &DataUser->buffer[i];
+        printf("%-3d | %-9s | %-9s | %-8s | %s\n",
+               u->id,
+               u->username.data,
+               u->password.data ? u->password.data : "NULL",
+               u->role.data,
+               u->riwayat_penyakit.data);
+    }
+    printf("\n\n\n\n\n\n\n");
+    printf("SETELAH MERGE SORT\n\n");
     // Indeks login
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
@@ -28,6 +41,19 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     // Cek sudah terdaftar atau belum
     *idPengakses = -1; // Default (gagal)
     *state = 0; // Default (gagal)
+
+    printf("ID  | Username  | Password  | Role     | Riwayat Penyakit\n");
+    printf("----|-----------|-----------|----------|-----------------\n");
+    for (int i = 0; i < DataUser->nEff; i++) {
+        const user* u = &DataUser->buffer[i];
+        printf("%-3d | %-9s | %-9s | %-8s | %s\n",
+               u->id,
+               u->username.data,
+               u->password.data ? u->password.data : "NULL",
+               u->role.data,
+               u->riwayat_penyakit.data);
+    }
+
     if (idx == -1){
         // Belum terdaftar
         printf("Pengguna dengan nama %s belum terdaftar.\n", usrname.data);
