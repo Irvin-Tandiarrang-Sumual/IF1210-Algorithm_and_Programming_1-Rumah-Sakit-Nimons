@@ -319,3 +319,29 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
     fclose(file);
     return TRUE;
 }
+
+void savefile(ListUser *DataUser){
+    FILE *f = fopen("src/file/datafile/user.csv", "w");
+    for (int i = 0; i < DataUser->nEff; i++){
+        char line[256];
+        sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d", 
+            DataUser->buffer[i].id, 
+            DataUser->buffer[i].username.data, 
+            DataUser->buffer[i].password.data, 
+            DataUser->buffer[i].role.data,
+            DataUser->buffer[i].riwayat_penyakit.data, 
+            DataUser->buffer[i].suhu_tubuh, 
+            DataUser->buffer[i].tekanan_darah_sistolik, 
+            DataUser->buffer[i].tekanan_darah_diastolik, 
+            DataUser->buffer[i].detak_jantung,
+            DataUser->buffer[i].saturasi_oksigen,
+            DataUser->buffer[i].kadar_gula_darah,
+            DataUser->buffer[i].berat_badan,
+            DataUser->buffer[i].tinggi_badan,
+            DataUser->buffer[i].kadar_kolesterol,
+            DataUser->buffer[i].kadar_kolesterol_ldl,
+            DataUser->buffer[i].trombosit);
+        fprintf(f, "%s\n", line);
+    }
+    fclose(f);
+}
