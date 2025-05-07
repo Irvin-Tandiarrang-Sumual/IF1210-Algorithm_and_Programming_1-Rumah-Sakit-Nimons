@@ -1,5 +1,4 @@
-#include "struct.h"
-#include "helpers.h"
+#include "function.h"
 void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
