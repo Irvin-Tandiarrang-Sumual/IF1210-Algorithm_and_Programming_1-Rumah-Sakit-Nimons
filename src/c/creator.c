@@ -186,7 +186,7 @@ String runLengthEncoding(String word){
 
 int randomIDGenerator(ListUser* DataUser){
     // Sort dulu
-    mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
+    mergeSortID(DataUser, 0, DataUser->nEff - 1,FALSE);
     /*Menghasilkan ID random yang belum terdaftar*/
     int min = 1000000;
     int max = 9999999;
