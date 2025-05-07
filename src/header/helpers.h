@@ -60,11 +60,11 @@ username password terdiri hanya dari huruf kecil dan huruf besar */
 String runLengthEncoding(String word);
 /* Fungsi untuk melakukan run length encoding dan menghasilkan suatu kode unik*/
 
-boolean binarySearchID(user* DataUser, int left, int right, int target);
-/* Melakukan binarysearch berdasarkan id*/
+int binarySearchID(user* DataUser, int left, int right, int target);
+/* Melakukan binarysearch berdasarkan id, return -1 jika not found*/
 
-boolean binarySearchString(user* DataUser, int left, int right, String target, char* field);
-/* Melakukan binarysearch berdasarkan username ataupun riwayat penyakit*/
+int binarySearchString(user* DataUser, int left, int right, String target, char* field);
+/* Melakukan binarysearch berdasarkan username riwayat penyakit, return -1 jika not found*/
 
 int randomIDGenerator(ListUser* DataUser);
 /* Mengembalikan angka random 7 digit sebagai id*/
