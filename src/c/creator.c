@@ -205,3 +205,11 @@ int cekRole(ListUser* DataUser, int indeks){
     }
     return 0;
 }
+
+void freeString(String* str){
+    if (str != NULL && str -> data != NULL){
+        free(str->data);
+        str->data = NULL;
+        str->length = 0;
+    }
+}
