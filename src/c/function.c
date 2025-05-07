@@ -36,6 +36,7 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     printf("\n\n\n\n\n\n\n");
     printf("SETELAH MERGE SORT\n\n");
     // Indeks login
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
 
     // Cek username
@@ -102,7 +103,7 @@ void register_pasien(ListUser* DataUser){
     //     return;
     // }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
     // Cek sudah terdaftar atau belum
     if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
         // Sudah ada
