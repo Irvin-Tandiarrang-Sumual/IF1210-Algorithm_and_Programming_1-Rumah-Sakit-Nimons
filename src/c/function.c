@@ -43,8 +43,8 @@ void register_pasien(ListUser* DataUser){
 
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     // Cek sudah terdaftar atau belum
-    if (!(binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username"))){
-        // Not found
+    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
+        // Sudah ada
         printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
         return;
     }
