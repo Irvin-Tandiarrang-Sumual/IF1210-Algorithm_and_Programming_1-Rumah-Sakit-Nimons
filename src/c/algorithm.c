@@ -179,6 +179,7 @@ int binarySearchID(user* DataUser, int left, int right, int target){
 
 int binarySearchString(user* DataUser, int left, int right, String target, char* field){
     // Precondition : Ascending Array
+    // Precondition : Ascending Array
     while (left <= right){
         int mid = (left + right) / 2;
 
