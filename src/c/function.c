@@ -102,8 +102,7 @@ void register_pasien(ListUser* DataUser){
     //     return;
     // }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
     // Cek sudah terdaftar atau belum
     if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
         // Sudah ada
