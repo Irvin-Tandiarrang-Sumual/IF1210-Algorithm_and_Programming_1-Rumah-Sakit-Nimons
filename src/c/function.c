@@ -91,10 +91,16 @@ void register_pasien(ListUser* DataUser){
     printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
 }
 
-void logout (int status)
+void logout (int* state, int* idPengakses)
 {
-    // status = 0 (false), = 1 (manager), = 2 (dokter), 3 (pasien)
-    // Kalo ga 0, ga bs logout
+    if (*state == 0){
+        printf("Logout gagal!\n");
+        printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
+    } else {
+        printf("Sampai jumpa!\n");
+        *state = 0; // reset belum login
+        *idPengakses = -1; // belum login
+    }
 }
 
 void lupa_password(ListUser* DataUser)
