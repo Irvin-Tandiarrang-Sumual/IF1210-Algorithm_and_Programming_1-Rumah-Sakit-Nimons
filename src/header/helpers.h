@@ -68,5 +68,9 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
 
 int randomIDGenerator(ListUser* DataUser);
 /* Mengembalikan angka random 7 digit sebagai id*/
+
+int cekRole(ListUser* DataUser, int indeks);
+/* Mengembalikan role dalam bentuk angka,
+0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 #endif
 
