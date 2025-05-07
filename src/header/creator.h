@@ -16,6 +16,18 @@ boolean expandUserBuffer(ListUser* dataUser);
 /* Fungsi untuk melakukan pemindahan ListUser ke suatu List 
 yang berukuran lebih besar TRUE -> Sukses, FALSE -> Gagal */
 
+boolean expandObatBuffer(ListObat* dataObat);
+/* Expand listobat jika sudah penuh, mengembalikan true jika berhasil
+dan false jika gagal*/
+
+boolean expandObatPenyakitBuffer(ListObatPenyakit* dataObatPenyakit);
+/* Expand list obat penyakit jika sudah penuh, mengembalikan true jika berhasil
+dan false jika gagal*/
+
+boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
+/* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
+dan false jika gagal*/
+
 void setString(String* str, const char* token);
 /* Fungsi untuk membuat suatu String sesuai dengan token */
 
