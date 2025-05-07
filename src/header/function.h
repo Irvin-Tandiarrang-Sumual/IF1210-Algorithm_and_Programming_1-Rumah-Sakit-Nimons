@@ -1,7 +1,12 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 
+#include "algorithm.h"
+#include "creator.h"
+#include "file_handler.h"
 #include "struct.h"
+#include "validator.h"
+
 
 void login (ListUser* DataUser, int* state, int* idPengakses);
 
