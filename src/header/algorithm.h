@@ -1,0 +1,27 @@
+#ifndef ALGORITHM_H
+#define ALGORITHM_H
+
+#include "creator.h"
+#include "file_handler.h"
+#include "struct.h"
+#include "validator.h"
+
+void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending);
+/* Fungsi untuk melakukan merge berdasarkan ID */
+
+void mergeSortID(ListUser* DataUser, int left, int right, boolean ascending);
+/* Fungsi untuk melakukan merge sort berdasarkan ID */
+
+void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascending, char* field);
+/* Fungsi untuk melakukan merge berdasarkan string berdasarkan username, role, maupun riwayat penyakit */
+
+void mergeSortString(ListUser* DataUser, int left, int right, boolean ascending, char* field);
+/* Fungsi untuk melakukan merge berdasarkan string berdasarkan username, role, maupun riwayat penyakit */
+
+int binarySearchID(user* DataUser, int left, int right, int target);
+/* Melakukan binarysearch berdasarkan id, return -1 jika not found*/
+
+int binarySearchString(user* DataUser, int left, int right, String target, char* field);
+/* Melakukan binarysearch berdasarkan username riwayat penyakit, return -1 jika not found*/
+
+#endif

@@ -1,0 +1,20 @@
+#ifndef VALIDATOR_H
+#define VALIDATOR_H
+
+#include "algorithm.h"
+#include "creator.h"
+#include "file_handler.h"
+#include "struct.h"
+
+boolean validateUsernameSyntax(String username);
+/* Fungsi untuk memvalidasi syntax username
+username valid terdiri hanya dari huruf kecil dan huruf besar */
+
+boolean validatePasswordSyntax(String password);
+/* Fungsi untuk memvalidasi syntax username
+username password terdiri hanya dari huruf kecil dan huruf besar */
+
+int compareInSensitive(String a, String b);
+/* Fungsi untuk melakukan perbandingan String yang case-insensitive*/
+
+#endif
