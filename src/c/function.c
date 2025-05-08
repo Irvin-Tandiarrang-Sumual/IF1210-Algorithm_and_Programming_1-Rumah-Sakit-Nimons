@@ -85,60 +85,6 @@ void lupa_password(ListUser* DataUser)
     freeString(&kode_input);
     freeString(&kode_asli);
     freeString(&new_password);
-    // Meminta username dari user
-    printf("Username: ");
-    String username;
-    readString(&username);
-
-    // Inisialisasi pencarian user dengan username tersebut
-    boolean found = false;
-    int i = 0;
-
-    // Mencari username pada list user
-    while (i < DataUser->nEff && !found) {
-        if (isStringEqual(DataUser->buffer[i].username, username)) {
-            found = true; // Username ditemukan
-        } else {
-            i++; // Lanjut ke user berikutnya
-        }
-    }
-
-    // Jika tidak ditemukan, tampilkan pesan error dan keluar dari fungsi
-    if (!found) {
-        printf("Username tidak terdaftar!\n");
-        return;
-    }
-
-    // Jika ditemukan, lanjut minta kode unik dari user
-    printf("Kode Unik: ");
-    String kode_input;
-    readString(&kode_input);
-
-    // Generate kode unik asli menggunakan Run-Length Encoding dari username
-    String kode_asli = runLengthEncoding(username);
-
-    // Cek apakah kode yang dimasukkan user sesuai
-    if (!isStringEqual(kode_input, kode_asli)) {
-        printf("Kode unik salah!\n");
-        return;
-    }
-
-    // Jika kode unik benar, lanjutkan ke input password baru
-    printf("Halo %s %s, silakan daftarkan ulang password anda!\n",
-           DataUser->buffer[i].role.data, username.data);
-    printf("Password Baru: ");
-    String new_password;
-    readString(&new_password);
-
-    // Ganti password user di database
-    setString(&DataUser->buffer[i].password, new_password.data);
-    printf("\nPassword berhasil diubah!\n");
-
-    // Dealokasi string dinamis yang digunakan
-    freeString(&username);
-    freeString(&kode_input);
-    freeString(&kode_asli);
-    freeString(&new_password);
 }
 
 void menu_help (int status)
@@ -175,7 +121,6 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitprogram(ListUser* DataUser)
 void exitprogram(ListUser* DataUser)
 {
     char choice;
