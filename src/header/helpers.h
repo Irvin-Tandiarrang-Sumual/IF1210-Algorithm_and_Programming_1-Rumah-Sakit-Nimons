@@ -65,5 +65,16 @@ boolean binarySearchID(user* DataUser, int left, int right, int target);
 
 boolean binarySearchString(user* DataUser, int left, int right, String target, char* field);
 /* Melakukan binarysearch berdasarkan username ataupun riwayat penyakit*/
-#endif
 
+void readString(String* str);
+// Fungsi untuk membaca input string dari user (termasuk spasi) dan menyimpannya ke dalam struct String (dengan alokasi dinamis)
+
+void freeString(String* str);
+// Fungsi untuk menghapus atau membebaskan memori dari string yang sudah dialokasikan sebelumnya agar tidak terjadi memory leak
+
+boolean isStringEqual(String a, String b);
+// Fungsi untuk membandingkan apakah dua objek String memiliki isi yang sama (mengembalikan TRUE jika sama, FALSE jika tidak)
+
+void saveUserDataToCSV(ListUser* DataUser);
+// Fungsi untuk menyimpan data user ke file "user.csv"
+#endif
