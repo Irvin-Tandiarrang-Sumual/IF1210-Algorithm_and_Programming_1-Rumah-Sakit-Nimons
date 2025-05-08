@@ -283,6 +283,40 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
     return TRUE;
 }
 
+void saveFileUser(const char* filename, ListUser *DataUser){
+    FILE *file = fopen(filename, "w");
+
+    // Tulis header dulu (baris pertama)
+    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
+    fprintf(file, "tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
+    fprintf(file, "saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
+    fprintf(file, "kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
+
+    // Tulis data user dari baris ke-2
+    for (int i = 0; i < DataUser->nEff; i++){
+        char line[512];
+        sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d", 
+            DataUser->buffer[i].id, 
+            DataUser->buffer[i].username.data, 
+            DataUser->buffer[i].password.data, 
+            DataUser->buffer[i].role.data,
+            DataUser->buffer[i].riwayat_penyakit.data, 
+            DataUser->buffer[i].suhu_tubuh, 
+            DataUser->buffer[i].tekanan_darah_sistolik, 
+            DataUser->buffer[i].tekanan_darah_diastolik, 
+            DataUser->buffer[i].detak_jantung,
+            DataUser->buffer[i].saturasi_oksigen,
+            DataUser->buffer[i].kadar_gula_darah,
+            DataUser->buffer[i].berat_badan,
+            DataUser->buffer[i].tinggi_badan,
+            DataUser->buffer[i].kadar_kolesterol,
+            DataUser->buffer[i].kadar_kolesterol_ldl,
+            DataUser->buffer[i].trombosit);
+        fprintf(file, "%s\n", line);
+    }
+    fclose(file);
+}
+
 void savefile(ListUser *DataUser){
     FILE *f = fopen("src/file/datafile/user.csv", "w");
 
