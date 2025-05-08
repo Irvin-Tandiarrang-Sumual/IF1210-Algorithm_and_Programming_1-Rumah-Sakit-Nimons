@@ -560,3 +560,76 @@ boolean binarySearchString(user* DataUser, int left, int right, String target, c
     }
     return FALSE;
 }
+
+void readString(String* str) {
+    char buffer[256]; // Buffer sementara untuk menampung input dari pengguna
+
+    fgets(buffer, sizeof(buffer), stdin); // Membaca input termasuk spasi hingga newline
+
+    // Menghapus karakter newline (\n) jika ada
+    size_t len = strlen(buffer); // Hitung panjang string
+    if (len > 0 && buffer[len - 1] == '\n') {
+        buffer[len - 1] = '\0'; // Ganti newline dengan null terminator
+    }
+
+    setString(str, buffer); // Simpan hasil input ke variabel String (dengan malloc)
+}
+
+
+void freeString(String* str) {
+    if (str->data != NULL) {    // Cek apakah pointer data tidak kosong
+        free(str->data);        // Dealokasikan memori string
+        str->data = NULL;       // Set pointer ke NULL agar aman
+        str->length = 0;        // Reset panjang string jadi nol
+    }
+}
+
+
+boolean isStringEqual(String a, String b) {
+    if (a.length != b.length) return FALSE;      // Kalau panjang beda, pasti tidak sama
+    return strcmp(a.data, b.data) == 0;          // Bandingkan isi string, return TRUE jika sama
+}
+
+void save_user_data(ListUser* DataUser)
+{
+    // Membuka file user.csv di direktori yang sesuai untuk ditulisi (mode "w" akan menimpa file lama)
+    FILE *f = fopen("src/file/datafile/user.csv", "w");
+
+    // Jika file gagal dibuka, tampilkan pesan kesalahan dan keluar dari fungsi
+    if (f == NULL) {
+        printf("Gagal membuka file untuk menyimpan data.\n");
+        return;
+    }
+
+    // Melakukan iterasi terhadap seluruh elemen dalam buffer user
+    for (int i = 0; i < DataUser->nEff; i++) {
+        user u = DataUser->buffer[i]; // Mengambil user ke-i dari buffer
+
+        // Menuliskan data user ke dalam file dalam format CSV
+        fprintf(f, "%d,%s,%s,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",
+            u.id,                    // ID user
+            u.username.data,        // Username
+            u.password.data,        // Password
+            u.role.data,            // Role (misal: pasien, dokter, manajer)
+            u.kode_unik.data,       // Kode unik identifikasi user
+            u.health.tensi,         // Tekanan darah (tensi)
+            u.health.suhu,          // Suhu tubuh
+            u.health.nadi,          // Detak jantung
+            u.health.pernapasan,    // Frekuensi pernapasan
+            u.health.keseimbangan,  // Indikator keseimbangan tubuh
+            u.health.keluhan,       // Jumlah keluhan
+            u.health.respirasi,     // Kondisi sistem pernapasan
+            u.health.imun,          // Indeks imunitas
+            u.health.kulit,         // Kondisi kulit
+            u.health.pencernaan,    // Sistem pencernaan
+            u.health.mental,        // Kesehatan mental
+            u.health.fisik          // Kesehatan fisik
+        );
+    }
+
+    // Menutup file setelah semua data selesai ditulis
+    fclose(f);
+
+    // Memberi tahu user bahwa proses penyimpanan berhasil
+    printf("Data user berhasil disimpan ke file user.csv.\n");
+}
