@@ -37,5 +37,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void exit(ListUser* DataUser);
+void programexit(ListUser* DataUser);
 #endif
