@@ -219,18 +219,20 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitProgram(ListUser* DataUser)
-{
+void exitProgram(const char* fileUser, ListUser* DataUser){
+    // Nanya mau save atau ga
     char choice;
-    printf("Apakah Anda ingin menyimpan data sebelum keluar? (Y/N): ");
+    printf("Apakah Anda ingin menyimpan data sebelum keluar? (y/n): ");
     scanf(" %c", &choice);
-
-    if (choice == 'Y' || choice == 'y') {
-        save_user_data(DataUser); // Panggil fungsi helper untuk menyimpan user
+    // kalo iya save dulu
+    if (choice == 'Y' || choice == 'y'){
+        saveFileUser(fileUser, DataUser);
+        printf("Data berhasil disimpan.\n");
     } else {
         printf("Data tidak disimpan.\n");
     }
-
+    // Free pointer yang dipakai
+    freeListUser(DataUser);
+    
     printf("Keluar dari program...\n");
-    exitprogram(0);
 }
