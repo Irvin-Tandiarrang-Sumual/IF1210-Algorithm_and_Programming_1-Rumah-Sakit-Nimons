@@ -49,4 +49,7 @@ int cekRole(ListUser* DataUser, int indeks);
 
 void freeString(String* str);
 /* Membebaskan String agar tidak mengakibatkan memmory leak*/
+
+void freeListUser(ListUser* DataUser);
+/* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
 #endif
