@@ -324,11 +324,10 @@ void savefile(ListUser *DataUser){
     FILE *f = fopen("src/file/datafile/user.csv", "w");
 
     // Tulis header dulu (baris pertama)
-    printf("id,username,password,role,riwayat_penyakit,suhu_tubuh,");
-    printf("tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
-    printf("saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
-    printf("kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
-
+    fprintf(f, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
+    fprintf(f, "tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
+    fprintf(f, "saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
+    fprintf(f, "kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
 
     // Tulis data user dari baris ke-2
     for (int i = 0; i < DataUser->nEff; i++){

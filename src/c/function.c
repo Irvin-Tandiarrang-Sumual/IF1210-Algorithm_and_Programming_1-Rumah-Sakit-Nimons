@@ -32,6 +32,7 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
                u->role.data,
                u->riwayat_penyakit.data);
     }
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     printf("\n\n\n\n\n\n\n");
     printf("SETELAH MERGE SORT\n\n");
     // Indeks login
@@ -101,9 +102,9 @@ void register_pasien(ListUser* DataUser){
     //     return;
     // }
 
-    // mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    
     // Cek sudah terdaftar atau belum
-
     if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
         // Sudah ada
         printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
