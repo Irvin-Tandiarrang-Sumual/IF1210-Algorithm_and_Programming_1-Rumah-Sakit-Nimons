@@ -193,7 +193,7 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
         // Nentuin apakah ketemu atau ga
         if (compareResult == 0){
             return mid;
-        } else if(compareResult < 0){
+        } else if(compareResult > 0){
             // Cari di sebelah kiri
             right = mid - 1;
         } else {

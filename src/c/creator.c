@@ -75,6 +75,11 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     return TRUE; // Success
 }
 
+void createString(String* str) {
+    str->data = NULL;
+    str->length = 0;
+}
+
 void setString(String* str, const char* token){
     // Kalo udah pernah di-set, kosongin dulu
     if (str->data != NULL){

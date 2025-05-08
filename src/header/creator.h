@@ -28,6 +28,9 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
 /* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
+void createString(String* str);
+/* Fungsi deklarasi suatu String dengan str.data = NULL & str.length = 0 */
+
 void setString(String* str, const char* token);
 /* Fungsi untuk membuat suatu String sesuai dengan token */
 

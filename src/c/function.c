@@ -15,8 +15,9 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     printf("Password: ");
     scanf("%511s", pw); // Buat prevent overflow
 
-    String usrname = {NULL, 0};
-    String pword = {NULL, 0};
+    String usrname, pword;
+    createString(&usrname);
+    createString(&pword);
     setString(&usrname, usn);
     setString(&pword, pw);
 
@@ -34,7 +35,6 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     printf("\n\n\n\n\n\n\n");
     printf("SETELAH MERGE SORT\n\n");
     // Indeks login
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
 
     // Cek username
@@ -83,8 +83,9 @@ void register_pasien(ListUser* DataUser){
     printf("Password: ");
     scanf("%511s", pw); // Buat prevent overflow
 
-    String usrname = {NULL, 0};
-    String pword = {NULL, 0};
+    String usrname, pword;
+    createString(&usrname);
+    createString(&pword);
     setString(&usrname, usn);
     setString(&pword, pw);
 
@@ -100,7 +101,7 @@ void register_pasien(ListUser* DataUser){
     //     return;
     // }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    // mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
     // Cek sudah terdaftar atau belum
 
     if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
@@ -294,17 +295,28 @@ void master_menu(int status, ListUser* DataUser){
         if (scanf("%99s",command ) != 1){
             printf("Kayanya kamu kebingungan yaa?, coba tulis HELP\n");
         }
-        if (strcmp(command, "HELP") == 0){
+        else if (strcmp(command, "HELP") == 0){
             menu_help(status, username);
-        } else if(strcmp(command, "EXIT") == 0){
+        }
+        else if (strcmp(command, "EXIT") == 0){
             exitProgram(DataUser);
             break;
-        }  else if (strcmp(command, "LOGIN") == 0 && status == 0){
+        }
+        else if (strcmp(command, "LOGIN") == 0 && status == 0){
             login(DataUser, &status, &id);
         }
-        else if (strcmp(command, "REGISTER") == 0 && status == 0){
-            register_pasien(DataUser);
+        else if (strcmp(command, "LOGOUT") == 0){
+            logout(&status, &id);
         }
+        else if (strcmp(command, "REGISTER") == 0){
+            if (status == 0){
+                register_pasien(DataUser);
+            }
+            else {
+                printf("Kamu sudah login, silahkan logout telebih dahulu\n");
+            }
+        }
+
         else{
             printf("waduhh itu apa yaa?\n");
         }
