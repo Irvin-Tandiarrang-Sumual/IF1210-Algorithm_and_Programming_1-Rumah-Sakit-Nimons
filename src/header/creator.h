@@ -46,4 +46,6 @@ int randomIDGenerator(ListUser* DataUser);
 int cekRole(ListUser* DataUser, int indeks);
 /* Mengembalikan role dalam bentuk angka,
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
+
+void freeString(String* str);
 #endif

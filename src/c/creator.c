@@ -210,3 +210,22 @@ int cekRole(ListUser* DataUser, int indeks){
     }
     return 0;
 }
+
+void freeString(String* str){
+    if (str != NULL && str -> data != NULL){
+        free(str->data);
+        str->data = NULL;
+        str->length = 0;
+    }
+}
+
+void freeListUser(ListUser* DataUser){
+    for (int i = 0; i < DataUser->nEff; i++){
+        freeString(&DataUser->buffer[i].username);
+        freeString(&DataUser->buffer[i].password);
+        freeString(&DataUser->buffer[i].role);
+        freeString(&DataUser->buffer[i].riwayat_penyakit);
+    }
+    free(DataUser->buffer);
+    DataUser->buffer = NULL;
+}
