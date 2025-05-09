@@ -1,10 +1,8 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include "header/function.h"
 
-#include "function.h"
-void login(ListUser *DataUser, int *state, int *idPengakses)
+void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
     // Minta input username
@@ -37,7 +35,6 @@ void login(ListUser *DataUser, int *state, int *idPengakses)
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     printf("\n\n\n\n\n\n\n");
     // Indeks login
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
     
     // Cek username
@@ -57,41 +54,26 @@ void login(ListUser *DataUser, int *state, int *idPengakses)
                u->role.data,
                u->riwayat_penyakit.data);
     }
-    if (idx == -1) {
+
+    if (idx == -1){
         // Belum terdaftar
         printf("Pengguna dengan nama %s belum terdaftar.\n", usrname.data);
-    }
-    else {
+    } else {
         // Sudah terdaftar
         // Cek passwordnya
-        if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0) {
+        if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0){
             // Password valid
             printf("%s Berhasil login.\n", usrname.data);
             *idPengakses = DataUser->buffer[idx].id;
             *state = cekRole(DataUser, idx);
-        }
-        else {
+        } else {
             // Password ga valid
             printf("Password salah! Silahkan login ulang.\n");
         }
     }
 }
 
-user *get_user_data(ListUser DataUser, const char *username)
-{
-    for (int i = 0; i < DataUser.nEff; i++) {
-        if (strcmp(DataUser.buffer[i].username.data, username) == 0) {
-            return &DataUser.buffer[i];
-        }
-    }
-    return NULL;
-}
-// int Menentukan_Role(){
-
-// }
-
-void register_pasien(ListUser *DataUser)
-{
+void register_pasien(ListUser* DataUser){
     // Minta input username
     char usn[512];
     printf("Username: ");
@@ -109,20 +91,21 @@ void register_pasien(ListUser *DataUser)
     setString(&pword, pw);
 
     // Cekk syntax penulisan nama
-    if (!(validateUsernameSyntax(usrname))) {
-        printf("Registrasi gagal! Syntax username tidak valid.\n");
-        return;
-    }
+    // if (!(validateUsernameSyntax(usrname))){
+    //     printf("Registrasi gagal! Syntax username tidak valid.\n");
+    //     return;
+    // }
 
     // Cek syntax penulisan password
-    if (!(validatePasswordSyntax(pword))) {
-        printf("Registrasi gagal! Syntax password tidak valid.\n");
-        return;
-    }
+    // if (!(validatePasswordSyntax(pword))){
+    //     printf("Registrasi gagal! Syntax password tidak valid.\n");
+    //     return;
+    // }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    
     // Cek sudah terdaftar atau belum
-    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1) {
+    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
         // Sudah ada
         printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
         return;
@@ -141,47 +124,33 @@ void register_pasien(ListUser *DataUser)
     printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
 }
 
-void logout(int *state, int *idPengakses)
+void logout (int* state, int* idPengakses)
 {
-    if (*state == 0) {
+    if (*state == 0){
         printf("Logout gagal!\n");
         printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
-    }
-    else {
+    } else {
         printf("Sampai jumpa!\n");
-        *state = 0;        // reset belum login
+        *state = 0; // reset belum login
         *idPengakses = -1; // belum login
     }
 }
 
-<<<<<<< HEAD
 void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
     // kalo salah kasih pesan peringatan
-=======
-void lupa_password(ListUser *DataUser)
-{
-    // Cek username ada atau ga
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
     char usn[512];
     printf("Username: ");
     scanf("%511s", usn);
     String usrname;
-<<<<<<< HEAD
     createString(&usrname);
-=======
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
     setString(&usrname, usn);
 
     // Cari dulu ada atau engga
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-<<<<<<< HEAD
     if (found == -1){
-=======
-    if (found == -1) {
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
         printf("Username tidak terdaftar\n");
         return;
     }
@@ -192,11 +161,7 @@ void lupa_password(ListUser *DataUser)
     char kodeInput[512];
     scanf("%511s", kodeInput);
     printf("\n");
-<<<<<<< HEAD
     if (strcmp(kodeUnik.data, kodeInput) != 0){
-=======
-    if (strcmp(kodeUnik.data, kodeInput) != 0) {
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
         printf("Kode Unik Salah!\n");
         return;
     }
@@ -207,30 +172,21 @@ void lupa_password(ListUser *DataUser)
     scanf("%511s", pw); // Buat prevent overflow
     printf("\n");
     String pword;
-<<<<<<< HEAD
     createString(&pword);
     setString(&pword, pw);
     if (!(validatePasswordSyntax(pword))){
-=======
-    setString(&pword, pw);
-    if (!(validatePasswordSyntax(pword))) {
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
         printf("Penggantian password gagal! Syntax password tidak valid.\n");
         return;
     }
 
-<<<<<<< HEAD
     // kalo bener
     // Minta input kode unik
     // minta input password
-=======
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
     // ganti password di database
     setString(&DataUser->buffer[found].password, pword.data);
     printf("Password berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
-<<<<<<< HEAD
     freeString(&kodeUnik);
     freeString(&usrname);
     freeString(&pword);
@@ -238,52 +194,41 @@ void lupa_password(ListUser *DataUser)
 
 
 void menu_help(int status, char* name){
-=======
-    free(kodeUnik.data);
-    free(usrname.data);
-    free(pword.data);
-
-}
-
-void menu_help(int status, char *name)
-{
->>>>>>> ec53ecd687aa98fc3e4eabdb47e5dfa0a67030aa
     printf("=========== HELP ===========\n");
-    if (status == 0) {
+    if (status == 0 ){
         printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n");
         printf("    1. LOGIN: Masuk ke dalam akun yang sudah terdaftar\n");
         printf("    2. REGISTER: Membuat akun baru\n");
         printf("    3. EXIT: Keluar dari program\n");
-    }
-    else if (status >= 1 && status <= 3) {
-        switch (status) {
-            case 1:
-                printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
-                printf("    3. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
-                printf("    4. CARI_USER: Mencari user di suatu ruangan\n");
-                printf("    5. EXIT: Keluar dari Program\n");
-                break;
+    }else if( status >= 1 && status <= 3){
+        switch (status){
+        case 1:
+            printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+            printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+            printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
+            printf("    3. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
+            printf("    4. CARI_USER: Mencari user di suatu ruangan\n");
+            printf("    5. EXIT: Keluar dari Program\n");
+            break;
 
-            case 2:
-                printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
-                printf("    3. NGOBATIN: memberi obat kepada pasien secara terurut\n");
-                printf("    4. EXIT: Keluar dari Program\n");
-                break;
-            case 3:
-                printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
-                printf("    3. PULANGDOK: Menanyakan apakah boleh pulang\n");
-                printf("    4. ANTRIAN: Melihat antrean anda sekarang\n");
-                printf("    5. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
-                printf("    6. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
-                printf("    7. EXIT: Keluar dari Program\n");
-            default:
-                break;
+        case 2:
+            printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+            printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+            printf("    2. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
+            printf("    3. NGOBATIN: memberi obat kepada pasien secara terurut\n");
+            printf("    4. EXIT: Keluar dari Program\n");
+            break;
+        case 3:
+            printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+            printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+            printf("    2. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
+            printf("    3. PULANGDOK: Menanyakan apakah boleh pulang\n");
+            printf("    4. ANTRIAN: Melihat antrean anda sekarang\n");
+            printf("    5. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
+            printf("    6. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
+            printf("    7. EXIT: Keluar dari Program\n");
+        default:
+            break;
         }
     }
     printf("Footnote\n");
@@ -291,40 +236,7 @@ void menu_help(int status, char *name)
     printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
 }
 
-void master_menu(int status, ListUser *DataUser)
-{
-    String username;
-    printf("=======================================================\n");
-    printf("|\\ ._ _  _ ._  _     _   |\\/| _ _o _ _ |  |~) _ |_|\n");
-    printf("| \\| | |(_)| |(_)\\//(_|  |  |}_(_|(_(_||  |_)(_| _|\n");
-    printf("=======================================================\n");
-    printf("\n");
-    printf("Selamat datang di rumah sakit para nimons, kamu bisa mencoba untuk login terlebih dahulu:\n");
-    while (1) {
-        String command;
-        printf(">>> ");
-        fgets(command.data, 1024, stdin);
-        command.data[strcspn(command.data, "\r\n")] = '\0';
-        if (strcmp(command.data, "HELP") == 0) {
-            menu_help(status, username.data);
-        }
-        else if (strcmp(command.data, "EXIT") == 0) {
-            printf("Keluar dari program...\n");
-            break;
-        }
-        else if (strcmp(command.data, "LOGIN") == 0 && status == 0) {
-            login(DataUser, &status, username.data);
-        }
-        else if (strcmp(command.data, "REGISTER") == 0 && status == 0) {
-            register_pasien(DataUser);
-        }
-        else {
-            printf("waduhh itu apa yaa?\n");
-        }
-    }
-}
-
-void denah_rumah_sakit();
+void denah_rumah_sakit ();
 
 void lihat_user();
 
@@ -334,9 +246,9 @@ void lihat_antrean();
 
 void tambah_dokter();
 
-void diagnosis();
+void diagnosis ();
 
-void ngobatin();
+void ngobatin ();
 
 void aku_boleh_pulang_ga_dok();
 
@@ -348,24 +260,23 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitProgram(const char *fileUser, ListUser *DataUser)
+void exitProgram(ListUser* DataUser)
 {
-    // Nanya mau save atau ga
-    char choice;
-    printf("Apakah Anda ingin menyimpan data sebelum keluar? (y/n): ");
-    scanf(" %c", &choice);
-    // kalo iya save dulu
-    if (choice == 'Y' || choice == 'y') {
-        saveFileUser(fileUser, DataUser);
-        printf("Data berhasil disimpan.\n");
-    }
-    else {
-        printf("Data tidak disimpan.\n");
-    }
-    // Free pointer yang dipakai
-    freeListUser(DataUser);
+    
+    char choice; // Variabel untuk menyimpan pilihan user ('Y' atau 'N')
+    printf("Apakah Anda ingin menyimpan data sebelum keluar? (Y/N): "); // Menanyakan apakah data ingin disimpan
+    scanf(" %c", &choice); // Membaca satu karakter dari input, spasi sebelum %c agar mengabaikan whitespace
 
-    printf("Keluar dari program...\n");
+    // Mengecek apakah user memilih untuk menyimpan data
+    if (choice == 'Y' || choice == 'y') {
+        savefile(DataUser);
+        printf("Data berhasil disimpan ke file.\n"); // Konfirmasi ke user
+    } 
+    else {
+        printf("Data tidak disimpan.\n"); // User memilih tidak menyimpan
+    }
+
+    printf("Keluar dari program...\n"); // Notifikasi keluar
 }
 
 void master_menu(int status, ListUser* DataUser){
@@ -401,7 +312,7 @@ void master_menu(int status, ListUser* DataUser){
                 register_pasien(DataUser);
             }
             else {
-                printf("Kamu sudah login, silahkan logout telebih dahulu\n");
+                printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
             }
         }
 
