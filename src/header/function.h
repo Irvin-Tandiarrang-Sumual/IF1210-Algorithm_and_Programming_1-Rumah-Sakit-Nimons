@@ -46,5 +46,5 @@ void minum_penawar();
 
 void master_menu(int status, ListUser* DataUser);
 
-void exitProgram(const char* fileUser, ListUser* DataUser);
+void exitProgram(ListUser* DataUser);
 #endif

@@ -316,5 +316,68 @@ void savefile(ListUser *DataUser){
         fprintf(f, "%s\n", line);
     }
     fclose(f);
+}
 
+boolean loadFileConfig(const char* filename, Denah* rumahSakit){
+    FILE* file = fopen(filename, "r");
+    if (file == NULL){
+        return 0;
+    }
+    // Ambil input baris kolom
+    char size[16];
+
+    // Take first line
+    fgets(size, sizeof(size), file);
+    char* token = strtok(size, " \n");
+    rumahSakit->kolom = atoi(token); // kolom
+    token = strtok(NULL, " \n");
+    rumahSakit->baris = atoi(token); // baris
+    // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
+
+    int roomCount = rumahSakit->kolom * rumahSakit->baris;
+
+    // Take second line
+    fgets(size, sizeof(size), file);
+    token = strtok(size, "\n");
+    rumahSakit->kapasitas = atoi(token);
+    // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
+
+    // Siapin ruangan
+    rumahSakit->ruangan = malloc(roomCount * sizeof(Ruangan));
+    if (rumahSakit->ruangan == NULL){
+        return 3; // FAIL
+    }
+
+    // Ambil info untuk masing-masing ruangan
+    char buffer[512];
+    for (int i = 0; i < roomCount; i++){
+        fgets(buffer, sizeof(buffer), file); // Ambil 1 line
+        token = strTokenize(buffer, " \n"); // separated by " "
+        // Alokasi memori untuk pasienID
+        rumahSakit->ruangan[i].pasienID = malloc(rumahSakit->kapasitas * sizeof(int));
+        if (rumahSakit->ruangan[i].pasienID == NULL){
+            return 3; // FAIL
+        }
+        rumahSakit->ruangan[i].jumlahPasien = 0;
+
+        int spek = 0;
+
+
+        while(token != NULL){
+            // printf("%s ", token);
+            if(spek == 0){ // ID dokter
+                rumahSakit->ruangan[i].dokterID = atoi(token);
+            } else if (spek <= rumahSakit->kapasitas){ // ID pasien
+                rumahSakit->ruangan[i].pasienID[spek - 1] = atoi(token);
+                rumahSakit->ruangan[i].jumlahPasien++;
+            } else { // Ga valid
+                break;
+            }
+            spek ++;
+            token = strTokenize(NULL, " \n");
+        }
+        // printf("\n");
+    }
+    // Cek dulu isinya ** lanjut part 2
+    // Ambil info tentang obat
 }
