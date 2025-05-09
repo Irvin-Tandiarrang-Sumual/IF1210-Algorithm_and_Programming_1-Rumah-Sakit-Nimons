@@ -6,6 +6,7 @@
 #include "file_handler.h"
 #include "struct.h"
 #include "validator.h"
+#include <stdio.h>
 #include "boolean.h"
 
 
