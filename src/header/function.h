@@ -1,21 +1,22 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 
+#include "algorithm.h"
+#include "creator.h"
+#include "file_handler.h"
 #include "struct.h"
+#include "validator.h"
 
-int login (ListUser DataUser, int *state, char *username);
 
-user* get_user_data(ListUser DataUser, const char *username);
+void login (ListUser* DataUser, int* state, int* idPengakses);
 
 void register_pasien(ListUser* DataUser);
 
-void logout(int *state, char *username);
+void logout (int* state, int* idPengakses);
 
 void lupa_password(ListUser* DataUser);
 
-void menu_help(int status, const char *username, ListUser DataUser );
-
-void master_menu(int status, ListUser *DataUser);
+void menu_help(int status, char* name);
 
 void denah_rumah_sakit ();
 
@@ -41,5 +42,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitprogram(ListUser* DataUser);
+void exitProgram(ListUser* DataUser);
 #endif

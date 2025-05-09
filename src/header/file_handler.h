@@ -1,0 +1,24 @@
+#ifndef FILE_HANDLER_H
+#define FILE_HANDLER_H
+
+#include "algorithm.h"
+#include "creator.h"
+#include "struct.h"
+#include "validator.h"
+
+boolean loadDataUser(const char* filename, ListUser* dataUser);
+/* Fungsi untuk melakukan load data user dari file ke suatu List
+TRUE -> Sukses, FALSE -> Gagal */
+
+boolean loadPenyakit(const char* filename, ListPenyakit* dataPenyakit);
+/* Fungsi untuk melakukan load data penyakit dari file ke suatu List
+TRUE -> Sukses, FALSE -> Gagal */
+
+boolean loadObat(const char* filename, ListObat* dataObat);
+/* Fungsi untuk melakukan load data obat dari file ke suatu List
+TRUE -> Sukses, FALSE -> Gagal */
+
+boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+/* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
+TRUE -> Sukses, FALSE -> Gagal */
+#endif
