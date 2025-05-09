@@ -179,7 +179,6 @@ int binarySearchID(user* DataUser, int left, int right, int target){
 
 int binarySearchString(user* DataUser, int left, int right, String target, char* field){
     // Precondition : Ascending Array
-    // Precondition : Ascending Array
     while (left <= right){
         int mid = (left + right) / 2;
 
@@ -191,8 +190,7 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
             compareResult = compareInSensitive(target, DataUser[mid].username);
             } else if (strcmp(field, "riwayat_penyakit") == 0) {
                 compareResult = compareInSensitive(DataUser[mid].riwayat_penyakit, target);
-                compareResult = compareInSensitive(target, DataUser[mid].riwayat_penyakit);
-            }
+
 
         // Nentuin apakah ketemu atau ga
         if (compareResult == 0){

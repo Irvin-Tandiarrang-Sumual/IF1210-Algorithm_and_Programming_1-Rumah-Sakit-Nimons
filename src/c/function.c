@@ -1,8 +1,10 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "header/function.h"
 
-void login (ListUser* DataUser, int* state, int* idPengakses)
+#include "function.h"
+void login(ListUser *DataUser, int *state, int *idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
     // Minta input username
@@ -55,8 +57,7 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
                u->role.data,
                u->riwayat_penyakit.data);
     }
-
-    if (idx == -1){
+    if (idx == -1) {
         // Belum terdaftar
         printf("Pengguna dengan nama %s belum terdaftar.\n", usrname.data);
     }
@@ -108,10 +109,6 @@ void register_pasien(ListUser *DataUser)
     setString(&pword, pw);
 
     // Cekk syntax penulisan nama
-    // if (!(validateUsernameSyntax(usrname))){
-    //     printf("Registrasi gagal! Syntax username tidak valid.\n");
-    //     return;
-    // }
     if (!(validateUsernameSyntax(usrname))) {
         printf("Registrasi gagal! Syntax username tidak valid.\n");
         return;
@@ -205,6 +202,7 @@ void lupa_password(ListUser *DataUser)
     free(kodeUnik.data);
     free(usrname.data);
     free(pword.data);
+
 }
 
 void menu_help(int status, char *name)
@@ -309,23 +307,24 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitProgram(ListUser* DataUser)
+void exitProgram(const char *fileUser, ListUser *DataUser)
 {
-    
-    char choice; // Variabel untuk menyimpan pilihan user ('Y' atau 'N')
-    printf("Apakah Anda ingin menyimpan data sebelum keluar? (Y/N): "); // Menanyakan apakah data ingin disimpan
-    scanf(" %c", &choice); // Membaca satu karakter dari input, spasi sebelum %c agar mengabaikan whitespace
-
-    // Mengecek apakah user memilih untuk menyimpan data
+    // Nanya mau save atau ga
+    char choice;
+    printf("Apakah Anda ingin menyimpan data sebelum keluar? (y/n): ");
+    scanf(" %c", &choice);
+    // kalo iya save dulu
     if (choice == 'Y' || choice == 'y') {
-        savefile(DataUser);
-        printf("Data berhasil disimpan ke file.\n"); // Konfirmasi ke user
-    } 
-    else {
-        printf("Data tidak disimpan.\n"); // User memilih tidak menyimpan
+        saveFileUser(fileUser, DataUser);
+        printf("Data berhasil disimpan.\n");
     }
+    else {
+        printf("Data tidak disimpan.\n");
+    }
+    // Free pointer yang dipakai
+    freeListUser(DataUser);
 
-    printf("Keluar dari program...\n"); // Notifikasi keluar
+    printf("Keluar dari program...\n");
 }
 
 void master_menu(int status, ListUser* DataUser){

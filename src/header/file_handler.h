@@ -23,5 +23,4 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
 TRUE -> Sukses, FALSE -> Gagal */
 
 void savefile(ListUser *DataUser);
-
 #endif
