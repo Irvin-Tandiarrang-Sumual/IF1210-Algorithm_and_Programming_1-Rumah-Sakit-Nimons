@@ -186,7 +186,7 @@ String runLengthEncoding(String word){
 
 int randomIDGenerator(ListUser* DataUser){
     // Sort dulu
-    mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
+    mergeSortID(DataUser, 0, DataUser->nEff - 1,FALSE);
     /*Menghasilkan ID random yang belum terdaftar*/
     int min = 1000000;
     int max = 9999999;
@@ -209,13 +209,4 @@ int cekRole(ListUser* DataUser, int indeks){
         }
     }
     return 0;
-}
-
-
-void freeString(String* str){
-    if (str != NULL && str -> data != NULL){
-        free(str->data);
-        str->data = NULL;
-        str->length = 0;
-    }
 }

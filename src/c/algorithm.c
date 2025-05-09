@@ -188,6 +188,7 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
         if (strcmp(field, "username") == 0){
             compareResult = compareInSensitive(target, DataUser[mid].username);
             } else if (strcmp(field, "riwayat_penyakit") == 0) {
+                compareResult = compareInSensitive(DataUser[mid].riwayat_penyakit, target);
                 compareResult = compareInSensitive(target, DataUser[mid].riwayat_penyakit);
             }
 

@@ -6,6 +6,7 @@
 #include "file_handler.h"
 #include "struct.h"
 #include "validator.h"
+#include <stdio.h>
 #include "boolean.h"
 
 
@@ -43,7 +44,6 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitProgram(ListUser* DataUser);
-
 void master_menu(int status, ListUser* DataUser);
+void exitProgram(const char* fileUser, ListUser* DataUser);
 #endif
