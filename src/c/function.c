@@ -202,9 +202,9 @@ void lupa_password(ListUser *DataUser)
     printf("Password berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
-    free(kodeUnik);
-    free(usrname);
-    free(pword);
+    free(kodeUnik.data);
+    free(usrname.data);
+    free(pword.data);
 }
 
 void menu_help(int status, char *name)
@@ -264,10 +264,10 @@ void master_menu(int status, ListUser *DataUser)
     while (1) {
         String command;
         printf(">>> ");
-        fgets(command.data, MAX_STRING, stdin);
+        fgets(command.data, 1024, stdin);
         command.data[strcspn(command.data, "\r\n")] = '\0';
         if (strcmp(command.data, "HELP") == 0) {
-            menu_help(status, username.data, *DataUser);
+            menu_help(status, username.data);
         }
         else if (strcmp(command.data, "EXIT") == 0) {
             printf("Keluar dari program...\n");
