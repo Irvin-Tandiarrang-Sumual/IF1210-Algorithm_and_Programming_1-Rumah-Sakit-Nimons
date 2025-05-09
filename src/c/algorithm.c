@@ -186,17 +186,15 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
 
         // Compare sesuai field
         if (strcmp(field, "username") == 0){
-            compareResult = compareInSensitive(DataUser[mid].username, target);
             compareResult = compareInSensitive(target, DataUser[mid].username);
             } else if (strcmp(field, "riwayat_penyakit") == 0) {
-                compareResult = compareInSensitive(DataUser[mid].riwayat_penyakit, target);
                 compareResult = compareInSensitive(target, DataUser[mid].riwayat_penyakit);
             }
 
         // Nentuin apakah ketemu atau ga
         if (compareResult == 0){
             return mid;
-        } else if(compareResult > 0){
+        } else if(compareResult < 0){
             // Cari di sebelah kiri
             right = mid - 1;
         } else {

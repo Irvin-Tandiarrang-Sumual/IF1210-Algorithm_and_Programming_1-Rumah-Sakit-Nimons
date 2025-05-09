@@ -34,15 +34,15 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     }
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     printf("\n\n\n\n\n\n\n");
-    printf("SETELAH MERGE SORT\n\n");
     // Indeks login
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-
+    
     // Cek username
     // Cek sudah terdaftar atau belum
     *idPengakses = -1; // Default (gagal)
     *state = 0; // Default (gagal)
-
+    
+    printf("SETELAH MERGE SORT\n\n");
     printf("ID  | Username  | Password  | Role     | Riwayat Penyakit\n");
     printf("----|-----------|-----------|----------|-----------------\n");
     for (int i = 0; i < DataUser->nEff; i++) {
@@ -114,7 +114,7 @@ void register_pasien(ListUser* DataUser){
     // Create pasiennya
     user pasien;
     createUser(&pasien);
-    pasien.id = randomIDGenerator(DataUser);
+    pasien.id = DataUser->nEff + 1;
     pasien.username = usrname;
     pasien.password = pword;
 
@@ -136,63 +136,61 @@ void logout (int* state, int* idPengakses)
     }
 }
 
-// void lupa_password(ListUser* DataUser)
-// {
-//     // Meminta username dari user
-//     printf("Username: ");
-//     String username;
-//     readString(&username);
+void lupa_password(ListUser* DataUser)
+{
+    // Cek username ada atau ga
+    // kalo salah kasih pesan peringatan
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn);
+    String usrname;
+    createString(&usrname);
+    setString(&usrname, usn);
 
-//     // Inisialisasi pencarian user dengan username tersebut
-//     boolean found = FALSE;
-//     int i = 0;
+    // Cari dulu ada atau engga
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    if (found == -1){
+        printf("Username tidak terdaftar\n");
+        return;
+    }
 
-//     // Mencari username pada list user
-//     while (i < DataUser->nEff && !found) {
-//         if (isStringEqual(DataUser->buffer[i].username, username)) {
-//             found = TRUE; // Username ditemukan
-//         } else {
-//             i++; // Lanjut ke user berikutnya
-//         }
-//     }
+    // Kalo username sudah terdaftar, test kode unik
+    String kodeUnik = runLengthEncoding(usrname);
+    printf("Kode Unik: ");
+    char kodeInput[512];
+    scanf("%511s", kodeInput);
+    printf("\n");
+    if (strcmp(kodeUnik.data, kodeInput) != 0){
+        printf("Kode Unik Salah!\n");
+        return;
+    }
 
-//     // Jika tidak ditemukan, tampilkan pesan error dan keluar dari fungsi
-//     if (!found) {
-//         printf("Username tidak terdaftar!\n");
-//         return;
-//     }
+    // Minta input password
+    char pw[512];
+    printf("Password baru: ");
+    scanf("%511s", pw); // Buat prevent overflow
+    printf("\n");
+    String pword;
+    createString(&pword);
+    setString(&pword, pw);
+    if (!(validatePasswordSyntax(pword))){
+        printf("Penggantian password gagal! Syntax password tidak valid.\n");
+        return;
+    }
 
-//     // Jika ditemukan, lanjut minta kode unik dari user
-//     printf("Kode Unik: ");
-//     String kode_input;
-//     readString(&kode_input);
+    // kalo bener
+    // Minta input kode unik
+    // minta input password
+    // ganti password di database
+    setString(&DataUser->buffer[found].password, pword.data);
+    printf("Password berhasil diganti: \n");
 
-//     // Generate kode unik asli menggunakan Run-Length Encoding dari username
-//     String kode_asli = runLengthEncoding(username);
-
-//     // Cek apakah kode yang dimasukkan user sesuai
-//     if (!isStringEqual(kode_input, kode_asli)) {
-//         printf("Kode unik salah!\n");
-//         return;
-//     }
-
-//     // Jika kode unik benar, lanjutkan ke input password baru
-//     printf("Halo %s %s, silakan daftarkan ulang password anda!\n",
-//            DataUser->buffer[i].role.data, username.data);
-//     printf("Password Baru: ");
-//     String new_password;
-//     readString(&new_password);
-
-//     // Ganti password user di database
-//     setString(&DataUser->buffer[i].password, new_password.data);
-//     printf("\nPassword berhasil diubah!\n");
-
-//     // Dealokasi string dinamis yang digunakan
-//     freeString(&username);
-//     freeString(&kode_input);
-//     freeString(&kode_asli);
-//     freeString(&new_password);
-// }
+    // dealokasi string yang sudah tidak dipakai
+    freeString(&kodeUnik);
+    freeString(&usrname);
+    freeString(&pword);
+}
 
 
 void menu_help(int status, char* name){
