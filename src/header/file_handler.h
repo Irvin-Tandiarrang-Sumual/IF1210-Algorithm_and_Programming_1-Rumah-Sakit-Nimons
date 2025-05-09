@@ -24,4 +24,8 @@ TRUE -> Sukses, FALSE -> Gagal */
 
 void saveFileUser(const char* filename, ListUser *DataUser);
 /* Melakukan penyimpanan data user terbaru ke csv file*/
+
+boolean loadFileConfig(const char* filename, Denah* rumahSakit);
+/* Fungsi untuk melakukan load data config ke masing-masing adt terkait
+TRUE -> Sukses, FALSE -> Gagal */
 #endif
