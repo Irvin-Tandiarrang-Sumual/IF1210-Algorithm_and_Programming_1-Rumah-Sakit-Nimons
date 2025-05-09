@@ -106,6 +106,18 @@ typedef struct
     int capacity;
 } ListObatPenyakit;
 
+typedef struct {
+    int dokterID;
+    int jumlahPasien;
+    int* pasienID;
+} Ruangan;
+
+typedef struct {
+    int kolom; // Panjang
+    int baris; // Lebar
+    int kapasitas;
+    Ruangan* ruangan;
+} Denah;
 // Ruangan
 // typedef struct
 // {

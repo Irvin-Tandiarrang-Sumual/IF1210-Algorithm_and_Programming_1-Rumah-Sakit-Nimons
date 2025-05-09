@@ -63,7 +63,15 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
         // Cek passwordnya
         if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0){
             // Password valid
-            printf("%s Berhasil login.\n", usrname.data);
+            if (strcmp(DataUser->buffer[idx].role.data, "pasien") == 0){
+                printf("Selamat pagi %s! Ada keluhan apa?\n", usrname.data);
+            }
+            else if (strcmp(DataUser->buffer[idx].role.data, "dokter") == 0){
+                printf("Selamat pagi dokter %s!\n", usrname.data);
+            }
+            else if (strcmp(DataUser->buffer[idx].role.data, "manager") == 0){
+                printf("Selamat pagi manager %s!\n", usrname.data);
+            }
             *idPengakses = DataUser->buffer[idx].id;
             *state = cekRole(DataUser, idx);
         } else {
@@ -91,16 +99,16 @@ void register_pasien(ListUser* DataUser){
     setString(&pword, pw);
 
     // Cekk syntax penulisan nama
-    // if (!(validateUsernameSyntax(usrname))){
-    //     printf("Registrasi gagal! Syntax username tidak valid.\n");
-    //     return;
-    // }
+    if (!(validateUsernameSyntax(usrname))){
+        printf("Registrasi gagal! Syntax username tidak valid.\n");
+        return;
+    }
 
     // Cek syntax penulisan password
-    // if (!(validatePasswordSyntax(pword))){
-    //     printf("Registrasi gagal! Syntax password tidak valid.\n");
-    //     return;
-    // }
+    if (!(validatePasswordSyntax(pword))){
+        printf("Registrasi gagal! Syntax password tidak valid.\n");
+        return;
+    }
 
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     
@@ -113,10 +121,14 @@ void register_pasien(ListUser* DataUser){
 
     // Create pasiennya
     user pasien;
+    String pas;
+    createString(&pas);
+    pas.data = "pasien";
     createUser(&pasien);
     pasien.id = DataUser->nEff + 1;
     pasien.username = usrname;
     pasien.password = pword;
+    pasien.role = pas;
 
     // Tambahin ke data user
     DataUser->buffer[DataUser->nEff] = pasien;
@@ -244,7 +256,60 @@ void cari_user();
 
 void lihat_antrean();
 
-void tambah_dokter();
+void tambah_dokter(ListUser* DataUser){
+    // Minta input username
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn); // Buat prevent overflow
+
+    // Minta input password
+    char pw[512];
+    printf("Password: ");
+    scanf("%511s", pw); // Buat prevent overflow
+
+    String usrname, pword;
+    createString(&usrname);
+    createString(&pword);
+    setString(&usrname, usn);
+    setString(&pword, pw);
+
+    // Cekk syntax penulisan nama
+    if (!(validateUsernameSyntax(usrname))){
+        printf("Registrasi gagal! Syntax username tidak valid.\n");
+        return;
+    }
+
+    // Cek syntax penulisan password
+    if (!(validatePasswordSyntax(pword))){
+        printf("Registrasi gagal! Syntax password tidak valid.\n");
+        return;
+    }
+
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    
+    // Cek sudah terdaftar atau belum
+    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
+        // Sudah ada
+        printf("Sudah ada Dokter bernama %s!\n", usrname.data);
+        return;
+    }
+
+    // Create pasiennya
+    user dokter;
+    String dokt;
+    createString(&dokt);
+    dokt.data = "dokter";
+    createUser(&dokter);
+    dokter.id = DataUser->nEff + 1;
+    dokter.username = usrname;
+    dokter.password = pword;
+    dokter.role = dokt;
+
+    // Tambahin ke data user
+    DataUser->buffer[DataUser->nEff] = dokter;
+    DataUser->nEff++;
+    printf("Dokter %s berhasil ditambahkan!\n", dokter.username.data);
+}
 
 void diagnosis ();
 
@@ -306,6 +371,14 @@ void master_menu(int status, ListUser* DataUser){
         }
         else if (strcmp(command, "LOGOUT") == 0){
             logout(&status, &id);
+        }
+        else if (strcmp(command, "TAMBAH_DOKTER") == 0){
+            if (status == 0){
+                tambah_dokter(DataUser);
+            }
+            else {
+                printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
+            }
         }
         else if (strcmp(command, "REGISTER") == 0){
             if (status == 0){

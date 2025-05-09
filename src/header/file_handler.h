@@ -21,6 +21,7 @@ TRUE -> Sukses, FALSE -> Gagal */
 boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
 /* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
+boolean loadFileConfig(const char* filename, Denah* rumahSakit);
 
 void savefile(ListUser *DataUser);
 #endif
