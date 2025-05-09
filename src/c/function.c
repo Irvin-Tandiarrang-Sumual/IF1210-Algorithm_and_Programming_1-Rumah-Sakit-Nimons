@@ -260,7 +260,7 @@ void minum_obat();
 
 void minum_penawar();
 
-void exitProgram(ListUser* DataUser)
+void exitProgram(const char* fileUser, ListUser* DataUser)
 {
     
     char choice; // Variabel untuk menyimpan pilihan user ('Y' atau 'N')
@@ -298,7 +298,7 @@ void master_menu(int status, ListUser* DataUser){
             menu_help(status, username);
         }
         else if (strcmp(command, "EXIT") == 0){
-            exitProgram(DataUser);
+            exitProgram('a', DataUser);
             break;
         }
         else if (strcmp(command, "LOGIN") == 0 && status == 0){
