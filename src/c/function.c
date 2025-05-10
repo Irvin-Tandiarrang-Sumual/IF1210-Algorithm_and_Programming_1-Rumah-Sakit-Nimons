@@ -519,7 +519,7 @@ void master_menu(int status, ListUser* DataUser, Denah* rumahSakit){
                 assign_dokter(rumahSakit, DataUser);
             }
             else {
-                printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
+                printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");
             }
         }
         else {
