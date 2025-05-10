@@ -320,7 +320,7 @@ void saveFileUser(const char* filename, ListUser *DataUser){
 boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     FILE* file = fopen(filename, "r");
     if (file == NULL){
-        return 0;
+        return FALSE;
     }
     // Ambil input baris kolom
     char size[16];
@@ -344,7 +344,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Siapin ruangan
     rumahSakit->ruangan = malloc(roomCount * sizeof(Ruangan));
     if (rumahSakit->ruangan == NULL){
-        return 3; // FAIL
+        return FALSE; // FAIL
     }
 
     // Ambil info untuk masing-masing ruangan
@@ -392,4 +392,5 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Cek dulu isinya ** lanjut part 2
     // Ambil info tentang obat
     fclose(file);
+    return TRUE;
 }
