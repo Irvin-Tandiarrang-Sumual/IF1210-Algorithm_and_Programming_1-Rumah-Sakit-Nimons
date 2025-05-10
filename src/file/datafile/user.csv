@@ -3,9 +3,14 @@ id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tek
 2,Dzaki,pass22,pasien,COVID-19,36.6,126,85,67,96.5,175,45.7,156,235,139,212
 3,Irvin,pass33,pasien,Diabetes Mellitus,36.4,96,68,94,92.3,162,64.1,158,240,63,380
 4,Irfan,pass44,pasien,COVID-19,36.9,110,85,73,98.7,152,62.8,157,184,152,390
-5,Dongun,pass55,dokter,Diabetes Mellitus,,,,,,,,,,,
-6,Fayyaz,pass66,dokter,Anemia,,,,,,,,,,,
+5,Jason,pass55,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
+6,Edo,pass66,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
 7,Nafis,pass77,manager,Influenza,,,,,,,,,,,
 8,Endra,pass88,pasien,Diabetes Mellitus,36.7,93,87,63,97.8,136,77,172,227,64,380
 9,Argha,pass99,pasien,COVID-19,36.8,114,74,61,94.6,100,80.6,173,152,139,386
-10,Jason,pass110,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
+10,Juan,Juan123,dokter,Anemia,,,,,,,,,,,
+11,Fonso,Fonso123,dokter,Diabetes Mellitus,,,,,,,,,,,
+12,Manuel,Manuel123,dokter,Anemia,,,,,,,,,,,
+13,Athilla,Athilla123,dokter,Anemia,,,,,,,,,,,
+14,Neswa,Neswa123,dokter,Anemia,,,,,,,,,,,
+15,Yusuf,Yusuf123,dokter,Anemia,,,,,,,,,,,

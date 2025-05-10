@@ -20,7 +20,11 @@ void lupa_password(ListUser* DataUser);
 
 void menu_help(int status, char* name);
 
-void denah_rumah_sakit ();
+void tampilkanDenah(Denah* denah);
+/* Fungsi untuk mencetak denah ke layar*/
+
+void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
+/* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 
 void lihat_user();
 

@@ -329,9 +329,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Take first line
     fgets(size, sizeof(size), file);
     char* token = strtok(size, " \n");
-    rumahSakit->kolom = atoi(token); // kolom
+    rumahSakit->baris = atoi(token); // kolom
     token = strtok(NULL, " \n");
-    rumahSakit->baris = atoi(token); // baris
+    rumahSakit->kolom = atoi(token); // baris
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     int roomCount = rumahSakit->kolom * rumahSakit->baris;
@@ -345,7 +345,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Siapin ruangan
     rumahSakit->ruangan = malloc(roomCount * sizeof(Ruangan));
     if (rumahSakit->ruangan == NULL){
-        return 3; // FAIL
+        return 0; // FAIL
     }
 
     // Ambil info untuk masing-masing ruangan
@@ -362,7 +362,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
         }
 
         if (rumahSakit->ruangan[i].pasienID == NULL){
-            return 3; // FAIL
+            return 0; // FAIL
         }
         rumahSakit->ruangan[i].jumlahPasien = 0;
 
@@ -393,4 +393,5 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Cek dulu isinya ** lanjut part 2
     // Ambil info tentang obat
     fclose(file);
+    return 1;
 }

@@ -236,9 +236,10 @@ int kodeRuanganKeId(Denah* rumahSakit, const char* kode) {
     char huruf = kode[0];
     int baris = huruf - 'A'; // A=0, B=1, ..., Z=25
     // Ambil angka kolom
-    int kolom = atoi(kode + 1) - 1; // "1" -> 0, "2" -> 1, dst
+    char* endptr;
+    int kolom = strtol(kode + 1, &endptr, 10) - 1; // "1" -> 0, "2" -> 1, dst
     // Validasi
-    return baris * rumahSakit->kolom + kolom + 1; // ID dimulai dari 1
+    return baris * rumahSakit->kolom + kolom; // ID dimulai dari 0
 }
 
 // Fungsi untuk mengkonversi ID numerik ke kode ruangan
@@ -248,16 +249,12 @@ String idKeKodeRuangan(Denah* rumahSakit, int id) {
     
     // Konversi ID ke kode ruangan
     id--; // Basis 0
-    int baris = id / rumahSakit->kolom;
-    int kolom = id % rumahSakit->kolom;
+    int baris = (id - 1) / rumahSakit->kolom;
+    int kolom = (id - 1) % rumahSakit->kolom + 1; // Kolom dimulai dari 1
+
+    char kode[14]; // Cukup untuk format seperti "Z999"
+    snprintf(kode, sizeof(kode), "%c%d", 'A' + baris, kolom);
     
-    char temp[12];  
-    // Format kode ruangan (A1, B2, dst)
-    temp[0] = 'A' + baris;
-    
-    // Gunakan snprintf untuk mencegah buffer overflow
-    snprintf(temp + 1, sizeof(temp) - 1, "%d", kolom + 1);
-    
-    setString(&result, temp);
+    setString(&result, kode);
     return result;
 }
