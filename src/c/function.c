@@ -147,9 +147,9 @@ void lupa_password(ListUser* DataUser)
     printf("Password berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
-    free (kodeUnik);
-    free (usrname);
-    free (pword);
+    freeString(&kodeUnik);
+    freeString(&usrname);
+    freeString(&pword);
 }
 
 void menu_help(int status, char* name){
@@ -195,7 +195,40 @@ void menu_help(int status, char* name){
     printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
 }
 
-void denah_rumah_sakit ();
+void denah_rumah_sakit(Denah* denah, ListUser* dataUser){
+    // Minta command
+    char command[64];
+    printf("Masukkan command (LIHAT_DENAH/ LIHAT_RUANGAN <ruangan>): ");
+    scanf("%63s", command);
+
+    String cmd;
+    cmd.data = NULL;
+    setString(&cmd, command);
+
+    String commandDenah;
+    commandDenah.data = NULL;
+    setString (&commandDenah, "LIHAT_DENAH");
+
+    String commandRuangan;
+    commandRuangan.data = NULL;
+    setString (&commandRuangan, "LIHAT_RUANGAN");
+
+    // Cek commandnya yang mana
+    if (compareInSensitive(cmd, commandDenah) == 0){
+        tampilkanDenah(denah);
+    } else if (compareInSensitive(cmd, commandRuangan) == 0){
+        char ruangan[16];
+        scanf("%15s", ruangan);
+        tampilkanRuangan(denah, dataUser, ruangan);
+    } else {
+        printf("Command tidak valid!\n");
+    }
+
+    // Free pointer-pointer yg dipake
+    freeString(&cmd);
+    freeString(&commandDenah);
+    freeString(&commandRuangan);
+}
 
 void lihat_user();
 
