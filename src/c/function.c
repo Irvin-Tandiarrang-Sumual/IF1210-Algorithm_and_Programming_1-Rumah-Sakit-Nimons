@@ -17,8 +17,15 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     setString(&pword, pw);
 
     // Indeks login
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    // int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    int idx = -1;
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
+            idx = i;
+            break;
+        }
+    }   
 
     // Cek username
     // Cek sudah terdaftar atau belum
@@ -69,12 +76,18 @@ void register_pasien(ListUser* DataUser){
         return;
     }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
-    // Cek sudah terdaftar atau belum
-    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
-        // Sudah ada
-        printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
-        return;
+    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
+    // // Cek sudah terdaftar atau belum
+    // if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
+    //     // Sudah ada
+    //     printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+    //     return;
+    // }
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
+            printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+            return;
+        }
     }
 
     // Create pasiennya
@@ -88,6 +101,9 @@ void register_pasien(ListUser* DataUser){
     DataUser->buffer[DataUser->nEff] = pasien;
     DataUser->nEff++;
     printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
+
+    // Sort untuk mastikan id selalu tersortir menaik
+    mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
 }
 
 void logout (int* state, int* idPengakses)
@@ -112,12 +128,25 @@ void lupa_password(ListUser* DataUser)
     setString(&usrname, usn);
 
     // Cari dulu ada atau engga
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    int found = -1; // Ga nemu
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
+            found = i;
+            break;
+        }
+    }
+    // Kalo ga nemu lgsg balikin
     if (found == -1){
         printf("Username tidak terdaftar\n");
         return;
     }
+    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    // int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    // if (found == -1){
+    //     printf("Username tidak terdaftar\n");
+    //     return;
+    // }
+
 
     // Kalo username sudah terdaftar, test kode unik
     String kodeUnik = runLengthEncoding(usrname);
