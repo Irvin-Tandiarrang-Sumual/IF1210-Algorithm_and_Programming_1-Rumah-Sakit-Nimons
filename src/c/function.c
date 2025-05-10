@@ -49,7 +49,65 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     }
 }
 
-void register_pasien(ListUser* DataUser){
+// void register_pasien(ListUser* DataUser){
+//     // Minta input username
+//     char usn[512];
+//     printf("Username: ");
+//     scanf("%511s", usn); // Buat prevent overflow
+
+//     // Minta input password
+//     char pw[512];
+//     printf("Password: ");
+//     scanf("%511s", pw); // Buat prevent overflow
+
+//     String usrname,  pword;
+//     setString(&usrname, usn);
+//     setString(&pword, pw);
+
+//     // Cekk syntax penulisan nama
+//     if (!(validateUsernameSyntax(usrname))){
+//         printf("Registrasi gagal! Syntax username tidak valid.\n");
+//         return;
+//     }
+
+//     // Cek syntax penulisan password
+//     if (!(validatePasswordSyntax(pword))){
+//         printf("Registrasi gagal! Syntax password tidak valid.\n");
+//         return;
+//     }
+
+//     // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
+//     // // Cek sudah terdaftar atau belum
+//     // if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
+//     //     // Sudah ada
+//     //     printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+//     //     return;
+//     // }
+//     for (int i = 0; i < DataUser->nEff; i++){
+//         if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
+//             printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+//             return;
+//         }
+//     }
+
+//     // Create pasiennya
+//     user pasien;
+//     createUser(&pasien);
+//     pasien.id = randomIDGenerator(DataUser);
+//     pasien.username = usrname;
+//     pasien.password = pword;
+
+//     // Tambahin ke data user
+//     DataUser->buffer[DataUser->nEff] = pasien;
+//     DataUser->nEff++;
+//     printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
+
+//     // Sort untuk mastikan id selalu tersortir menaik
+//     mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
+// }
+
+void registrasi(ListUser* DataUser, boolean pasien){
+    // TRUE -> pasien, FALSE -> DOKTER
     // Minta input username
     char usn[512];
     printf("Username: ");
@@ -76,34 +134,55 @@ void register_pasien(ListUser* DataUser){
         return;
     }
 
-    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
+    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
     // // Cek sudah terdaftar atau belum
     // if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
     //     // Sudah ada
     //     printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
     //     return;
     // }
+
+    // Cari username
     for (int i = 0; i < DataUser->nEff; i++){
         if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
-            printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+            if (pasien == TRUE){
+                printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+            } else { // Dokter
+                printf("Sudah ada Dokter bernama %s!\n", usrname.data);
+            }
             return;
         }
     }
+    // Create pengguna
+    user pengguna;
+    createUser(&pengguna);
+    pengguna.id = randomIDGenerator(DataUser);
+    pengguna.username = usrname;
+    pengguna.password = pword;
 
-    // Create pasiennya
-    user pasien;
-    createUser(&pasien);
-    pasien.id = randomIDGenerator(DataUser);
-    pasien.username = usrname;
-    pasien.password = pword;
+    if (pasien == TRUE){
+        char pas[7] = "pasien";
+        String rolePas;
+        rolePas.data = NULL;
+        setString(&rolePas, pas);
+        pengguna.role = rolePas;
+    } else {
+        char dok[7] = "dokter";
+        String roleDok;
+        roleDok.data = NULL;
+        setString(&roleDok, dok);
+        pengguna.role = roleDok;
+    }
 
     // Tambahin ke data user
-    DataUser->buffer[DataUser->nEff] = pasien;
+    DataUser->buffer[DataUser->nEff] = pengguna;
     DataUser->nEff++;
-    printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
 
-    // Sort untuk mastikan id selalu tersortir menaik
-    mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
+    if (pasien == TRUE){
+        printf("Pasien %s berhasil ditambahkan!\n", pengguna.username.data);
+    } else {
+        printf("Dokter %s berhasil ditambahkan!\n", pengguna.username.data);
+    }
 }
 
 void logout (int* state, int* idPengakses)
