@@ -48,4 +48,11 @@ int cekRole(ListUser* DataUser, int indeks);
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 
 void freeString(String* str);
+
+// Fungsi untuk mengkonversi kode ruangan ke ID numerik
+int kodeRuanganKeId(Denah* rumahSakit, const char* kode);
+
+// Fungsi untuk mengkonversi ID numerik ke kode ruangan
+String idKeKodeRuangan(Denah* rumahSakit, int id);
+
 #endif

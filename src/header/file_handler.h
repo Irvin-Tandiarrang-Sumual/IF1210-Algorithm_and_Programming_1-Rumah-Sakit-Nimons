@@ -23,5 +23,5 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
 TRUE -> Sukses, FALSE -> Gagal */
 boolean loadFileConfig(const char* filename, Denah* rumahSakit);
 
-void savefile(ListUser *DataUser);
+void savefile(const char* filename, ListUser *DataUser);
 #endif

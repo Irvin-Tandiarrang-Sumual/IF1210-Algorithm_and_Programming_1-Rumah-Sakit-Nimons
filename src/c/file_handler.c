@@ -284,8 +284,8 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
 }
 
 
-void savefile(ListUser *DataUser){
-    FILE *f = fopen("src/file/datafile/user.csv", "w");
+void savefile(const char* filename, ListUser *DataUser){
+    FILE *f = fopen(filename, "w");
 
     // Tulis header dulu (baris pertama)
     fprintf(f, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
@@ -355,6 +355,12 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
         token = strTokenize(buffer, " \n"); // separated by " "
         // Alokasi memori untuk pasienID
         rumahSakit->ruangan[i].pasienID = malloc(rumahSakit->kapasitas * sizeof(int));
+
+        // Kasih mark sementara buat pasien ///////////////// TEMP PREVENTION
+        for (int j = 0; j < rumahSakit->kapasitas; j++){
+            rumahSakit->ruangan[i].pasienID[j] = -1;
+        }
+
         if (rumahSakit->ruangan[i].pasienID == NULL){
             return 3; // FAIL
         }
@@ -366,10 +372,16 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
         while(token != NULL){
             // printf("%s ", token);
             if(spek == 0){ // ID dokter
-                rumahSakit->ruangan[i].dokterID = atoi(token);
+                if (atoi(token) == 0){
+                    rumahSakit->ruangan[i].dokterID = -1; // artinya ga ada dokter
+                } else {
+                    rumahSakit->ruangan[i].dokterID = atoi(token);
+                }
             } else if (spek <= rumahSakit->kapasitas){ // ID pasien
-                rumahSakit->ruangan[i].pasienID[spek - 1] = atoi(token);
-                rumahSakit->ruangan[i].jumlahPasien++;
+                if (atoi(token) != 0){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                    rumahSakit->ruangan[i].pasienID[spek - 1] = atoi(token);
+                    rumahSakit->ruangan[i].jumlahPasien++;
+                }
             } else { // Ga valid
                 break;
             }
@@ -380,4 +392,5 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     }
     // Cek dulu isinya ** lanjut part 2
     // Ambil info tentang obat
+    fclose(file);
 }

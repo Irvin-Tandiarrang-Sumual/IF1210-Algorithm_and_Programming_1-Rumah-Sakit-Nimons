@@ -229,3 +229,35 @@ void freeListUser(ListUser* DataUser){
     free(DataUser->buffer);
     DataUser->buffer = NULL;
 }
+
+// Fungsi untuk mengkonversi kode ruangan ke ID numerik
+int kodeRuanganKeId(Denah* rumahSakit, const char* kode) {
+    // Ambil huruf baris (A-Z)
+    char huruf = kode[0];
+    int baris = huruf - 'A'; // A=0, B=1, ..., Z=25
+    // Ambil angka kolom
+    int kolom = atoi(kode + 1) - 1; // "1" -> 0, "2" -> 1, dst
+    // Validasi
+    return baris * rumahSakit->kolom + kolom + 1; // ID dimulai dari 1
+}
+
+// Fungsi untuk mengkonversi ID numerik ke kode ruangan
+String idKeKodeRuangan(Denah* rumahSakit, int id) {
+    String result;
+    createString(&result);
+    
+    // Konversi ID ke kode ruangan
+    id--; // Basis 0
+    int baris = id / rumahSakit->kolom;
+    int kolom = id % rumahSakit->kolom;
+    
+    char temp[12];  
+    // Format kode ruangan (A1, B2, dst)
+    temp[0] = 'A' + baris;
+    
+    // Gunakan snprintf untuk mencegah buffer overflow
+    snprintf(temp + 1, sizeof(temp) - 1, "%d", kolom + 1);
+    
+    setString(&result, temp);
+    return result;
+}

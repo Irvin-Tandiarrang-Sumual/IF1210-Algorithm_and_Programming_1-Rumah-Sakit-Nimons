@@ -44,7 +44,7 @@ void minum_obat();
 
 void minum_penawar();
 
-void master_menu(int status, ListUser* DataUser);
+void master_menu(int status, ListUser* DataUser, Denah* rumahSakit);
 
 void exitProgram(ListUser* DataUser);
 #endif

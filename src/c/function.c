@@ -21,19 +21,7 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     setString(&usrname, usn);
     setString(&pword, pw);
 
-    printf("ID  | Username  | Password  | Role     | Riwayat Penyakit\n");
-    printf("----|-----------|-----------|----------|-----------------\n");
-    for (int i = 0; i < DataUser->nEff; i++) {
-        const user* u = &DataUser->buffer[i];
-        printf("%-3d | %-9s | %-9s | %-8s | %s\n",
-               u->id,
-               u->username.data,
-               u->password.data ? u->password.data : "NULL",
-               u->role.data,
-               u->riwayat_penyakit.data);
-    }
     mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    printf("\n\n\n\n\n\n\n");
     // Indeks login
     int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
     
@@ -41,19 +29,6 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     // Cek sudah terdaftar atau belum
     *idPengakses = -1; // Default (gagal)
     *state = 0; // Default (gagal)
-    
-    printf("SETELAH MERGE SORT\n\n");
-    printf("ID  | Username  | Password  | Role     | Riwayat Penyakit\n");
-    printf("----|-----------|-----------|----------|-----------------\n");
-    for (int i = 0; i < DataUser->nEff; i++) {
-        const user* u = &DataUser->buffer[i];
-        printf("%-3d | %-9s | %-9s | %-8s | %s\n",
-               u->id,
-               u->username.data,
-               u->password.data ? u->password.data : "NULL",
-               u->role.data,
-               u->riwayat_penyakit.data);
-    }
 
     if (idx == -1){
         // Belum terdaftar
@@ -311,6 +286,63 @@ void tambah_dokter(ListUser* DataUser){
     printf("Dokter %s berhasil ditambahkan!\n", dokter.username.data);
 }
 
+void assign_dokter(Denah *rumahSakit, ListUser *DataUser){
+    // return 0(false), 1(manager), 2(dokter), 3(pasien)
+    // Minta input username
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn); // Buat prevent overflow
+
+    // Minta input ruangan
+    char rom[512];
+    printf("Ruangan: ");
+    scanf("%511s", rom); // Buat prevent overflow
+
+    String usrname, ruangan;
+    createString(&usrname);
+    createString(&ruangan);
+    setString(&usrname, usn);
+    setString(&ruangan, rom);
+
+    // Ubah Ruangan ke ID Ruangan (A3 -> 3)
+    int room = kodeRuanganKeId(rumahSakit, ruangan.data);
+
+    // Cari id Dokter
+    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+    int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    int dokter_id = DataUser->buffer[idx].id;
+
+    int found = -1;
+    for (int i = 0; i < rumahSakit->baris * rumahSakit->kolom; i++) {
+        if (rumahSakit->ruangan[i].dokterID == dokter_id) {
+            found = i;
+            break;
+        }
+    }
+    int DokterNow = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, rumahSakit->ruangan[room].dokterID);
+
+    // Kasus 1: Ruangan Kosong dan dokter belum di assign di ruang manapun
+    if (rumahSakit->ruangan[room].dokterID == -1 && found == -1) {
+        rumahSakit->ruangan[room].dokterID = dokter_id;
+        printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruangan.data);
+    }
+    // Kasus 2: Ruangan kosong tapi dokter sudah diassign di ruang lain
+    else if (rumahSakit->ruangan[room].dokterID == -1 && found != -1) {
+        String str = idKeKodeRuangan(rumahSakit, found);
+        printf("Dokter %s sudah diassign ke ruangan %s!\n", usrname.data, str.data);
+    }
+    // Kasus 3: Ruangan tidak kosong dan dokter belum diassign
+    else if (rumahSakit->ruangan[room].dokterID != -1 && found == -1) {
+        printf("Ruangan %s sudah ditempati oleh dokter %s!\n", ruangan.data, DataUser->buffer[DokterNow].username.data);
+        printf("Silakan cari ruangan lain untuk dokter %s.\n", usrname.data);
+    }
+    // Kasus 4: Ruangan tidak kosong dan dokter sudah diassign di ruang lain
+    else if (rumahSakit->ruangan[room].dokterID != -1 && found != -1) {
+        String str = idKeKodeRuangan(rumahSakit, found);
+        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, str.data);
+        printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n", ruangan.data, DataUser->buffer[DokterNow].username.data);
+    }
+}
 void diagnosis ();
 
 void ngobatin ();
@@ -334,7 +366,7 @@ void exitProgram(ListUser* DataUser)
 
     // Mengecek apakah user memilih untuk menyimpan data
     if (choice == 'Y' || choice == 'y') {
-        savefile(DataUser);
+        savefile("src/file/datafile/user.csv", DataUser);
         printf("Data berhasil disimpan ke file.\n"); // Konfirmasi ke user
     } 
     else {
@@ -344,7 +376,7 @@ void exitProgram(ListUser* DataUser)
     printf("Keluar dari program...\n"); // Notifikasi keluar
 }
 
-void master_menu(int status, ListUser* DataUser){
+void master_menu(int status, ListUser* DataUser, Denah* rumahSakit){
     char username[100];
     int id = -1;
     printf("=======================================================\n");
@@ -373,11 +405,11 @@ void master_menu(int status, ListUser* DataUser){
             logout(&status, &id);
         }
         else if (strcmp(command, "TAMBAH_DOKTER") == 0){
-            if (status == 0){
+            if (status == 1){
                 tambah_dokter(DataUser);
             }
             else {
-                printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
+                printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
             }
         }
         else if (strcmp(command, "REGISTER") == 0){
@@ -388,10 +420,24 @@ void master_menu(int status, ListUser* DataUser){
                 printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
             }
         }
-
-        else{
-            printf("waduhh itu apa yaa?\n");
+        else if (strcmp(command, "TAMBAH_DOKTER") == 0){
+            if (status == 1){
+                tambah_dokter(DataUser);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
+            }
         }
-        
+        else if (strcmp(command, "ASSIGN_DOKTER") == 0){
+            if (status == 1){
+                assign_dokter(rumahSakit, DataUser);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
+            }
+        }
+        else {
+            printf("waduhh itu apa yaa?\n");
+        }   
     }
 }
