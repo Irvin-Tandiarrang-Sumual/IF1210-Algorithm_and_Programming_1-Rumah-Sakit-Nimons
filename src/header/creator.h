@@ -49,4 +49,7 @@ void freeString(String* str);
 
 void freeListUser(ListUser* DataUser);
 /* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
+
+void createString(String* str);
+/* Membuat string*/
 #endif

@@ -34,7 +34,8 @@ void cari_user();
 
 void lihat_antrean();
 
-void tambah_dokter();
+// void tambah_dokter();
+void assignDokter(Denah* rumahSakit, ListUser* DataUser);
 
 void diagnosis ();
 
