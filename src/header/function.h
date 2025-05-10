@@ -18,7 +18,7 @@ void lupa_password(ListUser* DataUser);
 
 void menu_help(int status, char* name);
 
-void denah_rumah_sakit ();
+void denah_rumah_sakit(Denah* denah, ListUser* dataUser);
 
 void lihat_user();
 
