@@ -49,10 +49,4 @@ void freeString(String* str);
 
 void freeListUser(ListUser* DataUser);
 /* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
-
-void tampilkanDenah(Denah* denah);
-/* Fungsi untuk mencetak denah ke layar*/
-
-void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
-/* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 #endif
