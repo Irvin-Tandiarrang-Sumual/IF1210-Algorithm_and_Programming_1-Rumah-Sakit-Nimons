@@ -224,3 +224,8 @@ void freeListUser(ListUser* DataUser){
     free(DataUser->buffer);
     DataUser->buffer = NULL;
 }
+
+void createString(String* str) {
+    str->data = NULL;
+    str->length = 0;
+}
