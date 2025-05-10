@@ -13,6 +13,8 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     scanf("%511s", pw); // Buat prevent overflow
 
     String usrname,  pword;
+    createString(&usrname);
+    createString(&usrname);
     setString(&usrname, usn);
     setString(&pword, pw);
 
@@ -119,6 +121,8 @@ void registrasi(ListUser* DataUser, boolean pasien){
     scanf("%511s", pw); // Buat prevent overflow
 
     String usrname,  pword;
+    createString(&usrname);
+    createString(&pword);
     setString(&usrname, usn);
     setString(&pword, pw);
 
@@ -163,13 +167,13 @@ void registrasi(ListUser* DataUser, boolean pasien){
     if (pasien == TRUE){
         char pas[7] = "pasien";
         String rolePas;
-        rolePas.data = NULL;
+        createString(&rolePas);
         setString(&rolePas, pas);
         pengguna.role = rolePas;
     } else {
         char dok[7] = "dokter";
         String roleDok;
-        roleDok.data = NULL;
+        createString(&roleDok);
         setString(&roleDok, dok);
         pengguna.role = roleDok;
     }
@@ -204,6 +208,7 @@ void lupa_password(ListUser* DataUser)
     printf("Username: ");
     scanf("%511s", usn);
     String usrname;
+    createString(&usrname);
     setString(&usrname, usn);
 
     // Cari dulu ada atau engga
@@ -244,6 +249,7 @@ void lupa_password(ListUser* DataUser)
     scanf("%511s", pw); // Buat prevent overflow
     printf("\n");
     String pword;
+    createString(&pword);
     setString(&pword, pw);
     if (!(validatePasswordSyntax(pword))){
         printf("Penggantian password gagal! Syntax password tidak valid.\n");
@@ -432,7 +438,89 @@ void cari_user();
 
 void lihat_antrean();
 
-void tambah_dokter();
+void assignDokter(Denah* rumahSakit, ListUser* DataUser){
+    // Minta input username
+    char usn[512];
+    printf("Username: ");
+    scanf("%511s", usn);
+
+    // Minta input ruangan
+    char ruang[16];
+    printf("Ruangan: ");
+    scanf("%15s", ruang);
+
+    // Ubah jadi string
+    String usrname;
+    createString(&usrname);
+    setString(&usrname, usn);
+
+    // Ubah ruangan ke ruangan
+    char baris = ruang[0];
+    int kolom = atoi(ruang + 1);
+
+    // Cari id ruangan
+    int idxRuangan = (baris - 'A') * rumahSakit->kolom + (kolom-1);
+
+    // Cari id dokternya
+    int idDokterInput = -1; // Dokter yang baru mau di-assign
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){
+            idDokterInput = DataUser->buffer[i].id;
+            break;
+        }
+    }
+
+    if (idDokterInput == -1){
+        printf("Tidak ada dokter yang bernama %s\n", usrname.data);
+        return;
+    }
+
+    // Cek apakah dokternya sudah punya ruangan atau engga
+    int ruanganTugas = -1;
+    for (int i = 0; i < rumahSakit->baris * rumahSakit->kolom; i++){
+        if (rumahSakit->ruangan[i].dokterID == idDokterInput){
+            ruanganTugas = i;
+            break;
+        }
+    }
+
+    // convert ruangan tugas ke penulisan nama
+    char kodeRuanganTugas[16];
+    if (ruanganTugas != -1){
+        int barisRT = ruanganTugas/ rumahSakit->kolom;
+        int kolomRT = ruanganTugas % rumahSakit->kolom + 1;
+        sprintf(kodeRuanganTugas, "%c%d", 'A' + barisRT, kolomRT);
+    }
+
+    int idDokterPendahulu =
+        binarySearchID(DataUser->buffer, 0, DataUser->
+        nEff - 1, rumahSakit->ruangan[idxRuangan].dokterID);
+
+    // Kasus 1: Ruangan Kosong dan dokter belum di assign di ruang manapun
+    if (rumahSakit->ruangan[idxRuangan].dokterID == -1 && ruanganTugas == -1)
+    {
+        rumahSakit->ruangan[idxRuangan].dokterID = idDokterInput;
+        printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruang);
+    }
+    // Kasus 2: Ruangan kosong tapi dokter sudah diassign di ruang lain
+    else if (rumahSakit->ruangan[idxRuangan].dokterID == -1 && ruanganTugas != -1)
+    {
+        printf("Dokter %s sudah di-assign ke ruangan %s!\n", usrname.data, kodeRuanganTugas);
+    }
+    // Kasus 3: Ruangan tidak kosong dan dokter belum di-assign
+    else if (rumahSakit->ruangan[idxRuangan].dokterID != -1 && ruanganTugas == -1){
+        printf("Ruangan %s sudah ditempati oleh dokter %s!\n", ruang,
+            DataUser->buffer[idDokterPendahulu].username.data);
+        printf("Silakan cari ruangan lain untuk dokter %s.\n", usrname.data);
+    }
+    // Kasus 4: Ruangan tidak kosong dan dokter sudah diassign di ruang lain
+    else // rumahSakit->ruangan[idxRuangan].dokterID != -1 && ruanganTugas != -1)
+    {
+        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, ruang);
+        printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n",
+            kodeRuanganTugas, DataUser->buffer[idDokterPendahulu].username.data);
+    }
+}
 
 void diagnosis ();
 
