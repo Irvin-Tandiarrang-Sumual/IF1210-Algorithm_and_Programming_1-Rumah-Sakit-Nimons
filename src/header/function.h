@@ -8,9 +8,11 @@
 #include "validator.h"
 
 
-void login (ListUser* DataUser, int* state, int* idPengakses);
+void login(ListUser* DataUser, int* state, int* idPengakses);
 
-void register_pasien(ListUser* DataUser);
+// void register_pasien(ListUser* DataUser);
+
+void registrasi(ListUser* DataUser, boolean pasien);
 
 void logout (int* state, int* idPengakses);
 
