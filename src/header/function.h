@@ -18,7 +18,7 @@ void logout (int* state, int* idPengakses);
 
 void lupa_password(ListUser* DataUser);
 
-void menu_help(int status, char* name);
+void menu_help(int id, ListUser DataUser);
 
 void tampilkanDenah(Denah* denah);
 /* Fungsi untuk mencetak denah ke layar*/
@@ -32,7 +32,7 @@ void cari_user();
 
 void lihat_antrean();
 
-void tambah_dokter();
+void tambah_dokter(ListUser *DataUser);
 
 void diagnosis ();
 
