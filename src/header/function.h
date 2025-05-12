@@ -26,9 +26,9 @@ void tampilkanDenah(Denah* denah);
 void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
 /* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 
-void lihat_user();
+void lihat_user(ListUser *DataUser, int pil);
 
-void cari_user();
+void cari_user(ListUser *DataUser, int pil);
 
 void lihat_antrean();
 

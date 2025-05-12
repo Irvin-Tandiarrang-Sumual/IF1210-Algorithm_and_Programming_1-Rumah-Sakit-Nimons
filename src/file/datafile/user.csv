@@ -8,8 +8,8 @@ id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tek
 7,Nafis,pass77,manager,Influenza,,,,,,,,,,,
 8,Endra,pass88,pasien,Diabetes Mellitus,36.7,93,87,63,97.8,136,77,172,227,64,380
 9,Argha,pass99,pasien,COVID-19,36.8,114,74,61,94.6,100,80.6,173,152,139,386
-10,Juan,Juan123,dokter,Anemia,,,,,,,,,,,
-11,Fonso,Fonso123,dokter,Diabetes Mellitus,,,,,,,,,,,
+10,Juan,Juan123,dokter,Maag,,,,,,,,,,,
+11,Fonso,Fonso123,dokter,Maag,,,,,,,,,,,
 12,Manuel,Manuel123,dokter,Anemia,,,,,,,,,,,
 13,Athilla,Athilla123,dokter,Anemia,,,,,,,,,,,
 14,Neswa,Neswa123,dokter,Anemia,,,,,,,,,,,
