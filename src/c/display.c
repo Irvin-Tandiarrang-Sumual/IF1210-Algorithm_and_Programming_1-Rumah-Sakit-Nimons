@@ -2,6 +2,47 @@
 #include <stdlib.h>
 #include "display.h"
 
+void tampilkanHelpBelumLogin(){
+    printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n");
+    printf("    1. LOGIN: Masuk ke dalam akun yang sudah terdaftar\n");
+    printf("    2. REGISTER: Membuat akun baru\n");
+    printf("    3. EXIT: Keluar dari program\n");
+}
+
+void tampilkanHelpManager(char* name){
+    printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+    printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+    printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
+    printf("    3. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
+    printf("    4. CARI_USER: Mencari user di suatu ruangan\n");
+    printf("    5. EXIT: Keluar dari Program\n");
+}
+
+void tampilkanHelpDokter(char* name){
+    printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+    printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+    printf("    2. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
+    printf("    3. NGOBATIN: memberi obat kepada pasien secara terurut\n");
+    printf("    4. EXIT: Keluar dari Program\n");
+}
+
+void tampilkanHelpPasien(char* name){
+    printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
+    printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
+    printf("    2. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
+    printf("    3. PULANGDOK: Menanyakan apakah boleh pulang\n");
+    printf("    4. ANTRIAN: Melihat antrean anda sekarang\n");
+    printf("    5. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
+    printf("    6. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
+    printf("    7. EXIT: Keluar dari Program\n");
+}
+
+void tampilkanFootnote(){
+    printf("Footnote\n");
+    printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
+    printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
+}
+
 void tampilkanPilihanSortir(){
     printf("Urutkan berdasarkan?\n");
     printf("1. ID\n");
