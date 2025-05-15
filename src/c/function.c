@@ -88,7 +88,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
     DataUser->buffer[DataUser->nEff] = pengguna;
     DataUser->nEff++;
     // Balikin biar selalu tersortir
-    mergeSortID(DataUser, 0, DataUser->nEff, TRUE);
+    mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
 
     if (pasien == TRUE){
         printf("Pasien %s berhasil ditambahkan!\n", pengguna.username.data);
@@ -287,7 +287,38 @@ void tampilkaRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     printf("---\n");
 }
 
-void lihat_user();
+void lihat_user_berdasarkan_role(ListUser DataUser, char* role){
+    // Minta kriteria menampilankanya
+    // role : dokter, pasien, user (general)
+    int choice, order;
+    tampilkanPilihanSortir();
+    scanf("%i", &choice);
+    tampilkanUrutanSortir();
+    scanf("%i", &order);
+
+    if(choice == 1 && order == 1){ // Berdasarkan ID dan menaik
+        mergeSortID(&DataUser, 0, &DataUser.nEff - 1, TRUE);
+        printf("\nMenampilkan %s dengan ID terurut ascending...\n", role);
+    } else if (choice == 1 && order == 2){ // Berdasarkan ID dan menurun
+        mergeSortID(&DataUser, 0, &DataUser.nEff - 1, FALSE);
+        printf("\nMenampilkan %s dengan ID terurut descending...\n", role);     
+    } else if (choice == 2 && order == 1) {// Berdasrkan Nama dan menaik
+        mergeSortString(&DataUser, 0, &DataUser.nEff - 1, TRUE, "username");
+        printf("\nMenampilkan %s dengan Nama terurut ascending...\n", role);
+    } else { // Berdasarkan nama dan menurun
+         mergeSortString(&DataUser, 0, &DataUser.nEff - 1, FALSE, "username");
+         printf("\nMenampilkan %s dengan Nama terurut descending...\n", role);
+    }
+
+    // Cek mo nampilin yg mana
+    if (strcmp(role, "pasien") == 0){
+        tampilkanPasien(DataUser);
+    } else if (strcmp(role, "dokter") == 0){
+        tampilkanDokter(DataUser);
+    } else { // dah pasti general
+        tampilkanUser(DataUser);
+    }
+}
 
 void cari_user();
 
