@@ -75,21 +75,6 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     return TRUE; // Success
 }
 
-void setString(String* str, const char* token){
-    // Kalo udah pernah di-set, kosongin dulu
-    if (str->data != NULL){
-        free(str->data);
-    }
-
-    str->length = strlen(token);
-    str->data = malloc((str->length + 1) * sizeof(char));
-    // Kalo berhasil malloc
-    if (str->data != NULL)
-    {
-        strcpy(str->data, token);
-    }
-}
-
 char* strTokenize(char* str, const char* pemisah){
     static char* buffer = NULL; // Inisialisasi string dengan NULL
     if (str != NULL){
@@ -206,14 +191,6 @@ int cekRole(ListUser* DataUser, int indeks){
     return 0;
 }
 
-void freeString(String* str){
-    if (str != NULL && str -> data != NULL){
-        free(str->data);
-        str->data = NULL;
-        str->length = 0;
-    }
-}
-
 void freeListUser(ListUser* DataUser){
     for (int i = 0; i < DataUser->nEff; i++){
         freeString(&DataUser->buffer[i].username);
@@ -223,9 +200,4 @@ void freeListUser(ListUser* DataUser){
     }
     free(DataUser->buffer);
     DataUser->buffer = NULL;
-}
-
-void createString(String* str) {
-    str->data = NULL;
-    str->length = 0;
 }

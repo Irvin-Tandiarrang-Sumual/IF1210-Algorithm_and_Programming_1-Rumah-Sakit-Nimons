@@ -2,21 +2,12 @@
 void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
-    // Minta input username
-    char usn[512];
+    // Minta input username dan password
+    String usrname, pword;
     printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
-
-    // Minta input password
-    char pw[512];
+    getString(&usrname);
     printf("Password: ");
-    scanf("%511s", pw); // Buat prevent overflow
-
-    String usrname,  pword;
-    createString(&usrname);
-    createString(&usrname);
-    setString(&usrname, usn);
-    setString(&pword, pw);
+    getString(&pword);
 
     // Indeks login
     // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
@@ -110,21 +101,12 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
 
 void registrasi(ListUser* DataUser, boolean pasien){
     // TRUE -> pasien, FALSE -> DOKTER
-    // Minta input username
-    char usn[512];
+    // Minta input username & password
+    String usrname, pword;
     printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
-
-    // Minta input password
-    char pw[512];
+    getString(&usrname);
     printf("Password: ");
-    scanf("%511s", pw); // Buat prevent overflow
-
-    String usrname,  pword;
-    createString(&usrname);
-    createString(&pword);
-    setString(&usrname, usn);
-    setString(&pword, pw);
+    getString(&pword);
 
     // Cekk syntax penulisan nama
     if (!(validateUsernameSyntax(usrname))){
@@ -204,12 +186,8 @@ void logout (int* state, int* idPengakses)
 void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
-    char usn[512];
-    printf("Username: ");
-    scanf("%511s", usn);
     String usrname;
-    createString(&usrname);
-    setString(&usrname, usn);
+    getString(&usrname);
 
     // Cari dulu ada atau engga
     int found = -1; // Ga nemu
@@ -244,13 +222,11 @@ void lupa_password(ListUser* DataUser)
     }
 
     // Minta input password
-    char pw[512];
-    printf("Password baru: ");
-    scanf("%511s", pw); // Buat prevent overflow
-    printf("\n");
     String pword;
-    createString(&pword);
-    setString(&pword, pw);
+    printf("Password baru: ");
+    getString(&pword);
+    printf("\n");
+
     if (!(validatePasswordSyntax(pword))){
         printf("Penggantian password gagal! Syntax password tidak valid.\n");
         return;
@@ -440,19 +416,14 @@ void lihat_antrean();
 
 void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     // Minta input username
-    char usn[512];
     printf("Username: ");
-    scanf("%511s", usn);
+    String usrname;
+    getString(&usrname);
 
     // Minta input ruangan
     char ruang[16];
     printf("Ruangan: ");
     scanf("%15s", ruang);
-
-    // Ubah jadi string
-    String usrname;
-    createString(&usrname);
-    setString(&usrname, usn);
 
     // Ubah ruangan ke ruangan
     char baris = ruang[0];
