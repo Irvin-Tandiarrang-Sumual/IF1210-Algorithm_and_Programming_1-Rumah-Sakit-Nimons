@@ -3,6 +3,7 @@
 
 #include "algorithm.h"
 #include "creator.h"
+#include "display.h"
 #include "file_handler.h"
 #include "string_handler.h"
 #include "struct.h"
@@ -29,7 +30,8 @@ void tampilkanDenah(Denah* denah);
 void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
 /* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 
-void lihat_user();
+void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
+/* Fungsi untuk melihat data user berdasarkan role tertentu maupun general*/
 
 void cari_user();
 
