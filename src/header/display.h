@@ -8,6 +8,21 @@
 #include "struct.h"
 #include "validator.h"
 
+void tampilkanHelpBelumLogin();
+/* Menampilkan pesan untuk membantu yang belum login pada menu & help*/
+
+void tampilkanHelpManager(char* name);
+/* Menampilkan pesan untuk membantu manager pada menu & help*/
+
+void tampilkanHelpDokter(char* name);
+/* Menampilkan pesan untuk membantu dokter pada menu & help*/
+
+void tampilkanHelpPasien(char* name);
+/* Menampilkan pesan untuk membantu pasien pada menu & help*/
+
+void tampilkanFootnote();
+/* Menampilkan footnote pada menu & help*/
+
 void tampilkanPilihanSortir();
 /* Menampilkan pilihan sortir pada saat hendak melihat user/pasien/dokter */
 
