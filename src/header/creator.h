@@ -3,6 +3,7 @@
 
 #include "algorithm.h"
 #include "file_handler.h"
+#include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
 
@@ -28,9 +29,6 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
 /* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
-void setString(String* str, const char* token);
-/* Fungsi untuk membuat suatu String sesuai dengan token */
-
 char* strTokenize(char* str, const char* pemisah);
 /* strtok buatan sendiri */
 
@@ -44,12 +42,6 @@ int cekRole(ListUser* DataUser, int indeks);
 /* Mengembalikan role dalam bentuk angka,
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 
-void freeString(String* str);
-/* Membebaskan String agar tidak mengakibatkan memmory leak*/
-
 void freeListUser(ListUser* DataUser);
 /* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
-
-void createString(String* str);
-/* Membuat string*/
 #endif

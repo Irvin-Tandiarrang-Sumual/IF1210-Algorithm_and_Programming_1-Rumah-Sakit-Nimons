@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "creator.h"
 #include "file_handler.h"
+#include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
 
