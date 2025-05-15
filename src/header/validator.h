@@ -18,4 +18,8 @@ username password terdiri hanya dari huruf kecil dan huruf besar */
 int compareInSensitive(String a, String b);
 /* Fungsi untuk melakukan perbandingan String yang case-insensitive*/
 
+int userExists(ListUser* DataUser, String username);
+/* cek apakah user dengan username tertentu sudah ada atau belum, kalau
+sudah akan return index */
+
 #endif
