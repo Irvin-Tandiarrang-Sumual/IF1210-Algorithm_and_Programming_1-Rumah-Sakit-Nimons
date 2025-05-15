@@ -9,19 +9,9 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     printf("Password: ");
     getString(&pword);
 
-    // Indeks login
-    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    // int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-    int idx = -1;
-    for (int i = 0; i < DataUser->nEff; i++){
-        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
-            idx = i;
-            break;
-        }
-    }   
+    // Cek apakah user sudah ada atau belum
+    int idx = userExists(DataUser, usrname);
 
-    // Cek username
-    // Cek sudah terdaftar atau belum
     *idPengakses = -1; // Default (gagal)
     *state = 0; // Default (gagal)
     if (idx == -1){
@@ -41,63 +31,6 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
         }
     }
 }
-
-// void register_pasien(ListUser* DataUser){
-//     // Minta input username
-//     char usn[512];
-//     printf("Username: ");
-//     scanf("%511s", usn); // Buat prevent overflow
-
-//     // Minta input password
-//     char pw[512];
-//     printf("Password: ");
-//     scanf("%511s", pw); // Buat prevent overflow
-
-//     String usrname,  pword;
-//     setString(&usrname, usn);
-//     setString(&pword, pw);
-
-//     // Cekk syntax penulisan nama
-//     if (!(validateUsernameSyntax(usrname))){
-//         printf("Registrasi gagal! Syntax username tidak valid.\n");
-//         return;
-//     }
-
-//     // Cek syntax penulisan password
-//     if (!(validatePasswordSyntax(pword))){
-//         printf("Registrasi gagal! Syntax password tidak valid.\n");
-//         return;
-//     }
-
-//     // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username"); // Harus Ascending sblm binarySearch
-//     // // Cek sudah terdaftar atau belum
-//     // if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
-//     //     // Sudah ada
-//     //     printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
-//     //     return;
-//     // }
-//     for (int i = 0; i < DataUser->nEff; i++){
-//         if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
-//             printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
-//             return;
-//         }
-//     }
-
-//     // Create pasiennya
-//     user pasien;
-//     createUser(&pasien);
-//     pasien.id = randomIDGenerator(DataUser);
-//     pasien.username = usrname;
-//     pasien.password = pword;
-
-//     // Tambahin ke data user
-//     DataUser->buffer[DataUser->nEff] = pasien;
-//     DataUser->nEff++;
-//     printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
-
-//     // Sort untuk mastikan id selalu tersortir menaik
-//     mergeSortID(DataUser, 0, DataUser->nEff - 1,TRUE);
-// }
 
 void registrasi(ListUser* DataUser, boolean pasien){
     // TRUE -> pasien, FALSE -> DOKTER
@@ -120,24 +53,15 @@ void registrasi(ListUser* DataUser, boolean pasien){
         return;
     }
 
-    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    // // Cek sudah terdaftar atau belum
-    // if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1){
-    //     // Sudah ada
-    //     printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
-    //     return;
-    // }
-
     // Cari username
-    for (int i = 0; i < DataUser->nEff; i++){
-        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
-            if (pasien == TRUE){
-                printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
-            } else { // Dokter
-                printf("Sudah ada Dokter bernama %s!\n", usrname.data);
-            }
-            return;
+    int idx = userExists(DataUser, usrname);
+    if (idx != -1){
+        if (pasien == TRUE){
+            printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+        } else {
+            printf("Sudah ada Dokter bernama %s!\n", usrname.data);
         }
+        return;
     }
     // Create pengguna
     user pengguna;
@@ -163,6 +87,8 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // Tambahin ke data user
     DataUser->buffer[DataUser->nEff] = pengguna;
     DataUser->nEff++;
+    // Balikin biar selalu tersortir
+    mergeSortID(DataUser, 0, DataUser->nEff, TRUE);
 
     if (pasien == TRUE){
         printf("Pasien %s berhasil ditambahkan!\n", pengguna.username.data);
@@ -190,25 +116,13 @@ void lupa_password(ListUser* DataUser)
     getString(&usrname);
 
     // Cari dulu ada atau engga
-    int found = -1; // Ga nemu
-    for (int i = 0; i < DataUser->nEff; i++){
-        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){ // Ketemu
-            found = i;
-            break;
-        }
-    }
+    int idx = userExists(DataUser, usrname);
+
     // Kalo ga nemu lgsg balikin
-    if (found == -1){
+    if (idx == -1){
         printf("Username tidak terdaftar\n");
         return;
     }
-    // mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    // int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-    // if (found == -1){
-    //     printf("Username tidak terdaftar\n");
-    //     return;
-    // }
-
 
     // Kalo username sudah terdaftar, test kode unik
     String kodeUnik = runLengthEncoding(usrname);
@@ -233,7 +147,7 @@ void lupa_password(ListUser* DataUser)
     }
 
     // ganti password di database
-    setString(&DataUser->buffer[found].password, pword.data);
+    setString(&DataUser->buffer[idx].password, pword.data);
     printf("Password berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
@@ -284,41 +198,6 @@ void menu_help(int status, char* name){
     printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
     printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
 }
-
-// void denah_rumah_sakit(Denah* denah, ListUser* dataUser){
-//     // Minta command
-//     char command[64];
-//     printf("Masukkan command (LIHAT_DENAH/ LIHAT_RUANGAN <ruangan>): ");
-//     scanf("%63s", command);
-
-//     String cmd;
-//     cmd.data = NULL;
-//     setString(&cmd, command);
-
-//     String commandDenah;
-//     commandDenah.data = NULL;
-//     setString (&commandDenah, "LIHAT_DENAH");
-
-//     String commandRuangan;
-//     commandRuangan.data = NULL;
-//     setString (&commandRuangan, "LIHAT_RUANGAN");
-
-//     // Cek commandnya yang mana
-//     if (compareInSensitive(cmd, commandDenah) == 0){
-//         tampilkanDenah(denah);
-//     } else if (compareInSensitive(cmd, commandRuangan) == 0){
-//         char ruangan[16];
-//         scanf("%15s", ruangan);
-//         tampilkanRuangan(denah, dataUser, ruangan);
-//     } else {
-//         printf("Command tidak valid!\n");
-//     }
-
-//     // Free pointer-pointer yg dipake
-//     freeString(&cmd);
-//     freeString(&commandDenah);
-//     freeString(&commandRuangan);
-// }
 
 void tampilkanDenah(Denah* denah){
     printf("\n");

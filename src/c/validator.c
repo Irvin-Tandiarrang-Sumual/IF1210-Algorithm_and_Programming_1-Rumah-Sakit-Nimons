@@ -46,3 +46,12 @@ int compareInSensitive(String a, String b){
     // > 0 -> b duluan
     // = 0 -> sama
 }
+
+int userExists(ListUser* DataUser, String username){
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(username, DataUser->buffer[i].username) == 0){ // Ketemu
+            return i;
+        }
+    }   
+    return -1; // Not found
+}
