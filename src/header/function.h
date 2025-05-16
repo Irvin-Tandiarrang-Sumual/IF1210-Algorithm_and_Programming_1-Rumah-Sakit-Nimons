@@ -12,8 +12,6 @@
 
 void login(ListUser* DataUser, int* state, int* idPengakses);
 
-// void register_pasien(ListUser* DataUser);
-
 void registrasi(ListUser* DataUser, boolean pasien);
 
 void logout (int* state, int* idPengakses);
@@ -21,8 +19,6 @@ void logout (int* state, int* idPengakses);
 void lupa_password(ListUser* DataUser);
 
 void menu_help(int status, char* name);
-
-// void denah_rumah_sakit(Denah* denah, ListUser* dataUser);
 
 void tampilkanDenah(Denah* denah);
 /* Fungsi untuk mencetak denah ke layar*/
@@ -33,7 +29,7 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
 void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
 /* Fungsi untuk melihat data user berdasarkan role tertentu maupun general*/
 
-void cari_user();
+void cari_user(ListUser DataUser, char* role);
 
 void lihat_antrean();
 

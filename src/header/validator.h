@@ -21,6 +21,9 @@ int compareInSensitive(String a, String b);
 
 int userExists(ListUser* DataUser, String username);
 /* cek apakah user dengan username tertentu sudah ada atau belum, kalau
-sudah akan return index */
+sudah akan return index, kalau tidak akan return -1*/
 
+int riwayatPenyakitExists(ListUser* DataUser, String penyakit);
+/* cek apakah user dengan penyakit tertentu ada atau tidak, kalau ada akan return index,
+kalau tidak akan return -1*/
 #endif

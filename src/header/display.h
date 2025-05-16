@@ -29,12 +29,15 @@ void tampilkanPilihanSortir();
 void tampilkanUrutanSortir();
 /* Menampilkan urutan sortir pada saat hendak melihat user/pasien/dokter */
 
-void tampilkanUser(ListUser DataUser);
+void tampilkanUser(ListUser DataUser, char* tugas, int indeks);
 /* Menampilkan user yang ada kecuali manager*/
 
-void tampilkanDokter(ListUser DataUser);
+void tampilkanDokter(ListUser DataUser, char* tugas, int indeks);
 /* Menampilkan dokter saja*/
 
-void tampilkanPasien(ListUser DataUser);
+void tampilkanPasien(ListUser DataUser, char* tugas, int indeks, char* penyakit);
 /* Menampilkan pasien saja*/
+
+void tampilkanPilihanCariUser(char* role);
+/* Menampilkan pilihan saat mau mencari user berdasarkan role*/
 #endif

@@ -26,4 +26,6 @@ int binarySearchID(user* DataUser, int left, int right, int target);
 int binarySearchString(user* DataUser, int left, int right, String target, char* field);
 /* Melakukan binarysearch berdasarkan username riwayat penyakit, return -1 jika not found*/
 
+int sortBasedOn(ListUser* DataUser,int choice, int order, char* role);
+/* Melakukan sort berdasarkan pilihan dan urutan tertentu*/
 #endif
