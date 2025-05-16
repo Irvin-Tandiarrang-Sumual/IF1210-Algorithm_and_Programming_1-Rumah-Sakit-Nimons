@@ -30,6 +30,8 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
             printf("Password salah! Silahkan login ulang.\n");
         }
     }
+    free(&usrname);
+    free(&pword);
 }
 
 void registrasi(ListUser* DataUser, boolean pasien){
@@ -44,12 +46,16 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // Cekk syntax penulisan nama
     if (!(validateUsernameSyntax(usrname))){
         printf("Registrasi gagal! Syntax username tidak valid.\n");
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
     // Cek syntax penulisan password
     if (!(validatePasswordSyntax(pword))){
         printf("Registrasi gagal! Syntax password tidak valid.\n");
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
@@ -95,6 +101,10 @@ void registrasi(ListUser* DataUser, boolean pasien){
     } else {
         printf("Dokter %s berhasil ditambahkan!\n", pengguna.username.data);
     }
+
+    // Free supaya ga memmory leak
+    freeString(&usrname);
+    freeString(&pword);
 }
 
 void logout (int* state, int* idPengakses)
@@ -121,6 +131,7 @@ void lupa_password(ListUser* DataUser)
     // Kalo ga nemu lgsg balikin
     if (idx == -1){
         printf("Username tidak terdaftar\n");
+        freeString(&usrname);
         return;
     }
 
@@ -132,6 +143,8 @@ void lupa_password(ListUser* DataUser)
     printf("\n");
     if (strcmp(kodeUnik.data, kodeInput) != 0){
         printf("Kode Unik Salah!\n");
+        freeString(&kodeUnik);
+        freeString(&usrname);
         return;
     }
 
@@ -143,6 +156,9 @@ void lupa_password(ListUser* DataUser)
 
     if (!(validatePasswordSyntax(pword))){
         printf("Penggantian password gagal! Syntax password tidak valid.\n");
+        freeString(&kodeUnik);
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
@@ -326,9 +342,11 @@ void cari_user(ListUser DataUser, char* role){
             } else { // pasien
                 tampilkanPasien(DataUser, "cari", idx,NULL);
             }
+            freeString(&nama);
             return;
         } else {
             printf("\nTidak ditemukan %s dengan nama %s!\n", role, nama.data);
+            freeString(&nama);
             return;
         }
     } else { // choice == 3 (khusus untuk pasien)
@@ -347,12 +365,14 @@ void cari_user(ListUser DataUser, char* role){
         int idx = riwayatPenyakitExists(&DataUser, penyakit);
         if (idx == -1){
             printf("\nTidak ditemukan %s dengan riwayat penyakit %s!\n", role, penyakit.data);
+            freeString(&penyakit);
             return;
         }
 
         // Melakukan sortir tergantung pilihan dan urutan
         sortBasedOn(&DataUser, sortChoice, order, role);
         tampilkanPasien(DataUser, "cari_penyakit", -1, penyakit.data);
+        freeString(&penyakit);
     }
 }
 
