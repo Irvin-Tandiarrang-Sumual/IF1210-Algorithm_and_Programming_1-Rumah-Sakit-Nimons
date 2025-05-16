@@ -569,6 +569,7 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
             setString(&command2, token);
         }
         if (compareInSensitive(command, commandHelp) == 0) {
+            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
             int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
             menu_help(status, DataUser->buffer[idx].username.data);
         }
