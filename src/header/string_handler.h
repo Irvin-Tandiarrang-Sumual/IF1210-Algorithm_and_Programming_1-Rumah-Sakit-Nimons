@@ -1,0 +1,22 @@
+#ifndef STRING_HANDLER_H
+#define STRING_HANDLER_H
+
+#include "algorithm.h"
+#include "creator.h"
+#include "display.h"
+#include "file_handler.h"
+#include "struct.h"
+#include "validator.h"
+
+void freeString(String* str);
+/* Membebaskan String agar tidak mengakibatkan memmory leak*/
+
+void createString(String* str);
+/* Membuat string*/
+
+void getString(String* str);
+/* Meminta input dalam bentuk string*/
+
+void setString(String* str, const char* token);
+/* Fungsi untuk membuat suatu String sesuai dengan token */
+#endif

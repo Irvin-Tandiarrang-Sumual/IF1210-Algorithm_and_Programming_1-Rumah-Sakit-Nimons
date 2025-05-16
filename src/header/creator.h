@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "file_handler.h"
 #include "struct.h"
+#include "display.h"
 #include "validator.h"
 
 char toLower(char c);

@@ -3,6 +3,7 @@
 
 #include "algorithm.h"
 #include "creator.h"
+#include "display.h"
 #include "struct.h"
 #include "validator.h"
 
