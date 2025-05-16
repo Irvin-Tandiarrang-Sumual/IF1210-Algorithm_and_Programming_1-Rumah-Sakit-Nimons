@@ -56,41 +56,75 @@ void tampilkanUrutanSortir(){
     printf(">>> Pilihan: ");
 }
 
-void tampilkanUser(ListUser DataUser){
+void tampilkanUser(ListUser DataUser, char* tugas, int indeks){
+    /*tugas bisa cari /*/
     printf("+----+-----------+-----------+------------+\n");
     printf("| ID | Nama      | Role      | Penyakit   |\n");
     printf("+----+-----------+-----------+------------+\n");
-    for (int i = 0; i < DataUser.nEff; i++) { // Menampilkan kecuali manager
-        if (strcmp(DataUser.buffer[i].role.data, "manager") != 0) {
-            printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser.buffer[i].id, 
-            DataUser.buffer[i].username.data, DataUser.buffer[i].role.data, 
-            DataUser.buffer[i].riwayat_penyakit.data);
+    if (strcmp(tugas, "lihat") == 0){
+        for (int i = 0; i < DataUser.nEff; i++) { // Menampilkan kecuali manager
+            if (strcmp(DataUser.buffer[i].role.data, "manager") != 0) {
+                printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser.buffer[i].id, 
+                DataUser.buffer[i].username.data, DataUser.buffer[i].role.data, 
+                DataUser.buffer[i].riwayat_penyakit.data);
+            }
         }
+    } else { // tugasnya "cari" aja
+        printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser.buffer[indeks].id, 
+            DataUser.buffer[indeks].username.data, DataUser.buffer[indeks].role.data, 
+            DataUser.buffer[indeks].riwayat_penyakit.data);
     }
     printf("+----+-----------+-----------+------------+\n");
 }
 
-void tampilkanDokter(ListUser DataUser){
+void tampilkanDokter(ListUser DataUser, char* tugas, int indeks){
     printf("+----+-----------+\n");
     printf("| ID | Nama      |\n");
     printf("+----+-----------+\n");
-    for (int i = 0; i < DataUser.nEff; i++) {
-        if (strcmp(DataUser.buffer[i].role.data, "dokter") == 0){
-            printf("| %-2d | %-9s |\n", DataUser.buffer[i].id, DataUser.buffer[i].username.data);
-        }
+    if (strcmp(tugas, "lihat") == 0) {
+        for (int i = 0; i < DataUser.nEff; i++) {
+            if (strcmp(DataUser.buffer[i].role.data, "dokter") == 0){
+                printf("| %-2d | %-9s |\n", DataUser.buffer[i].id, DataUser.buffer[i].username.data);
+            }
+        } 
+    } else { // cari
+        printf("| %-2d | %-9s |\n", DataUser.buffer[indeks].id, DataUser.buffer[indeks].username.data);
     }
     printf("+----+-----------+\n");
 }
 
-void tampilkanPasien(ListUser DataUser){
+void tampilkanPasien(ListUser DataUser, char* tugas, int indeks, char* penyakit){
     printf("+----+-----------+------------+\n");
     printf("| ID | Nama      | Penyakit   |\n");
     printf("+----+-----------+------------+\n");
-    for (int i = 0; i < DataUser.nEff; i++) {
-        if (strcmp(DataUser.buffer[i].role.data, "pasien") == 0){
-            printf("| %-2d | %-9s | %-10s |\n", DataUser.buffer[i].id, 
-                DataUser.buffer[i].username.data, DataUser.buffer[i].riwayat_penyakit.data);
+    if (strcmp(tugas, "lihat") == 0){
+        for (int i = 0; i < DataUser.nEff; i++) {
+            if (strcmp(DataUser.buffer[i].role.data, "pasien") == 0){
+                printf("| %-2d | %-9s | %-10s |\n", DataUser.buffer[i].id, 
+                    DataUser.buffer[i].username.data, DataUser.buffer[i].riwayat_penyakit.data);
+            }
+        }
+    } else if (strcmp(tugas, "cari") == 0){
+        printf("| %-2d | %-9s | %-10s |\n", DataUser.buffer[indeks].id, 
+        DataUser.buffer[indeks].username.data, DataUser.buffer[indeks].riwayat_penyakit.data);
+    } else { // tugas = "cari_penyakit"
+        for (int i = 0; i < DataUser.nEff; i++) {
+            if (strcmp(DataUser.buffer[i].riwayat_penyakit.data, penyakit) == 0
+                && strcmp(DataUser.buffer[i].role.data, "pasien") == 0){ // tampilkan pasien aja
+                printf("| %-2d | %-9s | %-10s |\n", DataUser.buffer[i].id, 
+                    DataUser.buffer[i].username.data, DataUser.buffer[i].riwayat_penyakit.data);
+            }
         }
     }
     printf("+----+-----------+------------+\n");
+}
+
+void tampilkanPilihanCariUser(char* role){
+    printf("Cari berdasarkan?\n");
+    printf("1. ID\n");
+    printf("2. Nama\n");
+    if (strcmp(role, "pasien") == 0){
+        printf("3. Penyakit\n");
+    }
+    printf(">>> Pilihan: ");
 }

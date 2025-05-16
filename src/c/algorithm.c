@@ -204,3 +204,19 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
     }
     return -1; // Not found
 }
+
+int sortBasedOn(ListUser* DataUser,int choice, int order, char* role){
+    if(choice == 1 && order == 1){ // Berdasarkan ID dan menaik
+        mergeSortID(DataUser, 0, &DataUser->nEff - 1, TRUE);
+        printf("\nMenampilkan %s dengan ID terurut ascending...\n", role);
+    } else if (choice == 1 && order == 2){ // Berdasarkan ID dan menurun
+        mergeSortID(DataUser, 0, &DataUser->nEff - 1, FALSE);
+        printf("\nMenampilkan %s dengan ID terurut descending...\n", role);     
+    } else if (choice == 2 && order == 1) {// Berdasrkan Nama dan menaik
+        mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+        printf("\nMenampilkan %s dengan Nama terurut ascending...\n", role);
+    } else { // Berdasarkan nama dan menurun
+        mergeSortString(&DataUser, 0, DataUser->nEff - 1, FALSE, "username");
+        printf("\nMenampilkan %s dengan Nama terurut descending...\n", role);
+    }    
+}

@@ -55,3 +55,12 @@ int userExists(ListUser* DataUser, String username){
     }   
     return -1; // Not found
 }
+
+int riwayatPenyakitExists(ListUser* DataUser, String penyakit){
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(penyakit, DataUser->buffer[i].riwayat_penyakit) == 0){ // Ketemu
+            return i;
+        }
+    }   
+    return -1; // Not found
+}
