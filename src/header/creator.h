@@ -6,6 +6,7 @@
 #include "file_handler.h"
 #include "string_handler.h"
 #include "struct.h"
+#include "display.h"
 #include "validator.h"
 
 char toLower(char c);
@@ -30,6 +31,12 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
 /* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
+void createString(String* str);
+/* Fungsi deklarasi suatu String dengan str.data = NULL & str.length = 0 */
+
+void setString(String* str, const char* token);
+/* Fungsi untuk membuat suatu String sesuai dengan token */
+
 char* strTokenize(char* str, const char* pemisah);
 /* strtok buatan sendiri */
 
@@ -43,6 +50,12 @@ int cekRole(ListUser* DataUser, int indeks);
 /* Mengembalikan role dalam bentuk angka,
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 
-void freeListUser(ListUser* DataUser);
-/* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
+void freeString(String* str);
+
+// Fungsi untuk mengkonversi kode ruangan ke ID numerik
+int kodeRuanganKeId(Denah* rumahSakit, const char* kode);
+
+// Fungsi untuk mengkonversi ID numerik ke kode ruangan
+String idKeKodeRuangan(Denah* rumahSakit, int id);
+
 #endif

@@ -283,18 +283,19 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
     return TRUE;
 }
 
-void saveFileUser(const char* filename, ListUser *DataUser){
-    FILE *file = fopen(filename, "w");
+
+void savefile(const char* filename, ListUser *DataUser){
+    FILE *f = fopen(filename, "w");
 
     // Tulis header dulu (baris pertama)
-    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
-    fprintf(file, "tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
-    fprintf(file, "saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
-    fprintf(file, "kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
+    fprintf(f, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
+    fprintf(f, "tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
+    fprintf(f, "saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
+    fprintf(f, "kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
 
     // Tulis data user dari baris ke-2
     for (int i = 0; i < DataUser->nEff; i++){
-        char line[512];
+        char line[256];
         sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d", 
             DataUser->buffer[i].id, 
             DataUser->buffer[i].username.data, 
@@ -312,15 +313,15 @@ void saveFileUser(const char* filename, ListUser *DataUser){
             DataUser->buffer[i].kadar_kolesterol,
             DataUser->buffer[i].kadar_kolesterol_ldl,
             DataUser->buffer[i].trombosit);
-        fprintf(file, "%s\n", line);
+        fprintf(f, "%s\n", line);
     }
-    fclose(file);
+    fclose(f);
 }
 
 boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     FILE* file = fopen(filename, "r");
     if (file == NULL){
-        return FALSE;
+        return 0;
     }
     // Ambil input baris kolom
     char size[16];
@@ -328,9 +329,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Take first line
     fgets(size, sizeof(size), file);
     char* token = strtok(size, " \n");
-    rumahSakit->kolom = atoi(token); // kolom
+    rumahSakit->baris = atoi(token); // kolom
     token = strtok(NULL, " \n");
-    rumahSakit->baris = atoi(token); // baris
+    rumahSakit->kolom = atoi(token); // baris
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     int roomCount = rumahSakit->kolom * rumahSakit->baris;
@@ -344,7 +345,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Siapin ruangan
     rumahSakit->ruangan = malloc(roomCount * sizeof(Ruangan));
     if (rumahSakit->ruangan == NULL){
-        return FALSE; // FAIL
+        return 0; // FAIL
     }
 
     // Ambil info untuk masing-masing ruangan
@@ -361,7 +362,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
         }
 
         if (rumahSakit->ruangan[i].pasienID == NULL){
-            return 3; // FAIL
+            return 0; // FAIL
         }
         rumahSakit->ruangan[i].jumlahPasien = 0;
 
@@ -392,5 +393,5 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Cek dulu isinya ** lanjut part 2
     // Ambil info tentang obat
     fclose(file);
-    return TRUE;
+    return 1;
 }

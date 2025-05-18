@@ -51,4 +51,6 @@ void minum_obat();
 void minum_penawar();
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
+
+void master_menu(int status, ListUser* DataUser, Denah* rumahSakit);
 #endif

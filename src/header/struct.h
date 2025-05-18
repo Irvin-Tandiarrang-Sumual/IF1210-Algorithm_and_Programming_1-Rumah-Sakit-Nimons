@@ -121,20 +121,6 @@ typedef struct {
     int kapasitas;
     Ruangan* ruangan;
 } Denah;
-
-
-// typedef struct {
-//     int patientID;
-//     int* medicineIDs;    // dynamic array
-//     int medCount;
-// } OwnMed;
-
-
-// typedef struct{
-//     int medCount;
-//     OwnMed* med;         // length = medCount
-// } ConfigData;
-
 // Ruangan
 // typedef struct
 // {

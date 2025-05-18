@@ -1,4 +1,6 @@
-#include "function.h"
+#include "header/function.h"
+#include <stdio.h>
+#include <stdlib.h>
 void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
@@ -30,8 +32,8 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
             printf("Password salah! Silahkan login ulang.\n");
         }
     }
-    free(&usrname);
-    free(&pword);
+    // free(&usrname);
+    // free(&pword);
 }
 
 void registrasi(ListUser* DataUser, boolean pasien){
@@ -205,7 +207,7 @@ void tampilkanDenah(Denah* denah){
     // Print garis pembatas atas
     printf("  +");
     for (int i = 0; i < denah->kolom; i++) {
-        printf("-----+");
+        printf("----+");
     }
     printf("\n");
 
@@ -227,13 +229,13 @@ void tampilkanDenah(Denah* denah){
         // Print garis pembatas bawah
         printf("  +");
         for (int j = 0; j < denah->kolom; j++) {
-            printf("-----+");
+            printf("----+");
         }
         printf("\n");
     }
 }
 
-void tampilkaRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
+void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     // Parse input ruangan (format A1, B2, etc)
     char baris = ruanganInput[0];
     int kolom = atoi(ruanganInput + 1);
@@ -313,7 +315,7 @@ void cari_user(ListUser DataUser, char* role){
         printf("\n>>> Masukkan nomor ID %s: ", role);
         scanf("%i", &id);
         // Bisa langsung binarysearch karena DataUser input sudah terurut based on ID secara menaik
-        int idx = binarySearchID(&DataUser, 0, DataUser.nEff - 1, id); 
+        int idx = binarySearchID(DataUser.buffer, 0, DataUser.nEff - 1, id); 
         if (idx != -1 && strcmp(DataUser.buffer[idx].role.data, "manager") != 0){ // Selain manager
             printf("\nMenampilkan %s dengan nomor ID %d...\n",role, id);
             if (strcmp(role, "user") == 0){
@@ -451,15 +453,15 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     // Kasus 4: Ruangan tidak kosong dan dokter sudah diassign di ruang lain
     else // rumahSakit->ruangan[idxRuangan].dokterID != -1 && ruanganTugas != -1)
     {
-        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, ruang);
+        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, kodeRuanganTugas);
         printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n",
-            kodeRuanganTugas, DataUser->buffer[idDokterPendahulu].username.data);
+            ruang, DataUser->buffer[idDokterPendahulu].username.data);
     }
 }
 
-void diagnosis ();
+void diagnosis();
 
-void ngobatin ();
+void ngobatin();
 
 void aku_boleh_pulang_ga_dok();
 
@@ -478,7 +480,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     scanf(" %c", &choice);
     // kalo iya save dulu
     if (choice == 'Y' || choice == 'y'){
-        saveFileUser(fileUser, DataUser);
+        savefile(fileUser, DataUser);
         printf("Data berhasil disimpan.\n");
     } else {
         printf("Data tidak disimpan.\n");
@@ -487,4 +489,172 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     freeListUser(DataUser);
     
     printf("Keluar dari program...\n");
+}
+
+void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
+{
+    char input[100];
+    char *token;
+    String command;
+    createString(&command);
+    String command2;
+    createString(&command2);
+
+    String commandHelp;
+    createString(&commandHelp);
+    setString(&commandHelp, "help");
+    String commandExit;
+    createString(&commandExit);
+    setString(&commandExit, "exit");
+    String(commandLogin);
+    createString(&commandLogin);
+    setString(&commandLogin, "login");
+    String commandLogout;
+    createString(&commandLogout);
+    setString(&commandLogout, "logout");
+    String commandLihatDenah;
+    createString(&commandLihatDenah);
+    setString(&commandLihatDenah, "lihat_denah");
+    String commandLihatRuangan;
+    createString(&commandLihatRuangan);
+    setString(&commandLihatRuangan, "lihat_ruangan");
+    String commandRegister;
+    createString(&commandRegister);
+    setString(&commandRegister, "register");
+    String commandTambahDokter;
+    createString(&commandTambahDokter);
+    setString(&commandTambahDokter, "tambah_dokter");
+    String commandAssignDokter;
+    createString(&commandAssignDokter);
+    setString(&commandAssignDokter, "assign_dokter");
+    String commandLihatUser;
+    createString(&commandLihatUser);
+    setString(&commandLihatUser, "lihat_user");
+    String commandLihatPasien;
+    createString(&commandLihatPasien);
+    setString(&commandLihatPasien, "lihat_pasien");
+    String commandLihatDokter;
+    createString(&commandLihatDokter);
+    setString(&commandLihatDokter, "lihat_dokter");
+    String commandCariUser;
+    createString(&commandCariUser);
+    setString(&commandCariUser, "cari_user");
+    String commandCariPasien;
+    createString(&commandCariPasien);
+    setString(&commandCariPasien, "cari_pasien");
+    String commandCariDokter;
+    createString(&commandCariDokter);
+    setString(&commandCariDokter, "cari_dokter");
+
+
+    int id = -1;
+    printf("=======================================================\n");
+    printf("|\\ ._ _  _ ._  _     _   |\\/| _ _o _ _ |  |~) _ |_|\n");
+    printf("| \\| | |(_)| |(_)\\//(_|  |  |}_(_|(_(_||  |_)(_| _|\n");
+    printf("=======================================================\n");
+    printf("\n");
+    printf("Selamat datang di rumah sakit para nimons, kamu bisa mencoba untuk login terlebih dahulu:\n");
+    while (1) {
+
+        printf(">>> ");
+        do {
+            fgets(input, 101, stdin);
+            input[strcspn(input, "\r\n")] = '\0'; // menghilangkan newline
+        } while (input[0] == '\0');
+
+        token = strTokenize(input, " ");
+        setString(&command, token);
+        token = strTokenize(NULL, " ");
+        if (token != NULL) {
+            setString(&command2, token);
+        }
+        if (compareInSensitive(command, commandHelp) == 0) {
+            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
+            int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
+            menu_help(status, DataUser->buffer[idx].username.data);
+        }
+        else if (compareInSensitive(command, commandExit) == 0) {
+            exitProgram("src/file/datafile/user.csv", DataUser);
+            break;
+        }
+        else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
+            login(DataUser, &status, &id);
+        }
+        else if (compareInSensitive(command, commandLogout) == 0) {
+            logout(&status, &id);
+        }
+        else if (compareInSensitive(command, commandLihatDenah) == 0) {
+            tampilkanDenah(rumahSakit);
+        }
+        else if (compareInSensitive(command, commandLihatRuangan) == 0) {
+            if (command2.data == NULL) {
+                printf("Masukkan kode ruangan\n");
+            }
+            else {
+                tampilkanRuangan(rumahSakit, DataUser, command2.data);
+            }
+        }
+        else if (compareInSensitive(command, commandRegister) == 0 || compareInSensitive(command, commandTambahDokter) == 0) {
+            if (status == 0 && compareInSensitive(command, commandRegister) == 0) {
+                registrasi(DataUser, TRUE);
+            }
+            else if (compareInSensitive(command, commandTambahDokter) == 0){
+                if (status == 1){
+                    registrasi(DataUser, FALSE);
+                }
+                else {
+                    printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
+                }
+            }
+            else {
+                printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
+            }
+        }
+        else if (compareInSensitive(command, commandLihatUser) == 0 || compareInSensitive(command, commandLihatPasien) == 0 || compareInSensitive(command, commandLihatDokter) == 0) {
+            if (status == 1) {
+                char pil[100];
+                if (compareInSensitive(command, commandLihatUser) == 0){
+                    strcpy(pil, "user"); 
+                }
+                if (compareInSensitive(command, commandLihatPasien) == 0){
+                    strcpy(pil, "pasien");
+                }
+                if (compareInSensitive(command, commandLihatDokter) == 0){
+                    strcpy(pil, "dokter");
+                }
+                lihat_user_berdasarkan_role(*DataUser, pil);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur %s\n", command.data);
+            }
+        }
+        else if (compareInSensitive(command, commandCariUser) == 0 || compareInSensitive(command, commandCariPasien) == 0 || compareInSensitive(command, commandCariDokter) == 0) {
+            if (status == 1) { 
+                char pil[100];
+                if (compareInSensitive(command, commandCariUser) == 0) {
+                    strcpy(pil, "user"); 
+                } 
+                else if (compareInSensitive(command, commandCariPasien) == 0) {
+                    strcpy(pil, "pasien");
+                } 
+                else if (compareInSensitive(command, commandCariDokter) == 0) {
+                    strcpy(pil, "dokter");
+                }
+                cari_user(*DataUser, pil);
+            } else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur %s\n", command.data);
+            }
+        }
+        else if (compareInSensitive(command, commandAssignDokter) == 0) {
+            if (status == 1) {
+                assignDokter(rumahSakit, DataUser);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");
+            }
+        }
+        else {
+            printf("waduhh itu apa yaa?\n");
+        }
+    }
 }
