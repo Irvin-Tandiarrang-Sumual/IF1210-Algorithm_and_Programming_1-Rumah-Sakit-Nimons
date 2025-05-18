@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "queue.h"
 #include "struct.h"
 #include "validator.h"
 

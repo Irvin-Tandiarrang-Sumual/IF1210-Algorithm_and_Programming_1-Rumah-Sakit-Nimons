@@ -4,9 +4,9 @@
 #include "algorithm.h"
 #include "display.h"
 #include "file_handler.h"
+#include "queue.h"
 #include "string_handler.h"
 #include "struct.h"
-#include "display.h"
 #include "validator.h"
 
 char toLower(char c);
@@ -44,4 +44,6 @@ int cekRole(ListUser* DataUser, int indeks);
 /* Mengembalikan role dalam bentuk angka,
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 
+String nomorKeKodeRuangan(Denah* rumahSakit, int nomor);
+/* Mengubah nomor ruangan ke kode, misalnya dari 1 ke A1*/
 #endif

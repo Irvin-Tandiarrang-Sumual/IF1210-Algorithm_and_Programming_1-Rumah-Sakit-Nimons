@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "queue.h"
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
@@ -31,7 +32,7 @@ void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
 
 void cari_user(ListUser DataUser, char* role);
 
-void lihat_antrean();
+void lihat_antrean(Denah rumahSakit, ListUser dataUser);
 
 // void tambah_dokter();
 void assignDokter(Denah* rumahSakit, ListUser* DataUser);

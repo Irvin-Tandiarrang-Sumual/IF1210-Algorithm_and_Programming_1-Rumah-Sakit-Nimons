@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "creator.h"
 #include "file_handler.h"
+#include "queue.h"
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
@@ -40,4 +41,7 @@ void tampilkanPasien(ListUser DataUser, char* tugas, int indeks, char* penyakit)
 
 void tampilkanPilihanCariUser(char* role);
 /* Menampilkan pilihan saat mau mencari user berdasarkan role*/
+
+void tampilkanAntrean(queuePasien pasien, ListUser dataUser);
+/* Menampilan isi antrean di suatu ruangan*/
 #endif

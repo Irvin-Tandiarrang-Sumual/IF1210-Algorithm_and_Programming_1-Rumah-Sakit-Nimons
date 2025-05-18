@@ -111,9 +111,17 @@ typedef struct
 } ListObatPenyakit;
 
 typedef struct {
+    int* idPasien;
+    int capacity;
+    int head;
+    int tail;
+} queuePasien;
+
+typedef struct {
     int dokterID;
     int jumlahPasien;
     int* pasienID;
+    queuePasien antreanPasien;
 } Ruangan;
 
 typedef struct {
@@ -122,6 +130,7 @@ typedef struct {
     int kapasitas;
     Ruangan* ruangan;
 } Denah;
+
 // Ruangan
 // typedef struct
 // {
