@@ -7,7 +7,8 @@
 #include "string.h"
 
 #define MAX_READLINE 1024
-#define MAX_STRING 100
+#define MAX_STRING 512
+#define UNEXISTS -1 
 // String
 typedef struct
 {
@@ -134,6 +135,19 @@ typedef struct {
 //     String username;
 //     String password;
 // }manager;
+
+
+// typedef struct {
+//     int patientID;
+//     int* medicineIDs;    // dynamic array
+//     int medCount;
+// } OwnMed;
+
+
+// typedef struct{
+//     int medCount;
+//     OwnMed* med;         // length = medCount
+// } ConfigData;
 
 // Dokter
 // typedef struct

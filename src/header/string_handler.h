@@ -12,7 +12,7 @@ void freeString(String* str);
 /* Membebaskan String agar tidak mengakibatkan memmory leak*/
 
 void createString(String* str);
-/* Membuat string*/
+/* Fungsi deklarasi suatu String dengan str.data = NULL & str.length = 0 */
 
 void getString(String* str);
 /* Meminta input dalam bentuk string*/
