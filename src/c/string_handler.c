@@ -8,7 +8,7 @@ void createString(String* str) {
 }
 
 void getString(String* str) {
-    char input[512];
+    char input[MAX_STRING];
     scanf("%511s", input);
     createString(str);
     setString(str, input);

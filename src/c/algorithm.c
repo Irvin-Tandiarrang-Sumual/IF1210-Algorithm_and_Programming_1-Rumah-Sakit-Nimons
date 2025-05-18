@@ -174,7 +174,7 @@ int binarySearchID(user* DataUser, int left, int right, int target){
             left = mid + 1; // Cari di sebelah kanan
         }
      }
-     return -1;
+     return UNEXISTS;
 }
 
 int binarySearchString(user* DataUser, int left, int right, String target, char* field){
@@ -202,7 +202,7 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
             left = mid + 1;
         }
     }
-    return -1; // Not found
+    return UNEXISTS; // Not found
 }
 
 int sortBasedOn(ListUser* DataUser,int choice, int order, char* role){

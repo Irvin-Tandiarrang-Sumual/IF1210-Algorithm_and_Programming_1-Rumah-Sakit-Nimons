@@ -53,7 +53,7 @@ int userExists(ListUser* DataUser, String username){
             return i;
         }
     }   
-    return -1; // Not found
+    return UNEXISTS; // Not found
 }
 
 int riwayatPenyakitExists(ListUser* DataUser, String penyakit){
@@ -62,5 +62,5 @@ int riwayatPenyakitExists(ListUser* DataUser, String penyakit){
             return i;
         }
     }   
-    return -1; // Not found
+    return UNEXISTS; // Not found
 }

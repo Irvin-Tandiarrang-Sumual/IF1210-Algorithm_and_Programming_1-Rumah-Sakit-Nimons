@@ -173,7 +173,7 @@ int randomIDGenerator(ListUser* DataUser){
     int random;
     do{
         random = min + rand() % (max - min + 1);
-    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != -1));
+    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != UNEXISTS));
     return random;
 }
 
