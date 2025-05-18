@@ -201,3 +201,17 @@ void freeListUser(ListUser* DataUser){
     free(DataUser->buffer);
     DataUser->buffer = NULL;
 }
+
+String nomorKeKodeRuangan(Denah* rumahSakit, int nomor) { 
+    String result;
+    createString(&result);
+
+    int baris = nomor / rumahSakit->kolom;   
+    int kolom = nomor % rumahSakit->kolom;   
+
+    char kode[16];
+    snprintf(kode, sizeof(kode), "%c%d", 'A' + baris, kolom + 1);
+
+    setString(&result, kode);
+    return result;
+}

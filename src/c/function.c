@@ -378,7 +378,22 @@ void cari_user(ListUser DataUser, char* role){
     }
 }
 
-void lihat_antrean();
+void lihat_antrean(Denah rumahSakit, ListUser dataUser){
+    // Kasih lihat denah secara keseluruhan dulu
+    tampilkanDenah(&rumahSakit);
+
+    // tampilkan ruangan yang tidak kosong
+    int size = rumahSakit.baris * rumahSakit.kolom;
+    for (int i = 0; i < size; i++){
+        if (rumahSakit.ruangan[i].jumlahPasien != 0){
+            String kodeRuangan = nomorKeKodeRuangan(&rumahSakit, i);
+            tampilkanRuangan(&rumahSakit, &dataUser, kodeRuangan.data);
+
+            // Tampilin isi antrean
+            tampilkanAntrean(rumahSakit.ruangan[i].antreanPasien, dataUser);
+        }
+    }
+}
 
 void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     // Minta input username
