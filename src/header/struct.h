@@ -128,7 +128,7 @@ typedef struct {
     int kolom; // Panjang
     int baris; // Lebar
     int kapasitas;
-    Ruangan* ruangan;
+    Ruangan** ruangan;
 } Denah;
 
 // Ruangan
