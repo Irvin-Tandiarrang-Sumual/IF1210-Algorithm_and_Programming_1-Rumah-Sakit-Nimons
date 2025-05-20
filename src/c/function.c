@@ -1,180 +1,171 @@
 #include "header/function.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-void login(ListUser *DataUser, int *state, int *idPengakses)
+void login (ListUser* DataUser, int* state, int* idPengakses)
 {
     // return 0(false), 1(manager), 2(dokter), 3(pasien)
-    // Minta input username
-    char usn[512];
-    printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
-
-    // Minta input password
-    char pw[512];
-    printf("Password: ");
-    scanf("%511s", pw); // Buat prevent overflow
-
+    // Minta input username dan password
     String usrname, pword;
-    createString(&usrname);
-    createString(&pword);
-    setString(&usrname, usn);
-    setString(&pword, pw);
+    printf("Username: ");
+    getString(&usrname);
+    printf("Password: ");
+    getString(&pword);
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    // Indeks login
-    int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
+    // Cek apakah user sudah ada atau belum
+    int idx = userExists(DataUser, usrname);
 
-    // Cek username
-    // Cek sudah terdaftar atau belum
-    *idPengakses = -1; // Default (gagal)
-    *state = 0;        // Default (gagal)
-
-    if (idx == -1) {
+    *idPengakses = UNEXISTS; // Default (gagal)
+    *state = 0; // Default (gagal)
+    if (idx == UNEXISTS){
         // Belum terdaftar
         printf("Pengguna dengan nama %s belum terdaftar.\n", usrname.data);
-    }
-    else {
+    } else {
         // Sudah terdaftar
         // Cek passwordnya
-        if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0) {
+        if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0){
             // Password valid
-            if (strcmp(DataUser->buffer[idx].role.data, "pasien") == 0) {
-                printf("Selamat pagi %s! Ada keluhan apa?\n", usrname.data);
-            }
-            else if (strcmp(DataUser->buffer[idx].role.data, "dokter") == 0) {
-                printf("Selamat pagi dokter %s!\n", usrname.data);
-            }
-            else if (strcmp(DataUser->buffer[idx].role.data, "manager") == 0) {
-                printf("Selamat pagi manager %s!\n", usrname.data);
-            }
+            printf("%s Berhasil login.\n", usrname.data);
             *idPengakses = DataUser->buffer[idx].id;
             *state = cekRole(DataUser, idx);
-        }
-        else {
+        } else {
             // Password ga valid
             printf("Password salah! Silahkan login ulang.\n");
         }
     }
+    freeString(&usrname);
+    freeString(&pword);
 }
 
-void register_pasien(ListUser *DataUser)
-{
-    // Minta input username
-    char usn[512];
-    printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
-
-    // Minta input password
-    char pw[512];
-    printf("Password: ");
-    scanf("%511s", pw); // Buat prevent overflow
-
+void registrasi(ListUser* DataUser, boolean pasien){
+    // TRUE -> pasien, FALSE -> DOKTER
+    // Minta input username & password
     String usrname, pword;
-    createString(&usrname);
-    createString(&pword);
-    setString(&usrname, usn);
-    setString(&pword, pw);
+    printf("Username: ");
+    getString(&usrname);
+    printf("Password: ");
+    getString(&pword);
 
     // Cekk syntax penulisan nama
-    if (!(validateUsernameSyntax(usrname))) {
+    if (!(validateUsernameSyntax(usrname))){
         printf("Registrasi gagal! Syntax username tidak valid.\n");
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
     // Cek syntax penulisan password
-    if (!(validatePasswordSyntax(pword))) {
+    if (!(validatePasswordSyntax(pword))){
         printf("Registrasi gagal! Syntax password tidak valid.\n");
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-
-    // Cek sudah terdaftar atau belum
-    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1) {
-        // Sudah ada
-        printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+    // Cari username
+    int idx = userExists(DataUser, usrname);
+    if (idx != UNEXISTS){
+        if (pasien == TRUE){
+            printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+        } else {
+            printf("Sudah ada Dokter bernama %s!\n", usrname.data);
+        }
         return;
     }
+    // Create pengguna
+    user pengguna;
+    createUser(&pengguna);
+    pengguna.id = randomIDGenerator(DataUser);
+    pengguna.username = usrname;
+    pengguna.password = pword;
 
-    // Create pasiennya
-    user pasien;
-    String pas;
-    createString(&pas);
-    pas.data = "pasien";
-    createUser(&pasien);
-    pasien.id = DataUser->nEff + 1;
-    pasien.username = usrname;
-    pasien.password = pword;
-    pasien.role = pas;
+    if (pasien == TRUE){
+        char pas[7] = "pasien";
+        String rolePas;
+        createString(&rolePas);
+        setString(&rolePas, pas);
+        pengguna.role = rolePas;
+    } else {
+        char dok[7] = "dokter";
+        String roleDok;
+        createString(&roleDok);
+        setString(&roleDok, dok);
+        pengguna.role = roleDok;
+    }
 
     // Tambahin ke data user
-    DataUser->buffer[DataUser->nEff] = pasien;
+    DataUser->buffer[DataUser->nEff] = pengguna;
     DataUser->nEff++;
-    printf("Pasien %s berhasil ditambahkan!\n", pasien.username.data);
+    // Balikin biar selalu tersortir
+    mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
+
+    if (pasien == TRUE){
+        printf("Pasien %s berhasil ditambahkan!\n", pengguna.username.data);
+    } else {
+        printf("Dokter %s berhasil ditambahkan!\n", pengguna.username.data);
+    }
+
+    // Free supaya ga memmory leak
+    freeString(&usrname);
+    freeString(&pword);
 }
 
-void logout(int *state, int *idPengakses)
+void logout (int* state, int* idPengakses)
 {
-    if (*state == 0) {
+    if (*state == 0){
         printf("Logout gagal!\n");
         printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
-    }
-    else {
+    } else {
         printf("Sampai jumpa!\n");
-        *state = 0;        // reset belum login
-        *idPengakses = -1; // belum login
+        *state = 0; // reset belum login
+        *idPengakses = UNEXISTS; // belum login
     }
 }
 
-void lupa_password(ListUser *DataUser)
+void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
-    // kalo salah kasih pesan peringatan
-    char usn[512];
-    printf("Username: ");
-    scanf("%511s", usn);
     String usrname;
-    createString(&usrname);
-    setString(&usrname, usn);
+    getString(&usrname);
 
     // Cari dulu ada atau engga
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    int found = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-    if (found == -1) {
+    int idx = userExists(DataUser, usrname);
+
+    // Kalo ga nemu lgsg balikin
+    if (idx == UNEXISTS){
         printf("Username tidak terdaftar\n");
+        freeString(&usrname);
         return;
     }
 
     // Kalo username sudah terdaftar, test kode unik
     String kodeUnik = runLengthEncoding(usrname);
     printf("Kode Unik: ");
-    char kodeInput[512];
+    char kodeInput[MAX_STRING];
     scanf("%511s", kodeInput);
     printf("\n");
-    if (strcmp(kodeUnik.data, kodeInput) != 0) {
+    if (strcmp(kodeUnik.data, kodeInput) != 0){
         printf("Kode Unik Salah!\n");
+        freeString(&kodeUnik);
+        freeString(&usrname);
         return;
     }
 
     // Minta input password
-    char pw[512];
-    printf("Password baru: ");
-    scanf("%511s", pw); // Buat prevent overflow
-    printf("\n");
     String pword;
-    createString(&pword);
-    setString(&pword, pw);
-    if (!(validatePasswordSyntax(pword))) {
+    printf("Password baru: ");
+    getString(&pword);
+    printf("\n");
+
+    if (!(validatePasswordSyntax(pword))){
         printf("Penggantian password gagal! Syntax password tidak valid.\n");
+        freeString(&kodeUnik);
+        freeString(&usrname);
+        freeString(&pword);
         return;
     }
 
-    // kalo bener
-    // Minta input kode unik
-    // minta input password
     // ganti password di database
-    setString(&DataUser->buffer[found].password, pword.data);
+    setString(&DataUser->buffer[idx].password, pword.data);
     printf("Password berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
@@ -184,10 +175,8 @@ void lupa_password(ListUser *DataUser)
 }
 
 void menu_help(int status, char* name){
-    printf("nama : %s\n", name);
-    printf("status : %d\n", status);
     printf("=========== HELP ===========\n");
-    if (status <= 0 ){
+    if (status == 0 ){
         tampilkanHelpBelumLogin();
     }else if( status >= 1 && status <= 3){
         switch (status){
@@ -203,52 +192,13 @@ void menu_help(int status, char* name){
             break;
         }
     }
-    printf("Footnote\n");
-    printf("    1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
-    printf("    2. Jangan lupa untuk memasukkan input yang valid\n");
+    tampilkanFootnote();
 }
 
-
-// void denah_rumah_sakit(Denah* denah, ListUser* dataUser){
-//     // Minta command
-//     char command[64];
-//     printf("Masukkan command (LIHAT_DENAH/ LIHAT_RUANGAN <ruangan>): ");
-//     scanf("%63s", command);
-
-//     String cmd;
-//     cmd.data = NULL;
-//     setString(&cmd, command);
-
-//     String commandDenah;
-//     commandDenah.data = NULL;
-//     setString (&commandDenah, "LIHAT_DENAH");
-
-//     String commandRuangan;
-//     commandRuangan.data = NULL;
-//     setString (&commandRuangan, "LIHAT_RUANGAN");
-
-//     // Cek commandnya yang mana
-//     if (compareInSensitive(cmd, commandDenah) == 0){
-//         tampilkanDenah(denah);
-//     } else if (compareInSensitive(cmd, commandRuangan) == 0){
-//         char ruangan[16];
-//         scanf("%15s", ruangan);
-//         tampilkanRuangan(denah, dataUser, ruangan);
-//     } else {
-//         printf("Command tidak valid!\n");
-//     }
-
-//     // Free pointer-pointer yg dipake
-//     freeString(&cmd);
-//     freeString(&commandDenah);
-//     freeString(&commandRuangan);
-// }
-
-void tampilkanDenah(Denah *denah)
-{
+void tampilkanDenah(Denah* denah){
     printf("\n");
     // Print header kolom
-    printf("   ");
+    printf("    ");
     for (int i = 1; i <= denah->kolom; i++) {
         printf("%3d  ", i);
     }
@@ -260,20 +210,14 @@ void tampilkanDenah(Denah *denah)
         printf("----+");
     }
     printf("\n");
-
     // Print isi denah
     for (int i = 0; i < denah->baris; i++) {
         // Label baris (A, B, C, ...)
         printf("%c |", 'A' + i);
 
         for (int j = 0; j < denah->kolom; j++) {
-            int idx = i * denah->kolom + j;
-            if (denah->ruangan[idx].dokterID != 0) {
-                printf(" %c%d |", 'A' + i, j + 1);
-            }
-            else {
-                printf("     |");
-            }
+            printf(" %c%d |", 'A' + i, j + 1);
+
         }
         printf("\n");
 
@@ -287,6 +231,7 @@ void tampilkanDenah(Denah *denah)
 }
 
 void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
+void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     // Parse input ruangan (format A1, B2, etc)
     char baris = ruanganInput[0];
     int kolom = atoi(ruanganInput + 1);
@@ -299,478 +244,244 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     }
 
     // Siapin ruangan yang mo ditampilin
-    int idx = (baris - 'A') * denah->kolom + (kolom - 1);
-    Ruangan *ruangan = &denah->ruangan[idx];
+    int barisIdx = baris - 'A';
+    int kolomIdx = kolom - 1;
+    Ruangan ruanganDiTampilkan = denah->ruangan[barisIdx][kolomIdx];
 
     printf("\n--- Detail Ruangan %s ---\n", ruanganInput);
     printf("Kapasitas : %d\n", denah->kapasitas);
 
     // Cari data dokter
-    if (ruangan->dokterID != 0) {
-        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruangan->dokterID);
-        if (idxDokter != -1) {
+    if (ruanganDiTampilkan.dokterID != 0) {
+        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.dokterID);
+        if (idxDokter != UNEXISTS) {
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
+        } else {
+            printf("Dokter : -\n");
         }
-    }
-    else {
+    } else {
         printf("Dokter : -\n");
     }
 
     // Tampilkan pasien
     printf("Pasien di dalam ruangan:\n");
-    if (ruangan->jumlahPasien > 0) {
-        for (int i = 0; i < ruangan->jumlahPasien; i++) {
-            int idxPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruangan->pasienID[i]);
-            if (idxPasien != -1) {
+    if (ruanganDiTampilkan.jumlahPasien > 0) {
+        for (int i = 0; i < ruanganDiTampilkan.jumlahPasien; i++) {
+            int idxPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.pasienID[i]);
+            if (idxPasien != UNEXISTS) {
                 printf("  %d. %s\n", i + 1, dataUser->buffer[idxPasien].username.data);
-            }
-            else {
-                printf("  %d. (ID %d tidak ditemukan)\n", i + 1, ruangan->pasienID[i]);
+            } else {
+                printf("  %d. (ID %d tidak ditemukan)\n", i + 1, ruanganDiTampilkan.pasienID[i]);
             }
         }
-    }
-    else {
+    } else {
         printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
     }
     printf("---\n");
 }
 
-void lihat_user(ListUser *DataUser, int pil){
+void lihat_user_berdasarkan_role(ListUser DataUser, char* role){
+    // Minta kriteria menampilankanya
+    // role : dokter, pasien, user (general)
+    int choice, order;
+    tampilkanPilihanSortir();
+    scanf("%i", &choice);
+    tampilkanUrutanSortir();
+    scanf("%i", &order);
 
-    String str;
-    createString(&str);
-    if (pil == 1){
-        setString(&str, "semua pengguna");
-    }
-    else if (pil == 2){
-        setString(&str, "pasien");
-    }
-    else if (pil == 3){
-        setString(&str, "dokter");
-    }
+    sortBasedOn(&DataUser, choice, order, role);
 
-    printf("Urutkan berdasarkan?\n");
-    printf("1. ID\n");
-    printf("2. Nama\n");
-    printf(">>> Pilihan: ");
+    // Cek mo nampilin yg mana
+    if (strcmp(role, "pasien") == 0){
+        tampilkanPasien(DataUser, "lihat", UNEXISTS, NULL);
+    } else if (strcmp(role, "dokter") == 0){
+        tampilkanDokter(DataUser, "lihat", UNEXISTS);
+    } else { // dah pasti general
+        tampilkanUser(DataUser, "lihat", UNEXISTS); // Anggap aja indeksnya sembarang
+    }
+}
+
+void cari_user(ListUser DataUser, char* role){
+    // Tentukan based on apa dulu
+    tampilkanPilihanCariUser(role);
     int choice;
-    scanf("%d", &choice);
+    scanf("%i", &choice);
 
-    printf("\nUrutan sort?\n");
-    printf("1. ASC (A-Z)\n");
-    printf("2. DESC (Z-A)\n");
-    printf(">>> Pilihan: ");
-    int order;
-    scanf("%d", &order);
-
-    if (choice == 1){
-        if (order == 1){
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-            printf("\nMenampilkan %s dengan ID terurut ascending...\n", str.data);
-        }
-        else if (order == 2){
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, FALSE);
-            printf("\nMenampilkan %s dengan ID terurut descending...\n", str.data);
-        }
-    }
-    else if (choice == 2){
-        if (order == 1){
-            mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-            printf("\nMenampilkan %s dengan nama terurut ascending...\n", str.data);
-        }
-        else if (order == 2){
-            mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
-            printf("\nMenampilkan %s dengan nama terurut descending...\n", str.data);
-        }
-    }
-
-    if (pil == 1){
-        printf("+----+-----------+-----------+------------+\n");
-        printf("| ID | Nama      | Role      | Penyakit   |\n");
-        printf("+----+-----------+-----------+------------+\n");
-        for (int i = 0; i < DataUser->nEff; i++) {
-            if (strcmp(DataUser->buffer[i].role.data, "manager") == 0) continue;
-            printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data, DataUser->buffer[i].role.data, DataUser->buffer[i].riwayat_penyakit.data);
-        }
-        printf("+----+-----------+-----------+------------+\n");
-    }
-
-    else if (pil == 2){
-        printf("+----+-----------+------------+\n");
-        printf("| ID | Nama      | Penyakit   |\n");
-        printf("+----+-----------+------------+\n");
-        for (int i = 0; i < DataUser->nEff; i++) {
-            if (strcmp(DataUser->buffer[i].role.data, "pasien") == 0){
-                printf("| %-2d | %-9s | %-10s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data, DataUser->buffer[i].riwayat_penyakit.data);
+    if (choice == 1){ // Berdasarkan ID
+        int id;
+        printf("\n>>> Masukkan nomor ID %s: ", role);
+        scanf("%i", &id);
+        // Bisa langsung binarysearch karena DataUser input sudah terurut based on ID secara menaik
+        int idx = binarySearchID(DataUser.buffer, 0, DataUser.nEff - 1, id); 
+        if (idx != UNEXISTS && strcmp(DataUser.buffer[idx].role.data, "manager") != 0){ // Selain manager
+            printf("\nMenampilkan %s dengan nomor ID %d...\n",role, id);
+            if (strcmp(role, "user") == 0){
+                tampilkanUser(DataUser, "cari", idx);
+            } else if (strcmp(role, "dokter") == 0) {
+                tampilkanDokter(DataUser, "cari", idx);
+            } else { // pasien
+                tampilkanPasien(DataUser, "cari", idx, NULL);
             }
+            return;
+        } else {
+            printf("\nTidak ditemukan %s dengan nomor ID %d!\n",role, id);
+            return;
         }
-        printf("+----+-----------+------------+\n");
-    }
-
-    else if (pil == 3){
-        printf("+----+-----------+\n");
-        printf("| ID | Nama      |\n");
-        printf("+----+-----------+\n");
-        for (int i = 0; i < DataUser->nEff; i++) {
-            if (strcmp(DataUser->buffer[i].role.data, "dokter") == 0){
-                printf("| %-2d | %-9s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data);
+    } else if (choice == 2) { // Berdasarkan username
+        String nama;
+        printf("\n>>> Masukkan nama %s: ", role);
+        getString(&nama);
+        int idx = userExists(&DataUser, nama);
+        if (idx != UNEXISTS && strcmp(DataUser.buffer[idx].role.data, "manager") != 0) { // Selain manager
+            printf("\nMenampilkan %s dengan nama %s...\n", role, nama.data);
+            if (strcmp(role, "user") == 0){
+                tampilkanUser(DataUser, "cari", idx);
+            } else if (strcmp(role, "dokter") == 0) {
+                tampilkanDokter(DataUser, "cari", idx);
+            } else { // pasien
+                tampilkanPasien(DataUser, "cari", idx,NULL);
             }
+            freeString(&nama);
+            return;
+        } else {
+            printf("\nTidak ditemukan %s dengan nama %s!\n", role, nama.data);
+            freeString(&nama);
+            return;
         }
-        printf("+----+-----------+\n");
-    }
+    } else { // choice == 3 (khusus untuk pasien)
+        // Minta input
+        String penyakit;
+        printf("\n>>> Masukkan nama penyakit: ");
+        getString(&penyakit);
+        tampilkanPilihanSortir();
+        int sortChoice;
+        scanf("%i", &sortChoice);
+        tampilkanUrutanSortir();
+        int order;
+        scanf("%i", &order);
 
-    mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
+        // Cek dulu ada atau engga
+        int idx = riwayatPenyakitExists(&DataUser, penyakit);
+        if (idx == UNEXISTS){
+            printf("\nTidak ditemukan %s dengan riwayat penyakit %s!\n", role, penyakit.data);
+            freeString(&penyakit);
+            return;
+        }
+
+        // Melakukan sortir tergantung pilihan dan urutan
+        sortBasedOn(&DataUser, sortChoice, order, role);
+        tampilkanPasien(DataUser, "cari_penyakit", UNEXISTS, penyakit.data);
+        freeString(&penyakit);
+    }
 }
 
-void cari_user(ListUser *DataUser, int pil) {
-    
- 
-    printf("Cari berdasarkan?\n");
-    printf("1. ID\n");
-    printf("2. Nama\n");
-    if (pil == 2) {
-        printf("3. Penyakit\n");
-    }
-    printf(">>> Pilihan: ");
+void lihat_antrean(Denah rumahSakit, ListUser dataUser){
+    // Kasih lihat denah secara keseluruhan dulu
+    tampilkanDenah(&rumahSakit);
 
-    int choice;
-    scanf("%d", &choice);
+    // tampilkan ruangan yang tidak kosong
+    for (int i = 0; i < rumahSakit.baris; i++){
+        for (int j = 0; j < rumahSakit.kolom; j++){
+            if (rumahSakit.ruangan[i][j].jumlahPasien != 0){
+                String kodeRuangan = nomorKeKodeRuangan(&rumahSakit, i);
+                tampilkanRuangan(&rumahSakit, &dataUser, kodeRuangan.data);
 
-    if (pil == 1) {
-        if (choice == 1) {
-            printf("\n>>> Masukkan nomor ID user: ");
-            int id;
-            scanf("%d", &id);
-
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-            int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
-            
-            if (idx != -1 && strcmp(DataUser->buffer[idx].role.data, "manager") != 0) {
-                printf("\nMenampilkan pengguna dengan nomor ID %d...\n", id);
-                printf("+----+-----------+-----------+------------+\n");
-                printf("| ID | Nama      | Role      | Penyakit   |\n");
-                printf("+----+-----------+-----------+------------+\n");
-                printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser->buffer[idx].id, DataUser->buffer[idx].username.data, DataUser->buffer[idx].role.data, DataUser->buffer[idx].riwayat_penyakit.data);
-                printf("+----+-----------+-----------+------------+\n");
-            } else {
-                printf("\nTidak ditemukan pengguna dengan nomor ID %d!\n", id);
-            }
-        } 
-
-        else if (choice == 2) {
-            printf("\n>>> Masukkan nama user: ");
-            char nm[512];
-            scanf("%511s", nm);
-            String name;
-            createString(&name);
-            setString(&name, nm);
-
-            int found = 0;
-            for (int i = 0; i < DataUser->nEff; i++) {
-                if (strcmp(DataUser->buffer[i].username.data, name.data) == 0 && strcmp(DataUser->buffer[i].role.data, "manager") != 0) {
-                    printf("\nMenampilkan pengguna dengan nama %s...\n", name.data);
-                    printf("+----+-----------+-----------+------------+\n");
-                    printf("| ID | Nama      | Role      | Penyakit   |\n");
-                    printf("+----+-----------+-----------+------------+\n");
-                    printf("| %-2d | %-9s | %-9s | %-10s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data, DataUser->buffer[i].role.data, DataUser->buffer[i].riwayat_penyakit.data);
-                    printf("+----+-----------+-----------+------------+\n");
-                    found = 1;
-                    break;
-                }
-            }
-            if (!found) {
-                printf("\nTidak ditemukan pengguna dengan nama %s!\n", name.data);
-            }
-        }
-
-
-    } 
-    else if (pil == 2) {
-        if (choice == 1) {
-            printf("\n>>> Masukkan nomor ID pasien: ");
-            int id;
-            scanf("%d", &id);
-
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-            int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
-            
-            if (idx != -1 && strcmp(DataUser->buffer[idx].role.data, "pasien") == 0) {
-                printf("\nMenampilkan pasien dengan nomor ID %d...\n", id);
-                printf("+----+-----------+------------+\n");
-                printf("| ID | Nama      | Penyakit   |\n");
-                printf("+----+-----------+------------+\n");
-                printf("| %-2d | %-9s | %-10s |\n", DataUser->buffer[idx].id, DataUser->buffer[idx].username.data, DataUser->buffer[idx].riwayat_penyakit.data);
-                printf("+----+-----------+------------+\n");
-            } 
-            else {
-                printf("\nTidak ditemukan pasien dengan nomor ID %d!\n", id);
-            }
-        } 
-        else if (choice == 2) {
-            printf("\n>>> Masukkan nama pasien: ");
-            char nm[512];
-            scanf("%511s", nm);
-            String name;
-            createString(&name);
-            setString(&name, nm);
-
-            int found = 0;
-            for (int i = 0; i < DataUser->nEff; i++) {
-                if (strcmp(DataUser->buffer[i].username.data, name.data) == 0 && strcmp(DataUser->buffer[i].role.data, "pasien") == 0) {
-                    printf("\nMenampilkan pasien dengan nama %s...\n", name.data);
-                    printf("+----+-----------+------------+\n");
-                    printf("| ID | Nama      | Penyakit   |\n");
-                    printf("+----+-----------+------------+\n");
-                    printf("| %-2d | %-9s | %-10s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data, DataUser->buffer[i].riwayat_penyakit.data);
-                    printf("+----+-----------+------------+\n");
-                    found = 1;
-                    break;
-                }
-            }
-            if (!found) {
-                printf("\nTidak ditemukan pasien dengan nama %s!\n", name.data);
-            }
-        } 
-        else if (choice == 3) {
-            // Search patient by penyakit
-            printf("\n>>> Masukkan nama penyakit: ");
-            char nm[512];
-            scanf("%511s", nm);
-            String penyakit;
-            createString(&penyakit);
-            setString(&penyakit, nm);
-            
-            int found = 0;
-            int idx = -1;
-            for (int i = 0; i < DataUser->nEff; i++) {
-                if (strcmp(DataUser->buffer[i].role.data, "pasien") == 0 && strcmp(DataUser->buffer[i].riwayat_penyakit.data, penyakit.data) == 0) {
-                    found++;
-                    idx = i;
-                }
-            }
-            if (found == 1){
-                printf("+----+-----------+------------+\n");
-                printf("| ID | Nama      | Penyakit   |\n");
-                printf("+----+-----------+------------+\n");
-                printf("| %-2d | %-9s | %-10s |\n", DataUser->buffer[idx].id, DataUser->buffer[idx].username.data, DataUser->buffer[idx].riwayat_penyakit.data);
-                printf("+----+-----------+------------+\n");
-            }
-
-            else if (found > 1) {
-                printf("\nUrutkan berdasarkan?\n");
-                printf("1. ID\n");
-                printf("2. Nama\n");
-                printf(">>> Pilihan: ");
-                int sortChoice;
-                scanf("%d", &sortChoice);
-
-                printf("\nUrutan sort?\n");
-                printf("1. ASC (A-Z)\n");
-                printf("2. DESC (Z-A)\n");
-                printf(">>> Pilihan: ");
-                int order;
-                scanf("%d", &order);
-
-                if (sortChoice == 1) {
-                    if (order == 1) {
-                        mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-                        printf("\nMenampilkan pasien dengan penyakit %s dengan ID terurut ascending...\n", penyakit.data);
-                    } 
-                    else {
-                        mergeSortID(DataUser, 0, DataUser->nEff - 1, FALSE);
-                        printf("\nMenampilkan pasien dengan penyakit %s dengan ID terurut descending...\n", penyakit.data);
-                    }
-                } 
-                else if (sortChoice == 2) {
-                    if (order == 1) {
-                        mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-                        printf("\nMenampilkan pasien dengan penyakit %s dengan nama terurut ascending...\n", penyakit.data);
-                    } else {
-                        mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
-                        printf("\nMenampilkan pasien dengan penyakit %s dengan nama terurut descending...\n", penyakit.data);
-                    }
-                }
-
-                printf("+----+-----------+------------+\n");
-                printf("| ID | Nama      | Penyakit   |\n");
-                printf("+----+-----------+------------+\n");
-                for (int i = 0; i < DataUser->nEff; i++) {
-                    if (strcmp(DataUser->buffer[i].riwayat_penyakit.data, penyakit.data)) continue;
-                    else printf("| %-2d | %-9s | %-10s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data, DataUser->buffer[i].riwayat_penyakit.data);
-                }
-                printf("+----+-----------+------------+\n");
-
-                mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-            } 
-            else {
-                printf("\nTidak ditemukan pasien dengan penyakit %s!\n", penyakit.data);
-            }
-        }
-    } 
-    else if (pil == 3) {
-        if (choice == 1) {
-            printf("\n>>> Masukkan nomor ID dokter: ");
-            int id;
-            scanf("%d", &id);
-
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-            int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
-            
-            if (idx != -1 && strcmp(DataUser->buffer[idx].role.data, "dokter") == 0) {
-                printf("\nMenampilkan dokter dengan nomor ID %d...\n", id);
-                printf("+----+-----------+\n");
-                printf("| ID | Nama      |\n");
-                printf("+----+-----------+\n");
-                printf("| %-2d | %-9s |\n", DataUser->buffer[idx].id, DataUser->buffer[idx].username.data);
-                printf("+----+-----------+\n");
-            } 
-            else {
-                printf("\nTidak ditemukan dokter dengan nomor ID %d!\n", id);
-            }
-        } 
-        else if (choice == 2) {
-            printf("\n>>> Masukkan nama dokter: ");
-            char nm[512];
-            scanf("%511s", nm);
-            String name;
-            createString(&name);
-            setString(&name, nm);
-
-            int found = 0;
-            for (int i = 0; i < DataUser->nEff; i++) {
-                if (strcmp(DataUser->buffer[i].username.data, name.data) == 0 && 
-                    strcmp(DataUser->buffer[i].role.data, "dokter") == 0) {
-                    printf("\nMenampilkan dokter dengan nama %s...\n", name.data);
-                    printf("+----+-----------+\n");
-                    printf("| ID | Nama      |\n");
-                    printf("+----+-----------+\n");
-                    printf("| %-2d | %-9s |\n", DataUser->buffer[i].id, DataUser->buffer[i].username.data);
-                    printf("+----+-----------+\n");
-                    found = 1;
-                    break;
-                }
-            }
-            if (!found) {
-                printf("\nTidak ditemukan dokter dengan nama %s!\n", name.data);
+                // Tampilin isi antrean
+                tampilkanAntrean(rumahSakit.ruangan[i][j].antreanPasien, dataUser);
             }
         }
     }
 }
 
-void lihat_antrean();
-
-void assign_dokter(Denah* rumahSakit, ListUser* DataUser){
+void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     // Minta input username
-    char usn[512];
     printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
-
-    // Minta input password
-    char pw[512];
-    printf("Password: ");
-    scanf("%511s", pw); // Buat prevent overflow
-
-    String usrname, pword;
-    createString(&usrname);
-    createString(&pword);
-    setString(&usrname, usn);
-    setString(&pword, pw);
-
-    // Cekk syntax penulisan nama
-    if (!(validateUsernameSyntax(usrname))) {
-        printf("Registrasi gagal! Syntax username tidak valid.\n");
-        return;
-    }
-
-    // Cek syntax penulisan password
-    if (!(validatePasswordSyntax(pword))) {
-        printf("Registrasi gagal! Syntax password tidak valid.\n");
-        return;
-    }
-
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-
-    // Cek sudah terdaftar atau belum
-    if ((binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username")) != -1) {
-        // Sudah ada
-        printf("Sudah ada Dokter bernama %s!\n", usrname.data);
-        return;
-    }
-
-    // Create pasiennya
-    user dokter;
-    String dokt;
-    createString(&dokt);
-    dokt.data = "dokter";
-    createUser(&dokter);
-    dokter.id = DataUser->nEff + 1;
-    dokter.username = usrname;
-    dokter.password = pword;
-    dokter.role = dokt;
-
-    // Tambahin ke data user
-    DataUser->buffer[DataUser->nEff] = dokter;
-    DataUser->nEff++;
-    printf("Dokter %s berhasil ditambahkan!\n", dokter.username.data);
-}
-
-void assign_dokter(Denah *rumahSakit, ListUser *DataUser)
-{
-    // return 0(false), 1(manager), 2(dokter), 3(pasien)
-    // Minta input username
-    char usn[512];
-    printf("Username: ");
-    scanf("%511s", usn); // Buat prevent overflow
+    String usrname;
+    getString(&usrname);
 
     // Minta input ruangan
-    char rom[512];
+    char ruang[16];
     printf("Ruangan: ");
-    scanf("%511s", rom); // Buat prevent overflow
+    scanf("%15s", ruang);
 
-    String usrname, ruangan;
-    createString(&usrname);
-    createString(&ruangan);
-    setString(&usrname, usn);
-    setString(&ruangan, rom);
+    // Ubah ruangan ke ruangan
+    char baris = ruang[0];
+    int kolom = atoi(ruang + 1);
 
-    // Ubah Ruangan ke ID Ruangan (A3 -> 3)
-    int room = kodeRuanganKeId(rumahSakit, ruangan.data);
+    // Cari id ruangan
+    int barisIdx = baris - 'A';
+    int kolomIdx = kolom - 1;
 
-    // Cari id Dokter
-    mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
-    int idx = binarySearchString(DataUser->buffer, 0, DataUser->nEff - 1, usrname, "username");
-    int dokter_id = DataUser->buffer[idx].id;
+    if (barisIdx < 0 || barisIdx >= rumahSakit->baris || kolomIdx < 0 || kolomIdx >= rumahSakit->kolom) {
+        printf("Ruangan %s tidak valid!\n", ruang);
+        return;
+    }
 
-    int found = -1;
-    for (int i = 0; i < rumahSakit->baris * rumahSakit->kolom; i++) {
-        if (rumahSakit->ruangan[i].dokterID == dokter_id) {
-            found = i;
+    // Cari id dokternya
+    int idDokterInput = UNEXISTS; // Dokter yang baru mau di-assign
+    for (int i = 0; i < DataUser->nEff; i++){
+        if (compareInSensitive(usrname, DataUser->buffer[i].username) == 0){
+            idDokterInput = DataUser->buffer[i].id;
             break;
         }
     }
-    mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
-    int DokterNow = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, rumahSakit->ruangan[room].dokterID);
+
+    if (idDokterInput == UNEXISTS){
+        printf("Tidak ada dokter yang bernama %s\n", usrname.data);
+        return;
+    }
+
+    // Cek apakah dokternya sudah punya ruangan atau engga
+    int ruanganTugasBaris = UNEXISTS;
+    int ruanganTugasKolom = UNEXISTS;
+    boolean found = FALSE;
+    for (int i = 0; i < rumahSakit->baris; i++){
+        for (int j = 0; j < rumahSakit->kolom; j++){
+            if (rumahSakit->ruangan[i][j].dokterID == idDokterInput){
+                ruanganTugasBaris = i;
+                ruanganTugasKolom = j;
+                found = TRUE;
+                break;
+            }
+        }
+        if (found == TRUE){
+            break;
+        }
+    }
+
+    // convert ruangan tugas ke penulisan nama
+    char kodeRuanganTugas[16];
+    if (ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS){
+        sprintf(kodeRuanganTugas, "%c%d", 'A' + ruanganTugasBaris, ruanganTugasKolom + 1);
+    }
+
+    int idDokterPendahulu =
+        binarySearchID(DataUser->buffer, 0, DataUser->
+        nEff - 1, rumahSakit->ruangan[barisIdx][kolomIdx].dokterID);
 
     // Kasus 1: Ruangan Kosong dan dokter belum di assign di ruang manapun
-    if (rumahSakit->ruangan[room].dokterID == -1 && found == -1) {
-        rumahSakit->ruangan[room].dokterID = dokter_id;
-        printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruangan.data);
+    if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID == UNEXISTS && ruanganTugasBaris == UNEXISTS && ruanganTugasKolom == UNEXISTS)
+    {
+        rumahSakit->ruangan[barisIdx][kolomIdx].dokterID = idDokterInput;
+        printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruang);
     }
     // Kasus 2: Ruangan kosong tapi dokter sudah diassign di ruang lain
-    else if (rumahSakit->ruangan[room].dokterID == -1 && found != -1) {
-        String str = idKeKodeRuangan(rumahSakit, found);
-        printf("Dokter %s sudah diassign ke ruangan %s!\n", usrname.data, str.data);
+    else if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID == UNEXISTS && ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS)
+    {
+        printf("Dokter %s sudah di-assign ke ruangan %s!\n", usrname.data, kodeRuanganTugas);
     }
-    // Kasus 3: Ruangan tidak kosong dan dokter belum diassign
-    else if (rumahSakit->ruangan[room].dokterID != -1 && found == -1) {
-        printf("Ruangan %s sudah ditempati oleh dokter %s!\n", ruangan.data, DataUser->buffer[DokterNow].username.data);
+    // Kasus 3: Ruangan tidak kosong dan dokter belum di-assign
+    else if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID != UNEXISTS && ruanganTugasBaris == UNEXISTS && ruanganTugasKolom == UNEXISTS){
+        printf("Ruangan %s sudah ditempati oleh dokter %s!\n", ruang,
+            DataUser->buffer[idDokterPendahulu].username.data);
         printf("Silakan cari ruangan lain untuk dokter %s.\n", usrname.data);
     }
     // Kasus 4: Ruangan tidak kosong dan dokter sudah diassign di ruang lain
-    else if (rumahSakit->ruangan[room].dokterID != -1 && found != -1) {
-        String str = idKeKodeRuangan(rumahSakit, found);
-        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, str.data);
-        printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n", ruangan.data, DataUser->buffer[DokterNow].username.data);
+    else // rumahSakit->ruangan[idxRuangan].dokterID != UNEXISTS && ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS)
+    {
+        printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, kodeRuanganTugas);
+        printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n",
+            ruang, DataUser->buffer[idDokterPendahulu].username.data);
     }
 }
 
@@ -801,7 +512,175 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
         printf("Data tidak disimpan.\n");
     }
     // Free pointer yang dipakai
-    // freeListUser(DataUser);
+    freeListUser(DataUser);
     
     printf("Keluar dari program...\n");
+}
+
+void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
+{
+    char input[MAX_INPUT_MASTER_MENU];
+    char *token;
+    String command;
+    createString(&command);
+    String command2;
+    createString(&command2);
+
+    String commandHelp;
+    createString(&commandHelp);
+    setString(&commandHelp, "help");
+    String commandExit;
+    createString(&commandExit);
+    setString(&commandExit, "exit");
+    String(commandLogin);
+    createString(&commandLogin);
+    setString(&commandLogin, "login");
+    String commandLogout;
+    createString(&commandLogout);
+    setString(&commandLogout, "logout");
+    String commandLihatDenah;
+    createString(&commandLihatDenah);
+    setString(&commandLihatDenah, "lihat_denah");
+    String commandLihatRuangan;
+    createString(&commandLihatRuangan);
+    setString(&commandLihatRuangan, "lihat_ruangan");
+    String commandRegister;
+    createString(&commandRegister);
+    setString(&commandRegister, "register");
+    String commandTambahDokter;
+    createString(&commandTambahDokter);
+    setString(&commandTambahDokter, "tambah_dokter");
+    String commandAssignDokter;
+    createString(&commandAssignDokter);
+    setString(&commandAssignDokter, "assign_dokter");
+    String commandLihatUser;
+    createString(&commandLihatUser);
+    setString(&commandLihatUser, "lihat_user");
+    String commandLihatPasien;
+    createString(&commandLihatPasien);
+    setString(&commandLihatPasien, "lihat_pasien");
+    String commandLihatDokter;
+    createString(&commandLihatDokter);
+    setString(&commandLihatDokter, "lihat_dokter");
+    String commandCariUser;
+    createString(&commandCariUser);
+    setString(&commandCariUser, "cari_user");
+    String commandCariPasien;
+    createString(&commandCariPasien);
+    setString(&commandCariPasien, "cari_pasien");
+    String commandCariDokter;
+    createString(&commandCariDokter);
+    setString(&commandCariDokter, "cari_dokter");
+
+
+    int id = UNEXISTS;
+    printf("=======================================================\n");
+    printf("|\\ ._ _  _ ._  _     _   |\\/| _ _o _ _ |  |~) _ |_|\n");
+    printf("| \\| | |(_)| |(_)\\//(_|  |  |}_(_|(_(_||  |_)(_| _|\n");
+    printf("=======================================================\n");
+    printf("\n");
+    printf("Selamat datang di rumah sakit para nimons, kamu bisa mencoba untuk login terlebih dahulu:\n");
+    while (1) {
+
+        printf(">>> ");
+        do {
+            fgets(input, sizeof(input), stdin);
+            input[strcspn(input, "\r\n")] = '\0'; // menghilangkan newline
+        } while (input[0] == '\0');
+
+        token = strTokenize(input, " ");
+        setString(&command, token);
+        token = strTokenize(NULL, " ");
+        if (token != NULL) {
+            setString(&command2, token);
+        }
+        if (compareInSensitive(command, commandHelp) == 0) {
+            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
+            int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
+            menu_help(status, DataUser->buffer[idx].username.data);
+        }
+        else if (compareInSensitive(command, commandExit) == 0) {
+            exitProgram("src/file/datafile/user.csv", DataUser);
+            break;
+        }
+        else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
+            login(DataUser, &status, &id);
+        }
+        else if (compareInSensitive(command, commandLogout) == 0) {
+            logout(&status, &id);
+        }
+        else if (compareInSensitive(command, commandLihatDenah) == 0) {
+            tampilkanDenah(rumahSakit);
+        }
+        else if (compareInSensitive(command, commandLihatRuangan) == 0) {
+            if (command2.data == NULL) {
+                printf("Masukkan kode ruangan\n");
+            }
+            else {
+                tampilkanRuangan(rumahSakit, DataUser, command2.data);
+            }
+        }
+        else if (compareInSensitive(command, commandRegister) == 0 || compareInSensitive(command, commandTambahDokter) == 0) {
+            if (status == 0 && compareInSensitive(command, commandRegister) == 0) {
+                registrasi(DataUser, TRUE);
+            }
+            else if (compareInSensitive(command, commandTambahDokter) == 0){
+                if (status == 1){
+                    registrasi(DataUser, FALSE);
+                }
+                else {
+                    printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
+                }
+            }
+            else {
+                printf("Kamu sudah login, silahkan logout terlebih dahulu\n");
+            }
+        }
+        else if (compareInSensitive(command, commandLihatUser) == 0 || compareInSensitive(command, commandLihatPasien) == 0 || compareInSensitive(command, commandLihatDokter) == 0) {
+            if (status == 1) {
+                char pil[MAX_INPUT_MASTER_MENU];
+                if (compareInSensitive(command, commandLihatUser) == 0){
+                    strcpy(pil, "user"); 
+                }
+                if (compareInSensitive(command, commandLihatPasien) == 0){
+                    strcpy(pil, "pasien");
+                }
+                if (compareInSensitive(command, commandLihatDokter) == 0){
+                    strcpy(pil, "dokter");
+                }
+                lihat_user_berdasarkan_role(*DataUser, pil);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur %s\n", command.data);
+            }
+        }
+        else if (compareInSensitive(command, commandCariUser) == 0 || compareInSensitive(command, commandCariPasien) == 0 || compareInSensitive(command, commandCariDokter) == 0) {
+            if (status == 1) { 
+                char pil[MAX_INPUT_MASTER_MENU];
+                if (compareInSensitive(command, commandCariUser) == 0) {
+                    strcpy(pil, "user"); 
+                } 
+                else if (compareInSensitive(command, commandCariPasien) == 0) {
+                    strcpy(pil, "pasien");
+                } 
+                else if (compareInSensitive(command, commandCariDokter) == 0) {
+                    strcpy(pil, "dokter");
+                }
+                cari_user(*DataUser, pil);
+            } else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur %s\n", command.data);
+            }
+        }
+        else if (compareInSensitive(command, commandAssignDokter) == 0) {
+            if (status == 1) {
+                assignDokter(rumahSakit, DataUser);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");
+            }
+        }
+        else {
+            printf("waduhh itu apa yaa?\n");
+        }
+    }
 }

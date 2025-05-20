@@ -5,6 +5,11 @@
 
 #include "boolean.h"
 #include "string.h"
+
+#define MAX_READLINE 1024
+#define MAX_STRING 512
+#define MAX_INPUT_MASTER_MENU 128
+#define UNEXISTS -1 
 // String
 typedef struct
 {
@@ -17,13 +22,6 @@ typedef struct
     int obat_id;
     String nama_obat;
 } obat;
-
-typedef struct
-{
-    int obat_id;
-    int penyakit_id;
-    int urutan_minum;
-} obat_penyakit;
 
 typedef struct
 {
@@ -101,23 +99,62 @@ typedef struct
 
 typedef struct
 {
-    obat_penyakit* buffer;
+    int penyakitID;
+    int* obatID; // tersusun based on urutan minum
+    int jumlahObat;
+    int kapasitasObat;
+} PenyakitObatMap;
+
+typedef struct
+{
+    PenyakitObatMap* buffer;
     int nEff;
     int capacity;
-} ListObatPenyakit;
+} ListMapPenyakitObat;
+
+typedef struct {
+    int* idPasien;
+    int capacity;
+    int head;
+    int tail;
+} queuePasien;
 
 typedef struct {
     int dokterID;
     int jumlahPasien;
     int* pasienID;
+    queuePasien antreanPasien;
 } Ruangan;
 
 typedef struct {
     int kolom; // Panjang
     int baris; // Lebar
     int kapasitas;
-    Ruangan* ruangan;
+    Ruangan** ruangan;
 } Denah;
+
+typedef struct {
+    int* idObat;
+    int top;
+} stackPerut;
+
+typedef struct {
+    int* idObat;
+    int jumlahObat;
+    int kapasitas;
+} inventory;
+
+typedef struct {
+    stackPerut obatDiminum;
+    inventory  obatDimiliki;
+    int* aturanMinumObat;
+    int idPemilik;
+} pengobatan;
+
+typedef struct {
+    int jumlahPemilikObat;
+    pengobatan* buffer;
+} ListPengobatan;
 // Ruangan
 // typedef struct
 // {
@@ -131,6 +168,19 @@ typedef struct {
 //     String username;
 //     String password;
 // }manager;
+
+
+// typedef struct {
+//     int patientID;
+//     int* medicineIDs;    // dynamic array
+//     int medCount;
+// } OwnMed;
+
+
+// typedef struct{
+//     int medCount;
+//     OwnMed* med;         // length = medCount
+// } ConfigData;
 
 // Dokter
 // typedef struct

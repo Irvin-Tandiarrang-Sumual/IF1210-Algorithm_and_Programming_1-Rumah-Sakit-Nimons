@@ -3,6 +3,12 @@
 
 #include "algorithm.h"
 #include "creator.h"
+#include "display.h"
+#include "pengobatan_handler.h"
+#include "queue.h"
+#include "map_penyakit_handler.h"
+#include "matrix_denah.h"
+#include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
 
@@ -18,10 +24,14 @@ boolean loadObat(const char* filename, ListObat* dataObat);
 /* Fungsi untuk melakukan load data obat dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 
-boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps);
 /* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
-boolean loadFileConfig(const char* filename, Denah* rumahSakit);
 
-void savefile(const char* filename, ListUser *DataUser);
+boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan);
+/* Fungsi untuk melakukan load data config ke masing-masing adt terkait
+TRUE -> Sukses, FALSE -> Gagal */
+
+void saveFileUser(const char* filename, ListUser *DataUser);
+/* Melakukan penyimpanan data user terbaru ke csv file*/
 #endif

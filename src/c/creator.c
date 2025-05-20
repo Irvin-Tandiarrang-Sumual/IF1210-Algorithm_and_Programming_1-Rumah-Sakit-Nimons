@@ -55,13 +55,13 @@ boolean expandObatBuffer(ListObat* dataObat){
     return TRUE; // Success
 }
 
-boolean expandObatPenyakitBuffer(ListObatPenyakit* dataObatPenyakit){
-    dataObatPenyakit->capacity *= 2;
-    obat_penyakit* temp = realloc(dataObatPenyakit->buffer, dataObatPenyakit->capacity * sizeof(obat_penyakit));
+boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps){
+    maps->capacity *= 2;
+    PenyakitObatMap* temp = realloc(maps->buffer, maps->capacity * sizeof(PenyakitObatMap));
     if (temp == NULL) {
         return FALSE; // Failed to expand
     }
-    dataObatPenyakit->buffer = temp;
+    maps->buffer = temp;
     return TRUE; // Success
 }
 
@@ -73,26 +73,6 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     }
     dataPenyakit->buffer = temp;
     return TRUE; // Success
-}
-
-void createString(String* str) {
-    str->data = NULL;
-    str->length = 0;
-}
-
-void setString(String* str, const char* token){
-    // Kalo udah pernah di-set, kosongin dulu
-    if (str->data != NULL){
-        free(str->data);
-    }
-
-    str->length = strlen(token);
-    str->data = malloc((str->length + 1) * sizeof(char));
-    // Kalo berhasil malloc
-    if (str->data != NULL)
-    {
-        strcpy(str->data, token);
-    }
 }
 
 char* strTokenize(char* str, const char* pemisah){
@@ -193,7 +173,7 @@ int randomIDGenerator(ListUser* DataUser){
     int random;
     do{
         random = min + rand() % (max - min + 1);
-    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != -1));
+    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != UNEXISTS));
     return random;
 }
 
@@ -211,14 +191,6 @@ int cekRole(ListUser* DataUser, int indeks){
     return 0;
 }
 
-void freeString(String* str){
-    if (str != NULL && str -> data != NULL){
-        free(str->data);
-        str->data = NULL;
-        str->length = 0;
-    }
-}
-
 void freeListUser(ListUser* DataUser){
     for (int i = 0; i < DataUser->nEff; i++){
         freeString(&DataUser->buffer[i].username);
@@ -230,31 +202,16 @@ void freeListUser(ListUser* DataUser){
     DataUser->buffer = NULL;
 }
 
-// Fungsi untuk mengkonversi kode ruangan ke ID numerik
-int kodeRuanganKeId(Denah* rumahSakit, const char* kode) {
-    // Ambil huruf baris (A-Z)
-    char huruf = kode[0];
-    int baris = huruf - 'A'; // A=0, B=1, ..., Z=25
-    // Ambil angka kolom
-    char* endptr;
-    int kolom = strtol(kode + 1, &endptr, 10) - 1; // "1" -> 0, "2" -> 1, dst
-    // Validasi
-    return baris * rumahSakit->kolom + kolom; // ID dimulai dari 0
-}
-
-// Fungsi untuk mengkonversi ID numerik ke kode ruangan
-String idKeKodeRuangan(Denah* rumahSakit, int id) {
+String nomorKeKodeRuangan(Denah* rumahSakit, int nomor) {  // hrsnya ga kepake
     String result;
     createString(&result);
-    
-    // Konversi ID ke kode ruangan
-    id--; // Basis 0
-    int baris = (id - 1) / rumahSakit->kolom;
-    int kolom = (id - 1) % rumahSakit->kolom + 1; // Kolom dimulai dari 1
 
-    char kode[14]; // Cukup untuk format seperti "Z999"
-    snprintf(kode, sizeof(kode), "%c%d", 'A' + baris, kolom);
-    
+    int baris = nomor / rumahSakit->kolom;   
+    int kolom = nomor % rumahSakit->kolom;   
+
+    char kode[16];
+    snprintf(kode, sizeof(kode), "%c%d", 'A' + baris, kolom + 1);
+
     setString(&result, kode);
     return result;
 }

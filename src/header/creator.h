@@ -2,7 +2,13 @@
 #define CREATOR_H
 
 #include "algorithm.h"
+#include "display.h"
 #include "file_handler.h"
+#include "map_penyakit_handler.h"
+#include "matrix_denah.h"
+#include "pengobatan_handler.h"
+#include "queue.h"
+#include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
 
@@ -20,19 +26,13 @@ boolean expandObatBuffer(ListObat* dataObat);
 /* Expand listobat jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
-boolean expandObatPenyakitBuffer(ListObatPenyakit* dataObatPenyakit);
+boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps);
 /* Expand list obat penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
 boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
 /* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
-
-void createString(String* str);
-/* Fungsi deklarasi suatu String dengan str.data = NULL & str.length = 0 */
-
-void setString(String* str, const char* token);
-/* Fungsi untuk membuat suatu String sesuai dengan token */
 
 char* strTokenize(char* str, const char* pemisah);
 /* strtok buatan sendiri */
@@ -47,12 +47,9 @@ int cekRole(ListUser* DataUser, int indeks);
 /* Mengembalikan role dalam bentuk angka,
 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
 
-void freeString(String* str);
+String nomorKeKodeRuangan(Denah* rumahSakit, int nomor);
+/* Mengubah nomor ruangan ke kode, misalnya dari 1 ke A1*/
 
-// Fungsi untuk mengkonversi kode ruangan ke ID numerik
-int kodeRuanganKeId(Denah* rumahSakit, const char* kode);
-
-// Fungsi untuk mengkonversi ID numerik ke kode ruangan
-String idKeKodeRuangan(Denah* rumahSakit, int id);
-
+void freeListUser(ListUser* DataUser);
+/* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
 #endif

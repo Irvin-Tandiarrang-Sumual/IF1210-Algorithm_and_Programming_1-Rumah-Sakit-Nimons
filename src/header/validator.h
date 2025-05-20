@@ -3,7 +3,13 @@
 
 #include "algorithm.h"
 #include "creator.h"
+#include "display.h"
 #include "file_handler.h"
+#include "map_penyakit_handler.h"
+#include "pengobatan_handler.h"
+#include "matrix_denah.h"
+#include "queue.h"
+#include "string_handler.h"
 #include "struct.h"
 
 boolean validateUsernameSyntax(String username);
@@ -17,4 +23,11 @@ username password terdiri hanya dari huruf kecil dan huruf besar */
 int compareInSensitive(String a, String b);
 /* Fungsi untuk melakukan perbandingan String yang case-insensitive*/
 
+int userExists(ListUser* DataUser, String username);
+/* cek apakah user dengan username tertentu sudah ada atau belum, kalau
+sudah akan return index, kalau tidak akan return -1*/
+
+int riwayatPenyakitExists(ListUser* DataUser, String penyakit);
+/* cek apakah user dengan penyakit tertentu ada atau tidak, kalau ada akan return index,
+kalau tidak akan return -1*/
 #endif
