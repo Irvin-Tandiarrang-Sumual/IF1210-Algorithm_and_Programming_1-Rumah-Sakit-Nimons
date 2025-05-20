@@ -392,10 +392,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     }
     // Ambil info tentang obat
     // take line pertama lagi (nandain berapa banyak yang punya obat)
-    fgets(size,sizeof(size), file);
-    token = strTokenize(NULL, "\n");
+    fgets(size, sizeof(size), file);
+    token = strTokenize(size, "\n");
     pengobatan->jumlahPemilikObat = atoi(token);
-
     // Alokasi dulu
     pengobatan->buffer = malloc(pengobatan->jumlahPemilikObat * sizeof(pengobatan->buffer[0]));
     if (pengobatan->buffer == NULL){
@@ -413,7 +412,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
         pengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
 
         int spek = 0;
-        
         while (token != NULL)
         {
             if(spek == 0){ // Isi id pemilik dulu
