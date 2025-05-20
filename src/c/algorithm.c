@@ -220,3 +220,79 @@ int sortBasedOn(ListUser* DataUser,int choice, int order, char* role){
         printf("\nMenampilkan %s dengan Nama terurut descending...\n", role);
     }    
 }
+
+void mergePengobatanByID(ListPengobatan* dataPengobatan, int left, int mid, int right){
+    // Nentuin size masing-masing sublist
+    int leftSub = mid - left + 1;
+    int rightSub = right - mid;
+
+    // Mindahin dari list utama ke bagian kiri maupun kanan
+    pengobatan* leftArr = malloc(leftSub * sizeof(pengobatan));
+    pengobatan* rightArr = malloc(rightSub * sizeof(pengobatan));
+
+    for (int i = 0; i < leftSub; i++) {
+        leftArr[i] = dataPengobatan->buffer[left + i];
+    }
+
+    for (int i = 0; i < rightSub; i++) {
+        rightArr[i] = dataPengobatan->buffer[mid + 1 + i];
+    }
+
+    // Merge listnya kembali
+    int i = 0;
+    int j = 0;
+    int k = left;
+
+    // Masukkan balik ke list awal
+    while (i < leftSub && j < rightSub){
+        if (leftArr[i].idPemilik <= rightArr[j].idPemilik){
+            dataPengobatan->buffer[k] = leftArr[i];
+            i++;
+        } else {
+            dataPengobatan->buffer[k] = rightArr[j];
+            j++;
+        }
+        k++;
+    }
+
+    // Masukkan sisanya
+    while (i < leftSub){
+        dataPengobatan->buffer[k] = leftArr[i];
+        i++;
+        k++;
+    }
+
+    while (j < rightSub){
+        dataPengobatan->buffer[k] = rightArr[j];
+        j++;
+        k++;
+    }
+
+    // Free biar ga memmory leak;
+    free(leftArr);
+    free(rightArr);
+}
+
+void mergeSortPengobatanByID(ListPengobatan* dataPengobatan, int left, int right){
+    // Recursive
+    if (left < right){
+        int mid = (left + right) / 2;
+        mergeSortPengobatanByID(dataPengobatan, left, mid); // kiri
+        mergeSortPengobatanByID(dataPengobatan, mid + 1, right); // kanan
+        mergePengobatanByID(dataPengobatan, left, mid, right);
+    }
+}
+
+int binarySearchPengobatanByID(pengobatan* dataPengobatan, int left, int right, int target){
+    while (left <= right){
+        int mid = (left + right) / 2;
+        if (dataPengobatan[mid].idPemilik == target){
+            return mid; // Found
+        } else if (dataPengobatan[mid].idPemilik > target){
+            right = mid - 1; // Cari di sebelah kiri
+        } else {
+            left = mid + 1; // Cari di sebelah kanan
+        }
+    }
+    return UNEXISTS;
+}

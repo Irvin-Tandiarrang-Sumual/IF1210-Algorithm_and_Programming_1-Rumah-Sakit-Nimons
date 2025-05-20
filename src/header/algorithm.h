@@ -31,4 +31,13 @@ int binarySearchString(user* DataUser, int left, int right, String target, char*
 
 int sortBasedOn(ListUser* DataUser,int choice, int order, char* role);
 /* Melakukan sort berdasarkan pilihan dan urutan tertentu*/
+
+void mergePengobatanByID(ListPengobatan* dataPengobatan, int left, int mid, int right);
+/* Fungsi untuk melakukan merge berdasarkan ID pemilik obat */
+
+void mergeSortPengobatanByID(ListPengobatan* dataPengobatan, int left, int right);
+/* Fungsi untuk melakukan merge sort berdasarkan ID pemilik obat */
+
+int binarySearchPengobatanByID(pengobatan* dataPengobatan, int left, int right, int target);
+/* Fungsi untuk melakukan binarysearch berdasarkan id pemilik, return -1 jika not found*/
 #endif
