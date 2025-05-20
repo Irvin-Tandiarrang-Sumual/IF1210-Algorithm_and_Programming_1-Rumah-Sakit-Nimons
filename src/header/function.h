@@ -7,7 +7,7 @@
 #include "struct.h"
 #include "validator.h"
 #include <stdio.h>
-#include "boolean.h"
+#include <stdlib.h>
 
 
 void login (ListUser* DataUser, int* state, int* idPengakses);
@@ -19,6 +19,8 @@ void logout (int* state, int* idPengakses);
 void lupa_password(ListUser* DataUser);
 
 void menu_help(int id, ListUser DataUser);
+
+// void denah_rumah_sakit(Denah* denah, ListUser* dataUser);
 
 void tampilkanDenah(Denah* denah);
 /* Fungsi untuk mencetak denah ke layar*/
@@ -32,7 +34,8 @@ void cari_user(ListUser *DataUser, int pil);
 
 void lihat_antrean();
 
-void tambah_dokter(ListUser *DataUser);
+// void tambah_dokter();
+void assign_dokter(Denah* rumahSakit, ListUser* DataUser);
 
 void diagnosis ();
 
@@ -48,7 +51,5 @@ void minum_obat();
 
 void minum_penawar();
 
-void master_menu(int status, ListUser* DataUser, Denah* rumahSakit);
-
-void exitProgram(ListUser* DataUser);
+void exitProgram(ListUser *DataUser);
 #endif

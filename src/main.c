@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "header/function.h"
+#include "menu.h"
 
 #include "string.h"
 
