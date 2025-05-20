@@ -132,6 +132,32 @@ typedef struct {
     Ruangan** ruangan;
 } Denah;
 
+typedef struct {
+    int* idObat;
+    int top;
+} stackPerut;
+
+typedef struct {
+    int* idObat;
+    int jumlahObat;
+    int kapasitas;
+} inventory;
+
+typedef struct {
+    int* idObat;
+} aturanMinumObat;
+
+typedef struct {
+    stackPerut obatDiminum;
+    inventory  obatDimiliki;
+    aturanMinumObat urutanBenar;
+    int idPemilik;
+} pengobatan;
+
+typedef struct {
+    int jumlahPemilikObat;
+    pengobatan* buffer;
+} ListPengobatan;
 // Ruangan
 // typedef struct
 // {

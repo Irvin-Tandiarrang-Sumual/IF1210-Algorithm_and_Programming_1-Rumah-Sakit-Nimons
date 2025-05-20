@@ -318,7 +318,7 @@ void saveFileUser(const char* filename, ListUser *DataUser){
     fclose(file);
 }
 
-boolean loadFileConfig(const char* filename, Denah* rumahSakit){
+boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan){
     FILE* file = fopen(filename, "r");
     if (file == NULL){
         return FALSE;
@@ -328,15 +328,15 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
 
     // Take first line
     fgets(size, sizeof(size), file);
-    char* token = strtok(size, " \n");
+    char* token = strTokenize(size, " \n");
     rumahSakit->baris = atoi(token); // baris
-    token = strtok(NULL, " \n");
+    token = strTokenize(NULL, " \n");
     rumahSakit->kolom = atoi(token); // kolom
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     // Take second line
     fgets(size, sizeof(size), file);
-    token = strtok(size, "\n");
+    token = strTokenize(size, "\n");
     rumahSakit->kapasitas = atoi(token);
     // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
     
@@ -389,10 +389,50 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
                 token = strTokenize(NULL, " \n");
             }    
         }
-        // printf("\n");
     }
-    // Cek dulu isinya ** lanjut part 2
     // Ambil info tentang obat
+    // take line pertama lagi (nandain berapa banyak yang punya obat)
+    fgets(size,sizeof(size), file);
+    token = strTokenize(NULL, "\n");
+    pengobatan->jumlahPemilikObat = atoi(token);
+
+    // Alokasi dulu
+    pengobatan->buffer = malloc(pengobatan->jumlahPemilikObat * sizeof(pengobatan->buffer[0]));
+    if (pengobatan->buffer == NULL){
+        printf("Gagal mengambil data obat\n");
+        return FALSE;
+    }
+    // Ambil info untuk masing-masing pemilik obat
+    for (int i = 0; i < pengobatan->jumlahPemilikObat; i++){
+        fgets(buffer, sizeof(buffer), file); // Ambil 1 line
+        token = strTokenize(buffer, " \n"); // separated by " "
+
+        // Alokasi untuk invetory
+        pengobatan->buffer[i].obatDimiliki.idObat = malloc(sizeof(int) * 8);
+        pengobatan->buffer[i].obatDimiliki.kapasitas = 8;
+        pengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
+
+        int spek = 0;
+        
+        while (token != NULL)
+        {
+            if(spek == 0){ // Isi id pemilik dulu
+                pengobatan->buffer[i].idPemilik = atoi(token);
+            } else { // Isi id obat yg dimiliki 
+                // Alokasi kalo kepenuhan
+                if (pengobatan->buffer[i].obatDimiliki.jumlahObat >= pengobatan->buffer[i].obatDimiliki.kapasitas){
+                    if(!(expandInventory(&pengobatan->buffer[i].obatDimiliki))){
+                        printf("Gagal Expand Inventory\n");
+                        return FALSE;
+                    }
+                }
+                pengobatan->buffer[i].obatDimiliki.idObat[pengobatan->buffer[i].obatDimiliki.jumlahObat] = atoi(token);
+                pengobatan->buffer[i].obatDimiliki.jumlahObat++;
+            }
+            spek++;
+            token = strTokenize(NULL, " \n");
+        }        
+    }
     fclose(file);
     return TRUE;
 }

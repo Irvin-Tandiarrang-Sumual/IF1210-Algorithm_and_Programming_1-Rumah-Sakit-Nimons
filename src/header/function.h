@@ -6,6 +6,7 @@
 #include "display.h"
 #include "file_handler.h"
 #include "matrix_denah.h"
+#include "pengobatan_handler.h"
 #include "queue.h"
 #include "string_handler.h"
 #include "struct.h"
