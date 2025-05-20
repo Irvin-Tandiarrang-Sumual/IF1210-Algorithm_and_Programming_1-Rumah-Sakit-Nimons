@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "header/function.h"
-#include "menu.h"
 
 #include "string.h"
 
@@ -15,7 +14,7 @@ int main() {
     ListPenyakit dataPenyakit;
     ListObat dataObat;
     ListPengobatan pengobatan;
-    ListObatPenyakit dataObatPenyakit;
+    ListMapPenyakitObat dataObatPenyakit;
     if (
         ("src/file/datafile/user.csv", &listuser) 
         && loadObat("src/file/datafile/obat.csv", &dataObat) 
