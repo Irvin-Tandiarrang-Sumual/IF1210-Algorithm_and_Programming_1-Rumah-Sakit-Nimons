@@ -1,5 +1,13 @@
 {
     "files.associations": {
+<<<<<<< Updated upstream
         "function.h": "c"
+=======
+        "function.h": "c",
+        "struct.h": "c",
+        "creator.h": "c",
+        "__locale": "c",
+        "locale": "c"
+>>>>>>> Stashed changes
     }
 }
