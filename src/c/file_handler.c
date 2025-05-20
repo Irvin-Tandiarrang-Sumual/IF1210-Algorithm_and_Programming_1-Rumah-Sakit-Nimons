@@ -334,58 +334,60 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     rumahSakit->baris = atoi(token); // baris
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
-    int roomCount = rumahSakit->kolom * rumahSakit->baris;
-
     // Take second line
     fgets(size, sizeof(size), file);
     token = strtok(size, "\n");
     rumahSakit->kapasitas = atoi(token);
     // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
-
+    
     // Siapin ruangan
-    rumahSakit->ruangan = malloc(roomCount * sizeof(Ruangan));
+    rumahSakit->ruangan = alokasiMatrixRuangan(rumahSakit->baris, rumahSakit->kolom);
+
     if (rumahSakit->ruangan == NULL){
         return FALSE; // FAIL
     }
 
     // Ambil info untuk masing-masing ruangan
     char buffer[MAX_READLINE];
-    for (int i = 0; i < roomCount; i++){
-        fgets(buffer, sizeof(buffer), file); // Ambil 1 line
-        token = strTokenize(buffer, " \n"); // separated by " "
-        // Alokasi memori untuk pasienID
-        rumahSakit->ruangan[i].pasienID = malloc(rumahSakit->kapasitas * sizeof(int));
+    for (int i = 0; i < rumahSakit->baris; i++){
+        for (int j = 0; j < rumahSakit->kolom; j++){
+            fgets(buffer, sizeof(buffer), file); // Ambil 1 line
+            token = strTokenize(buffer, " \n"); // separated by " "
 
-        // Kasih mark sementara buat pasien ///////////////// TEMP PREVENTION
-        for (int j = 0; j < rumahSakit->kapasitas; j++){
-            rumahSakit->ruangan[i].pasienID[j] = UNEXISTS;
-        }
-
-        if (rumahSakit->ruangan[i].pasienID == NULL){
-            return FALSE; // FAIL
-        }
-        rumahSakit->ruangan[i].jumlahPasien = 0;
-
-        int spek = 0;
-
-        while(token != NULL){
-            // printf("%s ", token);
-            if(spek == 0){ // ID dokter
-                if (atoi(token) == 0){
-                    rumahSakit->ruangan[i].dokterID = UNEXISTS; // artinya ga ada dokter
-                } else {
-                    rumahSakit->ruangan[i].dokterID = atoi(token);
-                }
-            } else if (spek <= rumahSakit->kapasitas){ // ID pasien
-                if (atoi(token) != 0){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
-                    rumahSakit->ruangan[i].pasienID[spek - 1] = atoi(token);
-                    rumahSakit->ruangan[i].jumlahPasien++;
-                }
-            } else { // Ga valid
-                break;
+            // Alokasi
+            rumahSakit->ruangan[i][j].pasienID = malloc(rumahSakit->kapasitas * sizeof(int));
+            if (rumahSakit->ruangan[i][j].pasienID == NULL){
+                return FALSE; // FAIL
             }
-            spek ++;
-            token = strTokenize(NULL, " \n");
+            
+            // Kasih mark buat slot yang masih kosong
+            for (int k = 0; k < rumahSakit->kapasitas; k++){
+                rumahSakit->ruangan[i][j].pasienID[k] = UNEXISTS;
+            }
+
+            rumahSakit->ruangan[i][j].jumlahPasien = 0;
+
+                    int spek = 0;
+
+            while(token != NULL){
+                // printf("%s ", token);
+                if(spek == 0){ // ID dokter
+                    if (atoi(token) == 0){
+                        rumahSakit->ruangan[i][j].dokterID = UNEXISTS; // artinya ga ada dokter
+                    } else {
+                        rumahSakit->ruangan[i][j].dokterID = atoi(token);
+                    }
+                } else if (spek <= rumahSakit->kapasitas){ // ID pasien
+                    if (atoi(token) != 0){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                        rumahSakit->ruangan[i][j].pasienID[spek - 1] = atoi(token);
+                        rumahSakit->ruangan[i][j].jumlahPasien++;
+                    }
+                } else { // Ga valid
+                    break;
+                }
+                spek ++;
+                token = strTokenize(NULL, " \n");
+            }    
         }
         // printf("\n");
     }

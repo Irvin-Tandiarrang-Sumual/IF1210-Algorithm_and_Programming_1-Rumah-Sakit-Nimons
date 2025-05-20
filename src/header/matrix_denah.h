@@ -10,6 +10,9 @@
 #include "struct.h"
 #include "validator.h"
 
-void alokasiDenah(int row, int col, Denah* rumahSakit);
+Ruangan** alokasiMatrixRuangan(int row, int col);
+
+void freeMatrixRuangan(Ruangan** rumahSakit, int row);
+
 
 #endif

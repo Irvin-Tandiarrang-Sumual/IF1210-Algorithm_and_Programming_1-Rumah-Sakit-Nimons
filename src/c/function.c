@@ -210,19 +210,14 @@ void tampilkanDenah(Denah* denah){
         printf("----+");
     }
     printf("\n");
-
-        // Print isi denah
+    // Print isi denah
     for (int i = 0; i < denah->baris; i++) {
         // Label baris (A, B, C, ...)
         printf("%c |", 'A' + i);
 
         for (int j = 0; j < denah->kolom; j++) {
-            int idx = i * denah->kolom + j;
-            if (denah->ruangan[idx].dokterID != 0) {
-                printf(" %c%d |", 'A' + i, j + 1);
-            } else {
-                printf("     |");
-            }
+            printf(" %c%d |", 'A' + i, j + 1);
+
         }
         printf("\n");
 
@@ -248,19 +243,20 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     }
 
     // Siapin ruangan yang mo ditampilin
-    int idx = (baris - 'A') * denah->kolom + (kolom - 1);
-    Ruangan* ruangan = &denah->ruangan[idx];
+    int barisIdx = baris - 'A';
+    int kolomIdx = kolom - 1;
+    Ruangan ruanganDiTampilkan = denah->ruangan[barisIdx][kolomIdx];
 
     printf("\n--- Detail Ruangan %s ---\n", ruanganInput);
     printf("Kapasitas : %d\n", denah->kapasitas);
 
     // Cari data dokter
-    if (ruangan->dokterID != 0) {
-        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruangan->dokterID);
+    if (ruanganDiTampilkan.dokterID != 0) {
+        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.dokterID);
         if (idxDokter != UNEXISTS) {
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
         } else {
-            printf("Dokter : (ID %d tidak ditemukan)\n", ruangan->dokterID);
+            printf("Dokter : (ID %d tidak ditemukan)\n", ruanganDiTampilkan.dokterID);
         }
     } else {
         printf("Dokter : -\n");
@@ -268,13 +264,13 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
 
     // Tampilkan pasien
     printf("Pasien di dalam ruangan:\n");
-    if (ruangan->jumlahPasien > 0) {
-        for (int i = 0; i < ruangan->jumlahPasien; i++) {
-            int idxPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruangan->pasienID[i]);
+    if (ruanganDiTampilkan.jumlahPasien > 0) {
+        for (int i = 0; i < ruanganDiTampilkan.jumlahPasien; i++) {
+            int idxPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.pasienID[i]);
             if (idxPasien != UNEXISTS) {
                 printf("  %d. %s\n", i + 1, dataUser->buffer[idxPasien].username.data);
             } else {
-                printf("  %d. (ID %d tidak ditemukan)\n", i + 1, ruangan->pasienID[i]);
+                printf("  %d. (ID %d tidak ditemukan)\n", i + 1, ruanganDiTampilkan.pasienID[i]);
             }
         }
     } else {
@@ -383,14 +379,15 @@ void lihat_antrean(Denah rumahSakit, ListUser dataUser){
     tampilkanDenah(&rumahSakit);
 
     // tampilkan ruangan yang tidak kosong
-    int size = rumahSakit.baris * rumahSakit.kolom;
-    for (int i = 0; i < size; i++){
-        if (rumahSakit.ruangan[i].jumlahPasien != 0){
-            String kodeRuangan = nomorKeKodeRuangan(&rumahSakit, i);
-            tampilkanRuangan(&rumahSakit, &dataUser, kodeRuangan.data);
+    for (int i = 0; i < rumahSakit.baris; i++){
+        for (int j = 0; j < rumahSakit.kolom; j++){
+            if (rumahSakit.ruangan[i][j].jumlahPasien != 0){
+                String kodeRuangan = nomorKeKodeRuangan(&rumahSakit, i);
+                tampilkanRuangan(&rumahSakit, &dataUser, kodeRuangan.data);
 
-            // Tampilin isi antrean
-            tampilkanAntrean(rumahSakit.ruangan[i].antreanPasien, dataUser);
+                // Tampilin isi antrean
+                tampilkanAntrean(rumahSakit.ruangan[i][j].antreanPasien, dataUser);
+            }
         }
     }
 }
@@ -411,7 +408,13 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     int kolom = atoi(ruang + 1);
 
     // Cari id ruangan
-    int idxRuangan = (baris - 'A') * rumahSakit->kolom + (kolom - 1);
+    int barisIdx = baris - 'A';
+    int kolomIdx = kolom - 1;
+
+    if (barisIdx < 0 || barisIdx >= rumahSakit->baris || kolomIdx < 0 || kolomIdx >= rumahSakit->kolom) {
+        printf("Ruangan %s tidak valid!\n", ruang);
+        return;
+    }
 
     // Cari id dokternya
     int idDokterInput = UNEXISTS; // Dokter yang baru mau di-assign
@@ -428,45 +431,52 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     }
 
     // Cek apakah dokternya sudah punya ruangan atau engga
-    int ruanganTugas = UNEXISTS;
-    for (int i = 0; i < rumahSakit->baris * rumahSakit->kolom; i++){
-        if (rumahSakit->ruangan[i].dokterID == idDokterInput){
-            ruanganTugas = i;
+    int ruanganTugasBaris = UNEXISTS;
+    int ruanganTugasKolom = UNEXISTS;
+    boolean found = FALSE;
+    for (int i = 0; i < rumahSakit->baris; i++){
+        for (int j = 0; j < rumahSakit->kolom; j++){
+            if (rumahSakit->ruangan[i][j].dokterID == idDokterInput){
+                ruanganTugasBaris = i;
+                ruanganTugasKolom = j;
+                found = TRUE;
+                break;
+            }
+        }
+        if (found == TRUE){
             break;
         }
     }
 
     // convert ruangan tugas ke penulisan nama
     char kodeRuanganTugas[16];
-    if (ruanganTugas != UNEXISTS){
-        int barisRT = ruanganTugas/ rumahSakit->kolom;
-        int kolomRT = ruanganTugas % rumahSakit->kolom + 1;
-        sprintf(kodeRuanganTugas, "%c%d", 'A' + barisRT, kolomRT);
+    if (ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS){
+        sprintf(kodeRuanganTugas, "%c%d", 'A' + ruanganTugasBaris, ruanganTugasKolom + 1);
     }
 
     int idDokterPendahulu =
         binarySearchID(DataUser->buffer, 0, DataUser->
-        nEff - 1, rumahSakit->ruangan[idxRuangan].dokterID);
+        nEff - 1, rumahSakit->ruangan[barisIdx][kolomIdx].dokterID);
 
     // Kasus 1: Ruangan Kosong dan dokter belum di assign di ruang manapun
-    if (rumahSakit->ruangan[idxRuangan].dokterID == UNEXISTS && ruanganTugas == UNEXISTS)
+    if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID == UNEXISTS && ruanganTugasBaris == UNEXISTS && ruanganTugasKolom == UNEXISTS)
     {
-        rumahSakit->ruangan[idxRuangan].dokterID = idDokterInput;
+        rumahSakit->ruangan[barisIdx][kolomIdx].dokterID = idDokterInput;
         printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruang);
     }
     // Kasus 2: Ruangan kosong tapi dokter sudah diassign di ruang lain
-    else if (rumahSakit->ruangan[idxRuangan].dokterID == UNEXISTS && ruanganTugas != UNEXISTS)
+    else if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID == UNEXISTS && ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS)
     {
         printf("Dokter %s sudah di-assign ke ruangan %s!\n", usrname.data, kodeRuanganTugas);
     }
     // Kasus 3: Ruangan tidak kosong dan dokter belum di-assign
-    else if (rumahSakit->ruangan[idxRuangan].dokterID != UNEXISTS && ruanganTugas == UNEXISTS){
+    else if (rumahSakit->ruangan[barisIdx][kolomIdx].dokterID != UNEXISTS && ruanganTugasBaris == UNEXISTS && ruanganTugasKolom == UNEXISTS){
         printf("Ruangan %s sudah ditempati oleh dokter %s!\n", ruang,
             DataUser->buffer[idDokterPendahulu].username.data);
         printf("Silakan cari ruangan lain untuk dokter %s.\n", usrname.data);
     }
     // Kasus 4: Ruangan tidak kosong dan dokter sudah diassign di ruang lain
-    else // rumahSakit->ruangan[idxRuangan].dokterID != UNEXISTS && ruanganTugas != UNEXISTS)
+    else // rumahSakit->ruangan[idxRuangan].dokterID != UNEXISTS && ruanganTugasBaris != UNEXISTS && ruanganTugasKolom != UNEXISTS)
     {
         printf("Dokter %s sudah menempati ruangan %s!\n", usrname.data, kodeRuanganTugas);
         printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n",

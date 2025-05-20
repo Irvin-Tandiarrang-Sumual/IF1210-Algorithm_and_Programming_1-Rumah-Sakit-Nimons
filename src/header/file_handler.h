@@ -8,7 +8,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "matrix_denah.h"
 boolean loadDataUser(const char* filename, ListUser* dataUser);
 /* Fungsi untuk melakukan load data user dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
