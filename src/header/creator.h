@@ -46,4 +46,7 @@ int cekRole(ListUser* DataUser, int indeks);
 
 String nomorKeKodeRuangan(Denah* rumahSakit, int nomor);
 /* Mengubah nomor ruangan ke kode, misalnya dari 1 ke A1*/
+
+void freeListUser(ListUser* DataUser);
+/* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
 #endif
