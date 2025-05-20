@@ -787,26 +787,6 @@ void antrean_saya();
 void minum_obat();
 
 void minum_penawar();
-<<<<<<< Updated upstream
-void exitProgram(ListUser *DataUser)
-{
-
-    char choice;                                                        // Variabel untuk menyimpan pilihan user ('Y' atau 'N')
-    printf("Apakah Anda ingin menyimpan data sebelum keluar? (Y/N): "); // Menanyakan apakah data ingin disimpan
-    scanf(" %c", &choice);                                              // Membaca satu karakter dari input, spasi sebelum %c agar mengabaikan whitespace
-
-    // Mengecek apakah user memilih untuk menyimpan data
-    if (choice == 'Y' || choice == 'y') {
-        saveFileUser("src/file/datafile/user.csv", DataUser);
-        printf("Data berhasil disimpan ke file.\n"); // Konfirmasi ke user
-    }
-    else {
-        printf("Data tidak disimpan.\n"); // User memilih tidak menyimpan
-    }
-
-    printf("Keluar dari program...\n"); // Notifikasi keluar
-}
-=======
 
 void exitProgram(const char* fileUser, ListUser* DataUser){
     // Nanya mau save atau ga
@@ -825,4 +805,3 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     
     printf("Keluar dari program...\n");
 }
->>>>>>> Stashed changes
