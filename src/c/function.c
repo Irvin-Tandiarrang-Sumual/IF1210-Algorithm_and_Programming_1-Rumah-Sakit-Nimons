@@ -518,7 +518,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
 
 void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
 {
-    char input[100];
+    char input[MAX_INPUT_MASTER_MENU];
     char *token;
     String command;
     createString(&command);
@@ -583,7 +583,7 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
 
         printf(">>> ");
         do {
-            fgets(input, 101, stdin);
+            fgets(input, sizeof(input), stdin);
             input[strcspn(input, "\r\n")] = '\0'; // menghilangkan newline
         } while (input[0] == '\0');
 
@@ -637,7 +637,7 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
         }
         else if (compareInSensitive(command, commandLihatUser) == 0 || compareInSensitive(command, commandLihatPasien) == 0 || compareInSensitive(command, commandLihatDokter) == 0) {
             if (status == 1) {
-                char pil[100];
+                char pil[MAX_INPUT_MASTER_MENU];
                 if (compareInSensitive(command, commandLihatUser) == 0){
                     strcpy(pil, "user"); 
                 }
@@ -655,7 +655,7 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
         }
         else if (compareInSensitive(command, commandCariUser) == 0 || compareInSensitive(command, commandCariPasien) == 0 || compareInSensitive(command, commandCariDokter) == 0) {
             if (status == 1) { 
-                char pil[100];
+                char pil[MAX_INPUT_MASTER_MENU];
                 if (compareInSensitive(command, commandCariUser) == 0) {
                     strcpy(pil, "user"); 
                 } 

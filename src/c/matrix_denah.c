@@ -19,6 +19,7 @@ Ruangan** alokasiMatrixRuangan(int row, int col){
             return NULL;
         }
     }
+    return matrix;
 }
 
 void freeMatrixRuangan(Ruangan** rumahSakit, int row){

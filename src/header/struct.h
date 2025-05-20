@@ -8,6 +8,7 @@
 
 #define MAX_READLINE 1024
 #define MAX_STRING 512
+#define MAX_INPUT_MASTER_MENU 128
 #define UNEXISTS -1 
 // String
 typedef struct

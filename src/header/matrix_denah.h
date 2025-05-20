@@ -1,5 +1,5 @@
-#ifndef MATRIX_DENAH.H
-#define MATRIX_DENAH.H
+#ifndef MATRIX_DENAH_H
+#define MATRIX_DENAH_H
 
 #include "algorithm.h"
 #include "creator.h"
