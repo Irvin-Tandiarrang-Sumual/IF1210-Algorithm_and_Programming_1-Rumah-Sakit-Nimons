@@ -141,7 +141,7 @@ void tampilkanAntrean(queuePasien pasien, ListUser dataUser){
         while (start != pasien.tail)
         {
             idTarget = pasien.idPasien[start];
-            indeksPasien = binarySearchID(&dataUser.buffer, 0, dataUser.nEff -1, idTarget);
+            indeksPasien = binarySearchID(dataUser.buffer, 0, dataUser.nEff -1, idTarget);
             printf("    %i %s\n", count, dataUser.buffer[indeksPasien].username.data);
             start = (start + 1) % pasien.capacity;
             count++;

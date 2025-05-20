@@ -256,7 +256,7 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
         if (idxDokter != UNEXISTS) {
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
         } else {
-            printf("Dokter : (ID %d tidak ditemukan)\n", ruanganDiTampilkan.dokterID);
+            printf("Dokter : -\n");
         }
     } else {
         printf("Dokter : -\n");
