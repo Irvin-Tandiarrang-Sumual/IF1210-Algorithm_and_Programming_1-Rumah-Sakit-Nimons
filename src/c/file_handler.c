@@ -236,12 +236,12 @@ boolean loadObat(const char* filename, ListObat* dataObat){
     return TRUE;
 }
 
-boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit) {
+boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps) {
     // False -> gagal untuk load file | True -> berhasil untuk load file
     // Default 50 entri
-    dataObatPenyakit->capacity = 50;
-    dataObatPenyakit->buffer = malloc(dataObatPenyakit->capacity * sizeof(obat_penyakit));
-    dataObatPenyakit->nEff = 0;
+    maps->capacity = 50;
+    maps->buffer = malloc(maps->capacity * sizeof(PenyakitObatMap));
+    maps->nEff = 0;
 
     // Buka file
     FILE* file = fopen(filename, "r");
@@ -252,32 +252,56 @@ boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyaki
     char buffer[256];
     fgets(buffer, sizeof(buffer), file); // Skip header file
 
-    // Urutan entri
-    int index = 0;
     while (fgets(buffer, sizeof(buffer), file)) {
         char* token = strTokenize(buffer, ",");
         int spek = 0;
-        dataObatPenyakit->nEff = index + 1;
 
-        // Cek apakah full atau engga, kalo full reallocate memory
-        if (dataObatPenyakit->nEff == dataObatPenyakit->capacity) {
-            if (!expandObatPenyakitBuffer(dataObatPenyakit)) {
-                printf("Data Obat Penyakit Telah Penuh\n");
-                break;
-            }
-        }
+        int tempObatID = UNEXISTS;
+        int tempPenyakitID = UNEXISTS;
+        int urutanMinum = UNEXISTS;
 
-        while (token != NULL) {
+        // Ambil data dari file config
+        while (token != NULL){
             switch (spek) {
-                case 0: dataObatPenyakit->buffer[index].obat_id = atoi(token); break;
-                case 1: dataObatPenyakit->buffer[index].penyakit_id = atoi(token); break;
-                case 2: dataObatPenyakit->buffer[index].urutan_minum = atoi(token); break;
-                default: break;
+                case 0: tempObatID = atoi(token); break;
+                case 1: tempPenyakitID = atoi(token); break;
+                case 2: urutanMinum = atoi(token); break;
             }
             spek++;
             token = strTokenize(NULL, ",");
         }
-        index++;
+
+        // Cek penyakitID udh ada di ListMap atau blm
+        int foundIdx = UNEXISTS;
+        int i = 0;
+        while (i < maps->nEff && foundIdx == UNEXISTS){
+            if (maps->buffer[i].penyakitID == tempPenyakitID){
+                foundIdx = i; // ketemu
+            }
+            i++;
+        }
+
+        // kalo blmm ada, bakal perlu buat nambahin lg
+        if (foundIdx == UNEXISTS){
+            // expand kalo kepenuhan
+            if (maps->nEff == maps->capacity){
+                if(!expandObatPenyakitBuffer(maps)){
+                    printf("Data penyakit & obatnya telah penuh\n");
+                    break;
+                }
+            }
+
+            foundIdx = maps->nEff;
+            maps->buffer[foundIdx].penyakitID = tempPenyakitID;
+            maps->buffer[foundIdx].kapasitasObat = 8;
+            maps->buffer[foundIdx].jumlahObat = 0;
+            maps->buffer[foundIdx].obatID = malloc(8 * sizeof(int));
+
+            maps->nEff++;
+        }
+
+        // insert obat ke penyakit yg sesuai + urutannya bakal selalu terjaga
+        insertObatID(&maps->buffer[foundIdx], tempObatID, urutanMinum);
     }
     fclose(file);
     return TRUE;
