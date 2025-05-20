@@ -144,13 +144,9 @@ typedef struct {
 } inventory;
 
 typedef struct {
-    int* idObat;
-} aturanMinumObat;
-
-typedef struct {
     stackPerut obatDiminum;
     inventory  obatDimiliki;
-    aturanMinumObat urutanBenar;
+    int* aturanMinumObat;
     int idPemilik;
 } pengobatan;
 
