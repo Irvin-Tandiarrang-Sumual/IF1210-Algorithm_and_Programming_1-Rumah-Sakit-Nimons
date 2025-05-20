@@ -329,9 +329,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
     // Take first line
     fgets(size, sizeof(size), file);
     char* token = strtok(size, " \n");
-    rumahSakit->baris = atoi(token); // kolom
+    rumahSakit->baris = atoi(token); // baris
     token = strtok(NULL, " \n");
-    rumahSakit->kolom = atoi(token); // baris
+    rumahSakit->kolom = atoi(token); // kolom
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     // Take second line
@@ -367,7 +367,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit){
 
             rumahSakit->ruangan[i][j].jumlahPasien = 0;
 
-                    int spek = 0;
+            int spek = 0;
 
             while(token != NULL){
                 // printf("%s ", token);
