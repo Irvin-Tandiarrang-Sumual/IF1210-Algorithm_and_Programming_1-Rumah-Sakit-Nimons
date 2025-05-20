@@ -821,7 +821,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
         printf("Data tidak disimpan.\n");
     }
     // Free pointer yang dipakai
-
+    // freeListUser(DataUser);
     
     printf("Keluar dari program...\n");
 }
