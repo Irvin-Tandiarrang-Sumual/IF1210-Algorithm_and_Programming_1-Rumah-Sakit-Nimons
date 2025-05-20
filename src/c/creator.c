@@ -202,7 +202,7 @@ void freeListUser(ListUser* DataUser){
     DataUser->buffer = NULL;
 }
 
-String nomorKeKodeRuangan(Denah* rumahSakit, int nomor) { 
+String nomorKeKodeRuangan(Denah* rumahSakit, int nomor) {  // hrsnya ga kepake
     String result;
     createString(&result);
 
