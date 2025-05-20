@@ -183,52 +183,24 @@ void lupa_password(ListUser *DataUser)
     freeString(&pword);
 }
 
-void menu_help(int id, ListUser DataUser)
-{
-    mergeSortID(&DataUser, 0, DataUser.nEff, TRUE);
-    int idx = -1;
-    int status = -1;
-    if (id > 0) {
-        idx = binarySearchID(DataUser.buffer, 0, DataUser.nEff, id);
-        status = cekRole(&DataUser, idx);
-    }
-
+void menu_help(int status, char* name){
+    printf("nama : %s\n", name);
+    printf("status : %d\n", status);
     printf("=========== HELP ===========\n");
-    if (status <= 0) {
-        printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n");
-        printf("    1. LOGIN: Masuk ke dalam akun yang sudah terdaftar\n");
-        printf("    2. REGISTER: Membuat akun baru\n");
-        printf("    3. EXIT: Keluar dari program\n");
-    }
-    else if (status >= 1 && status <= 3) {
-        switch (status) {
-            case 1:
-                printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", DataUser.buffer[idx].username.data);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
-                printf("    3. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
-                printf("    4. CARI_USER: Mencari user di suatu ruangan\n");
-                printf("    5. EXIT: Keluar dari Program\n");
-                break;
-
-            case 2:
-                printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", DataUser.buffer[idx].username.data);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
-                printf("    3. NGOBATIN: memberi obat kepada pasien secara terurut\n");
-                printf("    4. EXIT: Keluar dari Program\n");
-                break;
-            case 3:
-                printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", DataUser.buffer[idx].username.data);
-                printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-                printf("    2. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
-                printf("    3. PULANGDOK: Menanyakan apakah boleh pulang\n");
-                printf("    4. ANTRIAN: Melihat antrean anda sekarang\n");
-                printf("    5. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
-                printf("    6. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
-                printf("    7. EXIT: Keluar dari Program\n");
-            default:
-                break;
+    if (status <= 0 ){
+        tampilkanHelpBelumLogin();
+    }else if( status >= 1 && status <= 3){
+        switch (status){
+        case 1:
+            tampilkanHelpManager(name);
+            break;
+        case 2:
+            tampilkanHelpDokter(name);
+            break;
+        case 3:
+            tampilkanHelpPasien(name);
+        default:
+            break;
         }
     }
     printf("Footnote\n");
