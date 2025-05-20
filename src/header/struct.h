@@ -132,6 +132,7 @@ typedef struct {
     Ruangan** ruangan;
 } Denah;
 
+
 typedef struct {
     int* idObat;
     int top;
