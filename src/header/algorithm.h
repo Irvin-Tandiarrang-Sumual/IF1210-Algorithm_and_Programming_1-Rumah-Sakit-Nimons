@@ -50,4 +50,16 @@ void mergeSortMapPenyakitByID(ListMapPenyakitObat* dataMapPenyakit, int left, in
 
 int binarySearchPenyakitID(ListMapPenyakitObat* maps, int left, int right, int target);
 /* Fungsi untuk mencari map penyakit dengan id tertentu di list maps*/
+
+void mergeObatByID(ListObat* dataObat, int left, int mid, int right);
+
+void mergeSortObatByID(ListObat* dataObat, int left, int right);
+
+int binarySearchObatByID(ListObat* dataObat, int left, int right, int target);
+
+void mergePenyakitByID(ListPenyakit* dataPenyakit, int left, int mid, int right);
+
+void mergeSortPenyakitByID(ListPenyakit* dataPenyakit, int left, int right);
+
+int binarySearchPenyakitByID(ListPenyakit* dataPenyakit, int left, int right, int target);
 #endif
