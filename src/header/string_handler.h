@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "queue.h"
 #include "struct.h"
