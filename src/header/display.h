@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "file_handler.h"
 #include "matrix_denah.h"
+#include "map_penyakit_handler.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
 #include "string_handler.h"

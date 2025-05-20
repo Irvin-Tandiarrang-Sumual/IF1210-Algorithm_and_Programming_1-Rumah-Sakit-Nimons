@@ -25,13 +25,6 @@ typedef struct
 
 typedef struct
 {
-    int obat_id;
-    int penyakit_id;
-    int urutan_minum;
-} obat_penyakit;
-
-typedef struct
-{
     int id;
     String username;
     String password;
@@ -106,10 +99,18 @@ typedef struct
 
 typedef struct
 {
-    obat_penyakit* buffer;
+    int penyakitID;
+    int* obatID; // tersusun based on urutan minum
+    int jumlahObat;
+    int kapasitasObat;
+} PenyakitObatMap;
+
+typedef struct
+{
+    PenyakitObatMap* buffer;
     int nEff;
     int capacity;
-} ListObatPenyakit;
+} ListMapPenyakitObat;
 
 typedef struct {
     int* idPasien;
@@ -131,7 +132,6 @@ typedef struct {
     int kapasitas;
     Ruangan** ruangan;
 } Denah;
-
 
 typedef struct {
     int* idObat;

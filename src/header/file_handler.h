@@ -6,10 +6,12 @@
 #include "display.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
+#include "map_penyakit_handler.h"
+#include "matrix_denah.h"
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-#include "matrix_denah.h"
+
 boolean loadDataUser(const char* filename, ListUser* dataUser);
 /* Fungsi untuk melakukan load data user dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
@@ -22,7 +24,7 @@ boolean loadObat(const char* filename, ListObat* dataObat);
 /* Fungsi untuk melakukan load data obat dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 
-boolean loadObatPenyakit(const char* filename, ListObatPenyakit* dataObatPenyakit);
+boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps);
 /* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 

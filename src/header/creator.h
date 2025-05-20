@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
@@ -25,7 +26,7 @@ boolean expandObatBuffer(ListObat* dataObat);
 /* Expand listobat jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
-boolean expandObatPenyakitBuffer(ListObatPenyakit* dataObatPenyakit);
+boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps);
 /* Expand list obat penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
