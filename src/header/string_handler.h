@@ -23,4 +23,6 @@ void getString(String* str);
 
 void setString(String* str, const char* token);
 /* Fungsi untuk membuat suatu String sesuai dengan token */
+
+void stripNewLine(char* s);
 #endif

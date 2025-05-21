@@ -229,6 +229,7 @@ boolean loadPenyakit(const char* filename, ListPenyakit* dataPenyakit) {
 }
 
 boolean loadObat(const char* filename, ListObat* dataObat){
+    printf("TEST\n");
     // False -> gagal untuk load file | True -> berhasil untuk load file
     // Defaul 50 obat
     dataObat -> capacity = 50;
@@ -244,15 +245,7 @@ boolean loadObat(const char* filename, ListObat* dataObat){
     fgets(buffer, sizeof(buffer), file); // Skip header file
     
     // Urutan obat
-    int obat_index = 0;
     while (fgets(buffer, sizeof(buffer), file)){
-        char *token = strTokenize(buffer, ",");
-        int spek = 0;
-        dataObat->nEff = obat_index + 1;
-        
-        dataObat->buffer[obat_index].nama_obat.data = NULL;
-        dataObat->buffer[obat_index].nama_obat.length = 0;
-
         // Cek apakah full atau engga, kalo full reallocate memmory
         if (dataObat->nEff == dataObat -> capacity){
             if(!expandObatBuffer(dataObat)){
@@ -260,20 +253,26 @@ boolean loadObat(const char* filename, ListObat* dataObat){
                 break;
             }
         }
+
+        dataObat->buffer[dataObat -> nEff].nama_obat.data = NULL;
+        dataObat->buffer[dataObat -> nEff].nama_obat.length = 0;
+
+        int spek = 0;
+        char *token = strTokenize(buffer, ",");
         
         while (token != NULL){
+            stripNewLine(token);
             switch (spek) {
-                case 0: dataObat->buffer[obat_index].obat_id = atoi(token); 
-                    printf("ID: %d\n", dataObat->buffer[obat_index].obat_id); break;
-                case 1: setString(&dataObat->buffer[obat_index].nama_obat, token); // Disini dah kyknya
-                    printf("Nama: '%s'\n", dataObat->buffer[obat_index].nama_obat.data); break;
+                case 0: dataObat->buffer[dataObat -> nEff].obat_id = atoi(token); 
+                    printf("ID: %d\n", dataObat->buffer[dataObat -> nEff].obat_id); break;
+                case 1: setString(&dataObat->buffer[dataObat -> nEff].nama_obat, token); 
+                    printf("Nama: %s\n", dataObat->buffer[dataObat -> nEff].nama_obat.data); break;
                 default: break;
             }
             spek++;
             token = strTokenize(NULL, ",");
         }
-        spek = 0;
-        obat_index++;
+        dataObat->nEff++;
     }
     fclose(file);
     return TRUE;
