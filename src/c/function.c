@@ -496,7 +496,19 @@ void antrean_saya();
 
 void minum_obat();
 
-void minum_penawar();
+void minum_penawar(ListPengobatan * pengobatan, int id_pasien, ListObat *obat){
+    int index = binarySearchPengobatanByID(pengobatan->buffer, 0, pengobatan->jumlahPemilikObat - 1, id_pasien);
+    if (pengobatan->buffer[index].obatDiminum.top == -1){ //kasus perut kosong 
+        printf("Perut kosong!! Belum ada obat yang dimakan.\n");
+    } else {
+        int idx = binarySearchObatByID(obat,0, obat->capacity, pengobatan->buffer[index].obatDiminum.idObat[pengobatan->buffer[index].obatDiminum.top]); //cari index obat
+        printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", obat->buffer[idx].nama_obat.data); //print nama obat 
+        
+        pengobatan->buffer[index].obatDimiliki.idObat[ pengobatan->buffer[index].obatDimiliki.jumlahObat] = pengobatan->buffer[index].obatDiminum.idObat[pengobatan->buffer[index].obatDiminum.top];
+        pengobatan->buffer[index].obatDiminum.top--;
+        pengobatan->buffer[index].obatDimiliki.jumlahObat++;
+    }
+}
 
 void exitProgram(const char* fileUser, ListUser* DataUser){
     // Nanya mau save atau ga
