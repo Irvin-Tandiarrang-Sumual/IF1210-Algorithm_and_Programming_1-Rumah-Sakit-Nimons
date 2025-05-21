@@ -66,12 +66,13 @@ boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps){
 }
 
 boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
-    dataPenyakit->capacity *= 2;
-    penyakit* temp = realloc(dataPenyakit->buffer, dataPenyakit->capacity * sizeof(penyakit));
+    int newCapacity = dataPenyakit->capacity * 2;
+    penyakit* temp = realloc(dataPenyakit->buffer, newCapacity * sizeof(penyakit));
     if (temp == NULL) {
         return FALSE; // Failed to expand
     }
     dataPenyakit->buffer = temp;
+    dataPenyakit->capacity = newCapacity;
     return TRUE; // Success
 }
 
