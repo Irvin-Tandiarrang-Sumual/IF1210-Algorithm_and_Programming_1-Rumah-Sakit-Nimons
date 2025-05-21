@@ -14,12 +14,12 @@ int main() {
     ListPenyakit dataPenyakit;
     ListObat dataObat;
     ListPengobatan pengobatan;
-    // ListObatPenyakit dataObatPenyakit;
+    ListMapPenyakitObat dataObatPenyakit;
     if (
         loadDataUser("src/file/datafile/user.csv", &listuser) 
         // && loadObat("src/file/datafile/obat.csv", &dataObat) 
-        // && loadPenyakit("src/file/datafile/penyakit.csv", &dataPenyakit) 
-        // && loadObatPenyakit("src/file/datafile/obat_penyakit.csv", &dataObatPenyakit) 
+        && loadPenyakit("src/file/datafile/penyakit.csv", &dataPenyakit) 
+        && loadObatPenyakit("src/file/datafile/obat_penyakit.csv", &dataObatPenyakit) 
         && loadFileConfig("src/file/datafile/config.txt", &rumahSakit, &pengobatan)
     ){
         printf("File berhasil dibuka\n");
