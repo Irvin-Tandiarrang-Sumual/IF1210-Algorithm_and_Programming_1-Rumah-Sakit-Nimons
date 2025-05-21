@@ -12,11 +12,12 @@ queueAddress newNodePasien(int id)
     return new;
 }
 
-void createQueue(queuePasien *q)
+void createQueue(queuePasien *q, int caps, int queueInRoom)
 {
     ADDR_HEAD(*q) = NULL;
     ADDR_TAIL(*q) = NULL;
-    q->caps = 8;
+    q->caps = caps;
+    q->diruangan = queueInRoom;
 }
 
 boolean queue_isEmpty(queuePasien q)
@@ -40,19 +41,6 @@ int queue_length(queuePasien q)
     }
 }
 
-void enqueue(queuePasien *q, int id)
-{
-    queueAddress p;
-    p = newNodePasien(id);
-    if (p != NULL) {
-        if (queue_isEmpty(*q)) {
-            ADDR_HEAD(*q) = p;
-        }
-    }
-    else {
-        NEXT(ADDR_TAIL(*q)) = p;
-    }
-    ADDR_TAIL(*q) = p;
 void enqueue(queuePasien *q, int id)
 {
     queueAddress p;

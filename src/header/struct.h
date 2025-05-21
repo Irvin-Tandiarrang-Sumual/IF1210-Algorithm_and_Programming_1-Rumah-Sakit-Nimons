@@ -125,6 +125,8 @@ typedef struct queuenode {
 typedef struct {
     queueAddress addrHead; /* alamat penghapusan */
     queueAddress addrTail; /* alamat penambahan */
+    int caps;
+    int diruangan;
 } queuePasien;
 
 

@@ -231,7 +231,6 @@ void tampilkanDenah(Denah* denah){
 }
 
 void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
-void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     // Parse input ruangan (format A1, B2, etc)
     char baris = ruanganInput[0];
     int kolom = atoi(ruanganInput + 1);

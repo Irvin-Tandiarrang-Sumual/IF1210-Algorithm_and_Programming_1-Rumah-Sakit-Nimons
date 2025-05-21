@@ -18,8 +18,8 @@
 
 queueAddress newNodePasien(int id);
 
-void createQueue(queuePasien *q);
-/*Membuat queue dengan size minimal 8*/
+void createQueue(queuePasien *q, int caps, int queueInRoom);
+/*Membuat queue dengan size minimal cari dari file dan masukan total queue di ruangan*/
 
 void enqueue(queuePasien *q, int id);
 /*Melakukan enqueue*/
