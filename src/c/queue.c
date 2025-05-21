@@ -53,6 +53,19 @@ void enqueue(queuePasien *q, int id)
         NEXT(ADDR_TAIL(*q)) = p;
     }
     ADDR_TAIL(*q) = p;
+void enqueue(queuePasien *q, int id)
+{
+    queueAddress p;
+    p = newNodePasien(id);
+    if (p != NULL) {
+        if (queue_isEmpty(*q)) {
+            ADDR_HEAD(*q) = p;
+        }
+    }
+    else {
+        NEXT(ADDR_TAIL(*q)) = p;
+    }
+    ADDR_TAIL(*q) = p;
 }
 
 void dequeue(queuePasien *q, int *id)

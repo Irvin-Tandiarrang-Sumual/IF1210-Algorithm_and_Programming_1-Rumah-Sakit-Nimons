@@ -119,13 +119,10 @@ typedef struct queuenode* queueAddress;
 typedef struct queuenode { 
     int id;
     queueAddress next; 
-
 } QueueNode; 
-/* Type queue dengan ciri HEAD dan TAIL: */
 
 /* Queue yang berisi alamat Node queue*/
 typedef struct {
-    int caps;
     queueAddress addrHead; /* alamat penghapusan */
     queueAddress addrTail; /* alamat penambahan */
 } queuePasien;

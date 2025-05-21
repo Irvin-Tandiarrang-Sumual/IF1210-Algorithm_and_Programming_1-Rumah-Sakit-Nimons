@@ -129,18 +129,17 @@ void tampilkanPilihanCariUser(char* role){
     printf(">>> Pilihan: ");
 }
 
-void tampilkanAntrean(queuePasien antrianpasien, ListUser dataUser){
+void tampilkanAntrean(queuePasien antrianPasien, ListUser dataUser){
     printf("Pasien di antrean:\n");
-    if (queue_isEmpty(antrianpasien))
+    if (queue_isEmpty(antrianPasien))
     {
         printf("Tidak ada pasien di antrean saat ini.\n");
     }else{
         int count = 1;
         int idTarget;
         int indeksPasien;
-        while (HEAD(antrianpasien) != NULL && !(queue_isFull(antrianpasien)))
-        {
-            idTarget = HEAD(antrianpasien);
+        while (ADDR_HEAD(antrianPasien) != NULL){
+            idTarget = HEAD(antrianPasien);
             indeksPasien = binarySearchID(dataUser.buffer, 0, dataUser.nEff -1, idTarget);
             printf("    %d %s\n", count, dataUser.buffer[indeksPasien].username.data);
             count++;

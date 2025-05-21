@@ -9,6 +9,7 @@
 #include "struct.h"
 #include "validator.h"
 
+
 #define NEXT(p) (p)->next
 #define INFO(p) (p)->id
 #define ADDR_HEAD(q) (q).addrHead
@@ -20,17 +21,11 @@ queueAddress newNodePasien(int id);
 void createQueue(queuePasien *q);
 /*Membuat queue dengan size minimal 8*/
 
-boolean expandQueue(queuePasien* pasien);
-/*Melakukan expand terhadap queue yang penuh*/
-
 void enqueue(queuePasien *q, int id);
 /*Melakukan enqueue*/
 
 void dequeue(queuePasien *q, int *id);
 /*Melakukan dequeue*/
-
-boolean queue_isFull(queuePasien q);
-/*Memeriksa queue penuh atau tidak*/
 
 boolean queue_isEmpty(queuePasien q);
 /*Memerika queue kosong atau tidak*/
