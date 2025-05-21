@@ -198,7 +198,7 @@ void menu_help(int status, char* name){
 void tampilkanDenah(Denah* denah){
     printf("\n");
     // Print header kolom
-    printf("    ");
+    printf("   ");
     for (int i = 1; i <= denah->kolom; i++) {
         printf("%3d  ", i);
     }
