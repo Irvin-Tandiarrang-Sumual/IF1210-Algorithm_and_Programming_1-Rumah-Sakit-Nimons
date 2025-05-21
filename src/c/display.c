@@ -138,7 +138,7 @@ void tampilkanAntrean(queuePasien antrianPasien, ListUser dataUser){
         int count = 1;
         int idTarget;
         int indeksPasien;
-        while (HEAD(antrianPasien) != NULL){
+        while (ADDR_HEAD(antrianPasien) != NULL){
             idTarget = HEAD(antrianPasien);
             indeksPasien = binarySearchID(dataUser.buffer, 0, dataUser.nEff -1, idTarget);
             printf("    %d %s\n", count, dataUser.buffer[indeksPasien].username.data);
