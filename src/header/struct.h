@@ -112,11 +112,19 @@ typedef struct
     int capacity;
 } ListMapPenyakitObat;
 
+/* Struct pointer Queue*/
+typedef struct queuenode* queueAddress; 
+
+/* Node queue berisi ID pasien*/
+typedef struct queuenode { 
+    int id;
+    queueAddress next; 
+} QueueNode; 
+
+/* Queue yang berisi alamat Node queue*/
 typedef struct {
-    int* idPasien;
-    int capacity;
-    int head;
-    int tail;
+    queueAddress addrHead; /* alamat penghapusan */
+    queueAddress addrTail; /* alamat penambahan */
 } queuePasien;
 
 typedef struct {
