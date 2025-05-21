@@ -28,3 +28,29 @@ void freeMatrixRuangan(Ruangan** rumahSakit, int row){
     }
     free(rumahSakit);
 }
+
+void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col){
+    for(int i = 0; i < rumahSakit.baris; i++){
+        for (int j = 0; j <rumahSakit.kolom; j++){
+            if (rumahSakit.ruangan[i][j].dokterID == idDokter){
+                *row = i;
+                *col = j;
+                return;
+            }
+        }
+    }
+    *row = UNEXISTS;
+    *col = UNEXISTS;
+}
+
+void masukkanPasienKeRuangan(Denah* rumahSakit, int rowRuangan, int colRuangan){
+    // pindahin kalo ga full
+    int tempIDPasien;
+    while (rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien < rumahSakit->kapasitas
+            && !queue_isEmpty(rumahSakit->ruangan[rowRuangan][colRuangan].antreanPasien))
+    {
+        dequeue(&rumahSakit->ruangan[rowRuangan][colRuangan].antreanPasien, &tempIDPasien);
+        rumahSakit->ruangan[rowRuangan][colRuangan].pasienID[rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien] = tempIDPasien;
+        rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien++;
+    } 
+}

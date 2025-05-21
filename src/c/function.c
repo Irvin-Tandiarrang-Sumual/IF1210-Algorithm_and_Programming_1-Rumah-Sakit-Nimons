@@ -484,7 +484,35 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     }
 }
 
-void diagnosis();
+// void diagnosis(int idPengakses, ListUser* dataUser, ListPenyakit dataPenyakit, Denah rumahSakit){
+
+//     /* Diasumsikan yg masuk ni udh pasti cm dokter aja*/
+//     // Cari dulu dia di ruangan mana
+//     int row;
+//     int col;
+//     findRuanganDokter(idPengakses, rumahSakit, &row, &col);
+
+//     if (row == -1 && col == -1 ){
+//         printf("Dokter belum di-assign ke ruangan manapun\n");
+//         return;
+//     }
+
+//     // udh punya ruangan, cek dulu kosong atau engga yg ada di ruangan sm queuenya
+//     if (rumahSakit.ruangan[row][col].jumlahPasien == 0 
+//         && queue_length(rumahSakit.ruangan[row][col].antreanPasien) == 0){
+//         printf("Tidak ada pasien untuk diperiksa\n");
+//     }
+
+//     // Siapin status kalo dia sehat
+//     String sehat;
+//     setString(&sehat, "sehat");
+
+//     // Cek skrg pasiennya sakit apa sj
+//     while (rumahSakit.ruangan[row][col].jumlahPasien != 0) // loop selama ga kosong
+//     {
+//         /* code */
+//     }
+// }
 
 void ngobatin();
 

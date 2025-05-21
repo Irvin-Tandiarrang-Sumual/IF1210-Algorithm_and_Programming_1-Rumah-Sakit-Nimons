@@ -40,7 +40,7 @@ void lihat_antrean(Denah rumahSakit, ListUser dataUser);
 // void tambah_dokter();
 void assignDokter(Denah* rumahSakit, ListUser* DataUser);
 
-void diagnosis ();
+// void diagnosis(int idPengakses, ListUser* dataUser, ListPenyakit* dataPenyakit, Denah* rumahSakit);
 
 void ngobatin ();
 

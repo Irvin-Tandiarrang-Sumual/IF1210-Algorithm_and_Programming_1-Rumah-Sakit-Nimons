@@ -129,7 +129,7 @@ typedef struct {
 
 typedef struct {
     int dokterID;
-    int jumlahPasien;
+    int jumlahPasien; // cuma jumlah yg lagi dalam ruangan
     int* pasienID;
     queuePasien antreanPasien;
 } Ruangan;
