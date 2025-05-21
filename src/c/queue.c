@@ -2,74 +2,67 @@
 #include <stdio.h>
 #include "queue.h"
 
-void createQueue(queuePasien* pasien){
-    // Default sizenya 8
-    pasien->capacity = 8;
-    pasien->idPasien = malloc(sizeof(int) * pasien->capacity);
-    // Arahin head & tail ke indeks 0
-    pasien->head = 0;
-    pasien->tail = 0;
-}
-boolean expandQueue(queuePasien* pasien){
-    // Create temp
-    int newCap = pasien->capacity + 8;
-    int* temp = malloc(newCap * sizeof(int));
-    if (temp == NULL){
-        return FALSE; // failed to expand
+queueAddress newNodePasien(int id)
+{
+    queueAddress new = (queueAddress)malloc(sizeof(queuePasien));
+    if (new != NULL) {
+        INFO(new) = UNEXISTS;
+        NEXT(new) = NULL;
     }
-
-    int i = pasien->head;
-    int count = 0;
-
-    // copy element from old to new
-    while (i != pasien->tail);
-    {
-        temp[count] = pasien->idPasien[i];
-        i = (i + 1) % pasien->capacity;
-        count++;
-    }
-    
-
-    //free old
-    free(pasien->idPasien);
-    pasien->idPasien = temp;
-    pasien->capacity = newCap;
-    pasien->head = 0;
-    pasien->tail = count;
-
-    return TRUE;
+    return new;
 }
 
-void enqueue(queuePasien* pasien, int id){
-    if (isFull(*pasien)){
-        expandQueue(pasien);
-    }
-    int newTail = (pasien->tail + 1) % pasien->capacity;
-    pasien->idPasien[newTail] = id;
-    pasien->tail = newTail;
+void createQueue(queuePasien *q)
+{
+    ADDR_HEAD(*q) = NULL;
+    ADDR_TAIL(*q) = NULL;
 }
 
-void dequeue(queuePasien* pasien){
-    if (!isEmpty(*pasien)){
-        pasien->head = (pasien->head + 1) % pasien->capacity;
+boolean queue_isEmpty(queuePasien q)
+{
+    return (ADDR_HEAD(q) == NULL && ADDR_TAIL(q) == NULL);
+}
+
+int queue_length(queuePasien q)
+{
+    if (queue_isEmpty(q)) {
+        return 0;
+    }
+    else {
+        queueAddress p = ADDR_HEAD(q);
+        int count = 1;
+        while (p != ADDR_TAIL(q)) {
+            count++;
+            p = NEXT(p);
+        }
+        return count;
     }
 }
 
-boolean isFull(queuePasien pasien){
-    return pasien.head == (pasien.tail + 1) % pasien.capacity;
+void enqueue(queuePasien *q, int id)
+{
+    queueAddress p;
+    p = newNodePasien(id);
+    if (p != NULL) {
+        if (queue_isEmpty(*q)) {
+            ADDR_HEAD(*q) = p;
+        }
+    }
+    else {
+        NEXT(ADDR_TAIL(*q)) = p;
+    }
+    ADDR_TAIL(*q) = p;
 }
 
-boolean isEmpty(queuePasien pasien){
-    return pasien.head == pasien.tail;
-}
-
-void destroyQueue(queuePasien* pasien){
-    free(pasien->idPasien);
-    pasien->head = 0;
-    pasien->tail = 0;
-    pasien->capacity = 0;
-}
-
-int queueLength(queuePasien pasien){
-    return (pasien.tail - pasien.head + pasien.capacity) % pasien.capacity;
+void dequeue(queuePasien *q, int *id)
+{
+    queueAddress p;
+    *id = HEAD(*q);
+    p = ADDR_HEAD(*q);
+    ADDR_HEAD(*q) = NEXT(ADDR_HEAD(*q));
+    if (ADDR_HEAD(*q) == NULL) {
+        ADDR_TAIL(*q) = NULL;
+    }
+    NEXT(p) = NULL;
+    free(p);
 }
