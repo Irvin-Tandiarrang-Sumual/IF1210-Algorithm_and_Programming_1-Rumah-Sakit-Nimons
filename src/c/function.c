@@ -74,7 +74,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // Create pengguna
     user pengguna;
     createUser(&pengguna);
-    pengguna.id = randomIDGenerator(DataUser);
+    pengguna.id = DataUser->nEff + 1;
     pengguna.username = usrname;
     pengguna.password = pword;
 
@@ -105,8 +105,8 @@ void registrasi(ListUser* DataUser, boolean pasien){
     }
 
     // Free supaya ga memmory leak
-    freeString(&usrname);
-    freeString(&pword);
+    // freeString(&usrname);
+    // freeString(&pword);
 }
 
 void logout (int* state, int* idPengakses)
@@ -648,11 +648,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     printf("Keluar dari program...\n");
 }
 
-<<<<<<< HEAD
-void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue)
-=======
-void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, ListPengobatan* DataPengobatan, ListObat* DataObat)
->>>>>>> f48d93407795ad92f4982359ba0d1d328147bad5
+void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -818,8 +814,8 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, ListPengobat
             }
         }
         else if (compareInSensitive(command, commandMinumObat) == 0) {
-            if (status == 3) { // hanya pasien
-                minum_obat(DataPengobatan, id, DataObat);
+            if (status == 2) { // hanya pasien
+                minum_obat(pengobatan, id, DataObat);
             } else {
                 printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
             }

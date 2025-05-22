@@ -15,10 +15,7 @@ int main() {
     ListObat dataObat;
     ListPengobatan pengobatan;
     ListMapPenyakitObat dataObatPenyakit;
-<<<<<<< HEAD
     HashMapDokterQueue hashMapDokQue;
-=======
->>>>>>> f48d93407795ad92f4982359ba0d1d328147bad5
     if (
         loadDataUser("src/file/datafile/user.csv", &listuser) 
         && loadObat("src/file/datafile/obat.csv", &dataObat) 
@@ -27,11 +24,7 @@ int main() {
         && loadFileConfig("src/file/datafile/config.txt", &rumahSakit, &pengobatan, &hashMapDokQue)
     ){
         printf("File berhasil dibuka\n");
-<<<<<<< HEAD
-        master_menu(status, &listuser, &rumahSakit, &hashMapDokQue);
-=======
-        master_menu(status, &listuser, &rumahSakit, &pengobatan, &dataObat);
->>>>>>> f48d93407795ad92f4982359ba0d1d328147bad5
+        master_menu(status, &listuser, &rumahSakit, &hashMapDokQue, &dataObat, &pengobatan);
     }
     else {
         printf("GABISA JALAN");
