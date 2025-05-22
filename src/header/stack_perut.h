@@ -3,14 +3,9 @@
 
 #define MAX_OBAT 100
 
-#include "algorithm.h"
-#include "creator.h"
-#include "display.h"
-#include "file_handler.h"
-#include "matrix_denah.h"
-#include "validator.h"
+#include "boolean.h"
 
-typedef struct {
+typedef struct stackPerut{
     int* idObat;
     int top;
 } stackPerut;

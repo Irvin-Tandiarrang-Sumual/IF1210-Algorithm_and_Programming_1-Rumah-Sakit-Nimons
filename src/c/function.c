@@ -495,13 +495,13 @@ void daftar_check_up();
 void antrean_saya();
 
 void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
-    printf("[DEBUG] Mulai minum_obat\n");
-
+    // Validasi apakah pointer utama list pengobatan valid
     if (list == NULL || list->buffer == NULL) {
         printf("[ERROR] ListPengobatan atau buffer-nya NULL\n");
         return;
     }
 
+    // Cari indeks pengobatan berdasarkan ID pasien
     int idxPengobatan = -1;
     for (int i = 0; i < list->jumlahPemilikObat; i++) {
         if (list->buffer[i].idPemilik == id_pasien) {
@@ -510,24 +510,28 @@ void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
         }
     }
 
+    // Jika tidak ditemukan, beri tahu pengguna
     if (idxPengobatan == -1) {
         printf("Pasien tidak memiliki data pengobatan!\n");
         return;
     }
 
+    // Ambil referensi ke data pengobatan pasien
     pengobatan* p = &list->buffer[idxPengobatan];
-    printf("[DEBUG] Pengobatan ditemukan untuk pasien %d\n", p->idPemilik);
 
+    // Cek apakah inventory sudah dialokasikan
     if (p->obatDimiliki.idObat == NULL) {
         printf("[ERROR] Inventory belum dialokasikan!\n");
         return;
     }
 
+    // Cek apakah inventory kosong
     if (p->obatDimiliki.jumlahObat == 0) {
         printf("Tidak ada obat di inventory.\n");
         return;
     }
 
+    // Cek apakah stack perut (obat yang diminum) sudah dialokasikan
     if (p->obatDiminum.idObat == NULL) {
         printf("[INFO] Stack perut belum dialokasikan. Mengalokasi sekarang...\n");
         createStackPerut(&p->obatDiminum);
@@ -537,17 +541,21 @@ void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
         }
     }
 
-    // Tampilkan daftar obat
+    // Tampilkan daftar obat yang tersedia di inventory
     printf("============ DAFTAR OBAT ============\n");
     for (int i = 0; i < p->obatDimiliki.jumlahObat; i++) {
         int idObat = p->obatDimiliki.idObat[i];
         int idx = -1;
+
+        // Cari nama obat berdasarkan ID dalam dataObat
         for (int j = 0; j < dataObat->nEff; j++) {
             if (dataObat->buffer[j].obat_id == idObat) {
                 idx = j;
                 break;
             }
         }
+
+        // Tampilkan nama obat jika ditemukan, jika tidak tampilkan ID-nya
         if (idx != -1) {
             printf("%d. %s\n", i + 1, dataObat->buffer[idx].nama_obat.data);
         } else {
@@ -555,20 +563,33 @@ void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
         }
     }
 
+    // Minta input dari pengguna
     printf("\n>>> Pilih obat untuk diminum: ");
     int pilihan;
-    scanf("%d", &pilihan);
+    if (scanf("%d", &pilihan) != 1) {
+        // Tangani input yang bukan angka
+        printf("\nInput tidak valid! Harus berupa angka.\n");
+        while (getchar() != '\n'); // flush stdin
+        return;
+    }
 
+    // Validasi input dalam rentang pilihan obat
     if (pilihan < 1 || pilihan > p->obatDimiliki.jumlahObat) {
         printf("\nPilihan nomor tidak tersedia!\n");
         return;
     }
 
+    // Hapus obat dari inventory dan dapatkan ID-nya
     int idObat = hapusInventory(&p->obatDimiliki, pilihan);
-    printf("[DEBUG] Obat dengan ID %d akan dimasukkan ke stack\n", idObat);
+    if (idObat == -1) {
+        printf("[ERROR] Gagal mengambil obat dari inventory.\n");
+        return;
+    }
 
+    // Masukkan obat ke dalam stack perut (obat yang sudah diminum)
     pushObat(&p->obatDiminum, idObat);
 
+    // Cari nama obat dari ID untuk ditampilkan kembali
     int idxNama = -1;
     for (int j = 0; j < dataObat->nEff; j++) {
         if (dataObat->buffer[j].obat_id == idObat) {
@@ -577,13 +598,12 @@ void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
         }
     }
 
+    // Tampilkan pesan konfirmasi obat berhasil diminum
     if (idxNama != -1) {
         printf("\nGLEKGLEKGLEK... %s berhasil diminum!!!\n", dataObat->buffer[idxNama].nama_obat.data);
     } else {
         printf("\nGLEKGLEKGLEK... Obat ID=%d berhasil diminum!!!\n", idObat);
     }
-
-    printf("[DEBUG] Selesai minum_obat\n");
 }
 
 void minum_penawar();

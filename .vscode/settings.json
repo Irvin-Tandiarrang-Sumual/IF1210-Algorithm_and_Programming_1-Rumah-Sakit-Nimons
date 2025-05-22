@@ -11,6 +11,7 @@
         "file_handler.h": "c",
         "algorithm.h": "c",
         "display.h": "c",
-        "creator.h": "c"
+        "creator.h": "c",
+        "boolean.h": "c"
     }
 }

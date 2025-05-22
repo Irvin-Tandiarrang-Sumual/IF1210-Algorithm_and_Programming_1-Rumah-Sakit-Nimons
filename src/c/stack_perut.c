@@ -1,10 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <boolean.h>
 #include "stack_perut.h"
 
 void createStackPerut(stackPerut* s) {
-    s->idObat = (int*) malloc(MAX_OBAT * sizeof(int));
+    s->idObat = malloc(MAX_OBAT * sizeof(int));
+    if (s->idObat == NULL) {
+        printf("[ERROR] malloc gagal pada stack perut\n");
+        return;
+    }
     s->top = 0;
 }
 

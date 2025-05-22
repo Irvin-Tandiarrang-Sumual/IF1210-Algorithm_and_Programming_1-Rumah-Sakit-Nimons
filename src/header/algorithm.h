@@ -9,8 +9,8 @@
 #include "queue.h"
 #include "pengobatan_handler.h"
 #include "string_handler.h"
-#include "struct.h"
 #include "stack_perut.h"
+#include "struct.h"
 #include "validator.h"
 
 void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending);
