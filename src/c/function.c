@@ -259,12 +259,14 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
             printf("Dokter : -\n");
             printf(">> Pasien di antrean:\n");
             printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+            printf("----------------------------------");
             return;
         }
     } else {
         printf("Dokter : -\n");
         printf(">> Pasien di antrean:\n");
         printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+        printf("----------------------------------");
         return;
     }
 
