@@ -379,7 +379,7 @@ void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map){
     }
 }
 
-void assignDokter(Denah* rumahSakit, ListUser* DataUser){
+void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue){
     // Minta input username
     printf("Username: ");
     String usrname;
@@ -448,6 +448,13 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser){
     // Kasus 1: Ruangan Kosong dan dokter belum di assign di ruang manapun
     if (rumahSakit->dokterID[barisIdx][kolomIdx] == UNEXISTS && ruanganTugasBaris == UNEXISTS && ruanganTugasKolom == UNEXISTS)
     {
+        // masukkan dokternya ke hashMap
+        queuePasien antrean;
+        createQueue(&antrean);
+        if (!(insertHashMapDokterKeQueue(mapDokQue, idDokterInput, antrean))){
+            printf("Gagal alokasi dokter");
+            return;
+        }
         rumahSakit->dokterID[barisIdx][kolomIdx] = idDokterInput;
         printf("Dokter %s berhasil diassign ke ruangan %s!\n", usrname.data, ruang);
     }
@@ -687,7 +694,7 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokte
         }
         else if (compareInSensitive(command, commandAssignDokter) == 0) {
             if (status == 1) {
-                assignDokter(rumahSakit, DataUser);
+                assignDokter(rumahSakit, DataUser, hashMapDokQue);
             }
             else {
                 printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");

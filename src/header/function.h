@@ -39,7 +39,7 @@ void cari_user(ListUser DataUser, char* role);
 void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map);
 
 // void tambah_dokter();
-void assignDokter(Denah* rumahSakit, ListUser* DataUser);
+void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue);
 
 // void diagnosis(int idPengakses, ListUser* dataUser, ListPenyakit* dataPenyakit, Denah* rumahSakit);
 
