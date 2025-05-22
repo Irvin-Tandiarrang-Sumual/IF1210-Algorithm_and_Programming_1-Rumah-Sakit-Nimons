@@ -257,9 +257,15 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
         } else {
             printf("Dokter : -\n");
+            printf(">> Pasien di antrean:\n");
+            printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+            return;
         }
     } else {
         printf("Dokter : -\n");
+        printf(">> Pasien di antrean:\n");
+        printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+        return;
     }
 
     // Tampilkan pasien
