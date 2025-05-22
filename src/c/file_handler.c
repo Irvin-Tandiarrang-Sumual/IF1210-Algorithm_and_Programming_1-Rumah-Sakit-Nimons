@@ -506,6 +506,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
         pengobatan->buffer[i].obatDimiliki.kapasitas = 8;
         pengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
 
+        // Alokasi untuk stackPerut
+        createStackPerut(&pengobatan->buffer[i].obatDiminum);
+
         int spek = 0;
         while (token != NULL)
         {

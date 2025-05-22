@@ -3,6 +3,7 @@
 #ifndef STRUCT_H
 #define STRUCT_H
 
+#include "stack_perut.h"
 #include "boolean.h"
 #include "string.h"
 
@@ -150,11 +151,6 @@ typedef struct {
     int kapasitasLuar;
     int** dokterID;
 } Denah;
-
-typedef struct {
-    int* idObat;
-    int top;
-} stackPerut;
 
 typedef struct {
     int* idObat;

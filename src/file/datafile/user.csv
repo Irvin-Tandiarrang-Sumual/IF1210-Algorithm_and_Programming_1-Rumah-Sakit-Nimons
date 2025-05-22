@@ -5,12 +5,12 @@ id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tek
 4,Irfan,pass44,pasien,COVID-19,36.9,110,85,73,98.7,152,62.8,157,184,152,390
 5,Jason,pass55,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
 6,Edo,pass66,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
-7,Nafis,pass77,manager,Influenza,,,,,,,,,,,
-8,Endra,pass88,pasien,Diabetes Mellitus,36.7,93,87,63,97.8,136,77,172,227,64,380
+7,Nafis,pass77,manager,Influenza,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+8,Endra,pass88,pasien,Diabetes Mellitus,36.7,93,87,63,97.8,136,77.0,172,227,64,380
 9,Argha,pass99,pasien,COVID-19,36.8,114,74,61,94.6,100,80.6,173,152,139,386
-10,Juan,Juan123,dokter,Maag,,,,,,,,,,,
-11,Fonso,Fonso123,dokter,Maag,,,,,,,,,,,
-12,Manuel,Manuel123,dokter,Anemia,,,,,,,,,,,
-13,Athilla,Athilla123,dokter,Anemia,,,,,,,,,,,
-14,Neswa,Neswa123,dokter,Anemia,,,,,,,,,,,
-15,Yusuf,Yusuf123,dokter,Anemia,,,,,,,,,,,
+10,Juan,Juan123,dokter,Maag,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+11,Fonso,Fonso123,dokter,Maag,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+12,Manuel,Manuel123,dokter,Anemia,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+13,Athilla,Athilla123,dokter,Anemia,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+14,Neswa,Neswa123,dokter,Anemia,0.0,0,0,0,0.0,0,0.0,0,0,0,0
+15,Yusuf,Yusuf123,dokter,Anemia,0.0,0,0,0,0.0,0,0.0,0,0,0,0

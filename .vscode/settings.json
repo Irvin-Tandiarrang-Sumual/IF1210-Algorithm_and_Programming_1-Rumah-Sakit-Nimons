@@ -2,9 +2,23 @@
     "files.associations": {
         "function.h": "c",
         "struct.h": "c",
+<<<<<<< HEAD
         "random": "c",
         "string_handler.h": "c",
         "validator.h": "c",
         "matrix_denah.h": "c"
+=======
+        "string.h": "c",
+        "string_handler.h": "c",
+        "queue.h": "c",
+        "validator.h": "c",
+        "stack_perut.h": "c",
+        "matrix_denah.h": "c",
+        "file_handler.h": "c",
+        "algorithm.h": "c",
+        "display.h": "c",
+        "creator.h": "c",
+        "boolean.h": "c"
+>>>>>>> f48d93407795ad92f4982359ba0d1d328147bad5
     }
 }

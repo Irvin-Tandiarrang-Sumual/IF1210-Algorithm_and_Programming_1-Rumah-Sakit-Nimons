@@ -1,6 +1,7 @@
 #ifndef PENGOBATAN_HANDLER_H
 #define PENGOBATAN_HANDLER_H
 
+#include "stack_perut.h"
 #include "algorithm.h"
 #include "creator.h"
 #include "display.h"
@@ -12,7 +13,13 @@
 #include "struct.h"
 #include "validator.h"
 
+
 boolean expandInventory(inventory* penyimpanan);
 /*Melakukan expand terhadap inventory obat jika sudah penuh*/
+
+void tampilkanInventory(const inventory *inv);
+
+int hapusInventory(inventory *inv, int pilihan);
+
 
 #endif
