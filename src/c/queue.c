@@ -73,7 +73,7 @@ boolean queue_isFull(queuePasien q)
 }
 
 void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar){
-    queueAddress current = ADDR_HEAD(antrean);
+    queueAddress current = antrean.addrHead;
     int nomor = 1;
     int kapasitasDalam = antrean.kapasitasRuangan;
 

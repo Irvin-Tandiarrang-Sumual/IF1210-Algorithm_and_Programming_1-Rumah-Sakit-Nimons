@@ -10,13 +10,6 @@
 #include "struct.h"
 #include "validator.h"
 
-
-#define NEXT(p) (p)->next
-#define INFO(p) (p)->id
-#define ADDR_HEAD(q) (q).addrHead
-#define ADDR_TAIL(q) (q).addrTail
-#define      HEAD(q) (q).addrHead->id
-
 queueAddress newNodePasien(int id);
 
 void createQueue(queuePasien *q);
