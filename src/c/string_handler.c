@@ -26,6 +26,13 @@ void setString(String* str, const char* token){
     // Kalo udah pernah di-set, kosongin dulu
     if (str->data != NULL){
         free(str->data);
+        str->data = NULL;
+    }
+
+    if (token == NULL) { // ga jadi ngestore apa-apa
+        str->length = 0;
+        str->data = NULL;
+        return;
     }
 
     str->length = strlen(token);
@@ -34,5 +41,12 @@ void setString(String* str, const char* token){
     if (str->data != NULL)
     {
         strcpy(str->data, token);
+    }
+}
+
+void stripNewLine(char* s){
+    int len = strlen(s);
+    if (len > 0 && s[len-1] == '\n'){
+        s[len-1] = '\0';
     }
 }

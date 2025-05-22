@@ -1,6 +1,16 @@
 {
     "files.associations": {
         "function.h": "c",
-        "struct.h": "c"
+        "struct.h": "c",
+        "string.h": "c",
+        "string_handler.h": "c",
+        "queue.h": "c",
+        "validator.h": "c",
+        "stack_perut.h": "c",
+        "matrix_denah.h": "c",
+        "file_handler.h": "c",
+        "algorithm.h": "c",
+        "display.h": "c",
+        "creator.h": "c"
     }
 }

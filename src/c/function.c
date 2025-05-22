@@ -494,7 +494,97 @@ void daftar_check_up();
 
 void antrean_saya();
 
-void minum_obat();
+void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
+    printf("[DEBUG] Mulai minum_obat\n");
+
+    if (list == NULL || list->buffer == NULL) {
+        printf("[ERROR] ListPengobatan atau buffer-nya NULL\n");
+        return;
+    }
+
+    int idxPengobatan = -1;
+    for (int i = 0; i < list->jumlahPemilikObat; i++) {
+        if (list->buffer[i].idPemilik == id_pasien) {
+            idxPengobatan = i;
+            break;
+        }
+    }
+
+    if (idxPengobatan == -1) {
+        printf("Pasien tidak memiliki data pengobatan!\n");
+        return;
+    }
+
+    pengobatan* p = &list->buffer[idxPengobatan];
+    printf("[DEBUG] Pengobatan ditemukan untuk pasien %d\n", p->idPemilik);
+
+    if (p->obatDimiliki.idObat == NULL) {
+        printf("[ERROR] Inventory belum dialokasikan!\n");
+        return;
+    }
+
+    if (p->obatDimiliki.jumlahObat == 0) {
+        printf("Tidak ada obat di inventory.\n");
+        return;
+    }
+
+    if (p->obatDiminum.idObat == NULL) {
+        printf("[INFO] Stack perut belum dialokasikan. Mengalokasi sekarang...\n");
+        createStackPerut(&p->obatDiminum);
+        if (p->obatDiminum.idObat == NULL) {
+            printf("[ERROR] Alokasi stack perut gagal!\n");
+            return;
+        }
+    }
+
+    // Tampilkan daftar obat
+    printf("============ DAFTAR OBAT ============\n");
+    for (int i = 0; i < p->obatDimiliki.jumlahObat; i++) {
+        int idObat = p->obatDimiliki.idObat[i];
+        int idx = -1;
+        for (int j = 0; j < dataObat->nEff; j++) {
+            if (dataObat->buffer[j].obat_id == idObat) {
+                idx = j;
+                break;
+            }
+        }
+        if (idx != -1) {
+            printf("%d. %s\n", i + 1, dataObat->buffer[idx].nama_obat.data);
+        } else {
+            printf("%d. Obat ID=%d (nama tidak ditemukan)\n", i + 1, idObat);
+        }
+    }
+
+    printf("\n>>> Pilih obat untuk diminum: ");
+    int pilihan;
+    scanf("%d", &pilihan);
+
+    if (pilihan < 1 || pilihan > p->obatDimiliki.jumlahObat) {
+        printf("\nPilihan nomor tidak tersedia!\n");
+        return;
+    }
+
+    int idObat = hapusInventory(&p->obatDimiliki, pilihan);
+    printf("[DEBUG] Obat dengan ID %d akan dimasukkan ke stack\n", idObat);
+
+    pushObat(&p->obatDiminum, idObat);
+
+    int idxNama = -1;
+    for (int j = 0; j < dataObat->nEff; j++) {
+        if (dataObat->buffer[j].obat_id == idObat) {
+            idxNama = j;
+            break;
+        }
+    }
+
+    if (idxNama != -1) {
+        printf("\nGLEKGLEKGLEK... %s berhasil diminum!!!\n", dataObat->buffer[idxNama].nama_obat.data);
+    } else {
+        printf("\nGLEKGLEKGLEK... Obat ID=%d berhasil diminum!!!\n", idObat);
+    }
+
+    printf("[DEBUG] Selesai minum_obat\n");
+}
 
 void minum_penawar();
 
@@ -516,7 +606,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     printf("Keluar dari program...\n");
 }
 
-void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
+void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, ListPengobatan* DataPengobatan, ListObat* DataObat)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -570,6 +660,9 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
     String commandCariDokter;
     createString(&commandCariDokter);
     setString(&commandCariDokter, "cari_dokter");
+    String commandMinumObat;
+    createString(&commandMinumObat);
+    setString(&commandMinumObat, "minum_obat");
 
 
     int id = UNEXISTS;
@@ -676,6 +769,13 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit)
             }
             else {
                 printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");
+            }
+        }
+        else if (compareInSensitive(command, commandMinumObat) == 0) {
+            if (status == 3) { // hanya pasien
+                minum_obat(DataPengobatan, id, DataObat);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
             }
         }
         else {

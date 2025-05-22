@@ -1,6 +1,7 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 
+#include "stack_perut.h"
 #include "algorithm.h"
 #include "creator.h"
 #include "display.h"
@@ -50,11 +51,11 @@ void daftar_check_up();
 
 void antrean_saya();
 
-void minum_obat();
+void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat);
 
 void minum_penawar();
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
 
-void master_menu(int status, ListUser* DataUser, Denah* rumahSakit);
+void master_menu(int status, ListUser* DataUser, Denah* rumahSakit, ListPengobatan* DataPengobatan, ListObat* DataObat);
 #endif
