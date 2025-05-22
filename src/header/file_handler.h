@@ -6,6 +6,7 @@
 #include "display.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "string_handler.h"

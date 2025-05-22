@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
@@ -12,9 +13,9 @@
 #include "struct.h"
 #include "validator.h"
 
-Ruangan** alokasiMatrixRuangan(int row, int col);
+int** alokasiMatrixIdDokter(int row, int col);
 
-void freeMatrixRuangan(Ruangan** rumahSakit, int row);
+void freeMatrixRuangan(int** rumahSakit, int row);
 
 void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col);
 

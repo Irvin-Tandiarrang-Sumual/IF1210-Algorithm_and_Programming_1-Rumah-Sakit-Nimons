@@ -112,6 +112,21 @@ typedef struct
     int capacity;
 } ListMapPenyakitObat;
 
+
+typedef struct 
+{
+    int idDokter;
+    queuePasien antrean;
+    boolean isOccupied; // buat ksh tahu sudah terisi atau engga
+} DokterQueueMap;
+
+typedef struct
+{
+    DokterQueueMap* buffer;
+    int nEff;
+    int capacity;
+} HashMapDokterQueue;
+
 /* Struct pointer Queue*/
 typedef struct queuenode* queueAddress; 
 
@@ -130,17 +145,11 @@ typedef struct {
 } queuePasien;
 
 typedef struct {
-    int dokterID;
-    int jumlahPasien; // cuma jumlah yg lagi dalam ruangan
-    int* pasienID;
-    queuePasien antreanPasien;
-} Ruangan;
-
-typedef struct {
     int kolom; // Panjang
     int baris; // Lebar
-    int kapasitas;
-    Ruangan** ruangan;
+    int kapasitasDalam;
+    int kapasitasLuar;
+    int** dokterID;
 } Denah;
 
 typedef struct {
@@ -165,89 +174,5 @@ typedef struct {
     int jumlahPemilikObat;
     pengobatan* buffer;
 } ListPengobatan;
-// Ruangan
-// typedef struct
-// {
-//     int kapasitas;
-//     String dokter;
-// }ruangan;
-
-// // Manager
-// typedef struct
-// {
-//     String username;
-//     String password;
-// }manager;
-
-
-// typedef struct {
-//     int patientID;
-//     int* medicineIDs;    // dynamic array
-//     int medCount;
-// } OwnMed;
-
-
-// typedef struct{
-//     int medCount;
-//     OwnMed* med;         // length = medCount
-// } ConfigData;
-
-// Dokter
-// typedef struct
-// {
-//     int id;
-//     String username;
-//     String password;
-//     String role;
-//     String ruangan;
-//     String riwayat_penyakit;
-// }dokter;
-
-// Pasien
-// typedef struct
-// {
-//     int id;
-//     String username;
-//     String password;
-//     String role;
-//     String riwayat_penyakit;
-
-//     // Info medisnya
-//     float suhu_tubuh;
-//     int tekanan_darah_sistolik;
-//     int tekanan_darah_diastolik;
-//     int detak_jantung;
-//     float saturasi_oksigen;
-//     int kadar_gula_darah;
-//     float berat_badan;
-//     int tinggi_badan;
-//     int kadar_kolesterol;
-//     int kadar_kolesterol_ldl;
-//     int trombosit;
-
-//     // Penyakit sm obatnya
-//     String nama_penyakit;
-//     obat* inventory; // simpan obat apa aja yg disuruh minum
-//     obat* perut; // obat yg udh dikonsum
-//     int status_obat; // 0 = blm habis, 1 = dh habis (mungkin bs dibuatin boolnya)
-
-//     // Antreannya
-//     int antrean; // urutan ke brp
-//     String nama_dokter;
-// }pasien;
-
-// typedef struct
-// {
-//     pasien *buffer;
-//     int nEff;
-//     int capacity; // ni tolong kabarin perlu atau ga
-// }ListPasien;
-
-// typedef struct
-// {
-//     dokter *buffer;
-//     int nEff;
-//     int capacity; // ni tolong kabarin perlu atau ga
-// }ListDokter;
 
 #endif

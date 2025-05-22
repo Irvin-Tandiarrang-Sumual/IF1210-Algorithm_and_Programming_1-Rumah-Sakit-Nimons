@@ -9,6 +9,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
+#include "map_dokter_queue.h"
 #include "matrix_denah.h"
 
 void insertObatID(PenyakitObatMap* map, int idObat, int urutanMinum);

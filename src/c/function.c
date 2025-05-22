@@ -230,7 +230,7 @@ void tampilkanDenah(Denah* denah){
     }
 }
 
-void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
+void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, HashMapDokterQueue map){
     // Parse input ruangan (format A1, B2, etc)
     char baris = ruanganInput[0];
     int kolom = atoi(ruanganInput + 1);
@@ -245,14 +245,14 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     // Siapin ruangan yang mo ditampilin
     int barisIdx = baris - 'A';
     int kolomIdx = kolom - 1;
-    Ruangan ruanganDiTampilkan = denah->ruangan[barisIdx][kolomIdx];
+    int idRuanganDokterDiTampilkan = denah->dokterID;
 
     printf("\n--- Detail Ruangan %s ---\n", ruanganInput);
-    printf("Kapasitas : %d\n", denah->kapasitas);
+    printf("Kapasitas : %d\n", denah->kapasitasDalam + denah->kapasitasLuar);
 
     // Cari data dokter
-    if (ruanganDiTampilkan.dokterID != 0) {
-        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.dokterID);
+    if (idRuanganDokterDiTampilkan != 0) {
+        int idxDokter = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, idRuanganDokterDiTampilkan);
         if (idxDokter != UNEXISTS) {
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
         } else {
@@ -263,20 +263,9 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput){
     }
 
     // Tampilkan pasien
-    printf("Pasien di dalam ruangan:\n");
-    if (ruanganDiTampilkan.jumlahPasien > 0) {
-        for (int i = 0; i < ruanganDiTampilkan.jumlahPasien; i++) {
-            int idxPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, ruanganDiTampilkan.pasienID[i]);
-            if (idxPasien != UNEXISTS) {
-                printf("  %d. %s\n", i + 1, dataUser->buffer[idxPasien].username.data);
-            } else {
-                printf("  %d. (ID %d tidak ditemukan)\n", i + 1, ruanganDiTampilkan.pasienID[i]);
-            }
-        }
-    } else {
-        printf("  Tidak ada pasien di dalam ruangan saat ini.\n");
-    }
-    printf("---\n");
+    // cari di map
+    queuePasien* pasien = getHashMapDokterKeQueue(&map, idRuanganDokterDiTampilkan);
+    printQueue(*pasien, dataUser, FALSE);
 }
 
 void lihat_user_berdasarkan_role(ListUser DataUser, char* role){

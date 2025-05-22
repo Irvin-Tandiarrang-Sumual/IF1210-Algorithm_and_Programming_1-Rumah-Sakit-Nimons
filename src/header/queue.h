@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "matrix_denah.h"
 #include "struct.h"
 #include "validator.h"
@@ -19,7 +20,6 @@
 queueAddress newNodePasien(int id);
 
 void createQueue(queuePasien *q);
-/*Membuat queue dengan size minimal 8*/
 
 void enqueue(queuePasien *q, int id);
 /*Melakukan enqueue*/

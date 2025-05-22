@@ -1,6 +1,9 @@
 {
     "files.associations": {
         "function.h": "c",
-        "struct.h": "c"
+        "struct.h": "c",
+        "random": "c",
+        "string_handler.h": "c",
+        "validator.h": "c"
     }
 }

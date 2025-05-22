@@ -69,5 +69,50 @@ void dequeue(queuePasien *q, int *id)
 
 boolean queue_isFull(queuePasien q)
 {
-    return queue_length(q) == q.caps;
+    return queue_length(q) == q.kapasitasTotal;
+}
+
+void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar){
+    queueAddress current = ADDR_HEAD(antrean);
+    int nomor = 1;
+    int kapasitasDalam = antrean.kapasitasRuangan;
+
+    printf(">> Pasien dalam ruangan:\n");
+    while (nomor <= kapasitasDalam && current != NULL)
+    {
+        // cari id user
+        int idPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, current->id);
+        if (idPasien!= UNEXISTS) {
+            printf("  %d. %s (ID %d)\n", nomor, dataUser->buffer[idPasien].username.data, current->id);
+        } else {
+            printf("  %d. (ID %d tidak ditemukan)\n", nomor, current->id);
+        }
+        current = current->next;
+        nomor++;
+    
+    
+    }
+
+    if (nomor == 1) { // artinya kosong
+        printf("  (Tidak ada pasien dalam ruangan)\n");
+    }
+
+    if (printLuar){
+        printf(">> Pasien di luar ruangan:\n");
+        int luarNomor = 1;
+        while (current != NULL) {
+            int idx = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, current->id);
+            if (idx != UNEXISTS) {
+                printf("  %d. %s (ID %d)\n", luarNomor, dataUser->buffer[idx].username.data, current->id);
+            } else {
+                printf("  %d. (ID %d tidak ditemukan)\n", luarNomor, current->id);
+            }
+            current = current->next;
+            luarNomor++;
+        }
+
+        if (luarNomor == 1) {
+            printf("  (Tidak ada pasien di luar ruangan)\n");
+        }
+    }
 }
