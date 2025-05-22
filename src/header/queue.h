@@ -34,4 +34,6 @@ int queue_length(queuePasien q);
 /*Memberikan panjang queue*/
 
 boolean queue_isFull(queuePasien q);
+
+void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
 #endif 

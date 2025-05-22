@@ -112,6 +112,22 @@ typedef struct
     int capacity;
 } ListMapPenyakitObat;
 
+/* Struct pointer Queue*/
+typedef struct queuenode* queueAddress; 
+
+/* Node queue berisi ID pasien*/
+typedef struct queuenode { 
+    int id;
+    queueAddress next; 
+} QueueNode; 
+
+/* Queue yang berisi alamat Node queue*/
+typedef struct {
+    int kapasitasTotal;
+    int kapasitasRuangan;
+    queueAddress addrHead; /* alamat penghapusan */
+    queueAddress addrTail; /* alamat penambahan */
+} queuePasien;
 
 typedef struct 
 {
@@ -126,23 +142,6 @@ typedef struct
     int nEff;
     int capacity;
 } HashMapDokterQueue;
-
-/* Struct pointer Queue*/
-typedef struct queuenode* queueAddress; 
-
-/* Node queue berisi ID pasien*/
-typedef struct queuenode { 
-    int id;
-    queueAddress next; 
-} QueueNode; 
-
-/* Queue yang berisi alamat Node queue*/
-typedef struct {
-    int caps;
-    int dalamRuangan;
-    queueAddress addrHead; /* alamat penghapusan */
-    queueAddress addrTail; /* alamat penambahan */
-} queuePasien;
 
 typedef struct {
     int kolom; // Panjang

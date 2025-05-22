@@ -298,7 +298,7 @@ boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps) {
         int tempPenyakitID = UNEXISTS;
         int urutanMinum = UNEXISTS;
 
-        // Ambil data dari file config
+        // Ambil data dari file obat_penyakit
         while (token != NULL){
             switch (spek) {
                 case 0: tempObatID = atoi(token); break;
@@ -398,34 +398,51 @@ void saveFileUser(const char* filename, ListUser *DataUser){
     fclose(file);
 }
 
-boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan){
+boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan, HashMapDokterQueue* map){
     FILE* file = fopen(filename, "r");
     if (file == NULL){
         return FALSE;
     }
     // Ambil input baris kolom
-    char size[16];
+    char size[64];
 
     // Take first line
     fgets(size, sizeof(size), file);
     char* token = strTokenize(size, " \n");
     rumahSakit->baris = atoi(token); // baris
+    printf("Baris: %i\n", rumahSakit->baris);
     token = strTokenize(NULL, " \n");
     rumahSakit->kolom = atoi(token); // kolom
+    printf("Kolom: %i\n", rumahSakit->kolom);
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     // Take second line
-    fgets(size, sizeof(size), file);
-    token = strTokenize(size, "\n");
-    rumahSakit->kapasitas = atoi(token);
+    fgets(size, sizeof(size), file); 
+    token = strTokenize(size, " \n"); // dlm ruangan maks kapasitasnya
+    rumahSakit->kapasitasDalam = atoi(token);
+    printf("KapDalam : %i\n", rumahSakit->kapasitasDalam);
+    token = strTokenize(NULL, " \n");
+    if (token == NULL){
+        printf("FAILED to get kapasitas luar :v\n");
+        return FALSE;
+    }
+    rumahSakit->kapasitasLuar = atoi(token);
+    printf("KapLuar : %i\n", rumahSakit->kapasitasLuar);
     // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
-    
-    // Siapin ruangan
-    rumahSakit->ruangan = alokasiMatrixRuangan(rumahSakit->baris, rumahSakit->kolom);
 
-    if (rumahSakit->ruangan == NULL){
+    // Create map based on kapasitas
+    createHashMapDokterKeQueue(map, rumahSakit->baris * rumahSakit->kolom);
+    
+    // // Siapin ruangan
+    int** matrixIdDokter = alokasiMatrixIdDokter(rumahSakit->baris, rumahSakit->kolom);
+
+    if (matrixIdDokter == NULL){
+        printf("Alokasi Gagal Matrix\n");
+        fclose(file);
         return FALSE; // FAIL
     }
+
+    rumahSakit->dokterID = matrixIdDokter;
 
     // Ambil info untuk masing-masing ruangan
     char buffer[MAX_READLINE];
@@ -434,40 +451,38 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             fgets(buffer, sizeof(buffer), file); // Ambil 1 line
             token = strTokenize(buffer, " \n"); // separated by " "
 
-            // Alokasi
-            rumahSakit->ruangan[i][j].pasienID = malloc(rumahSakit->kapasitas * sizeof(int));
-            if (rumahSakit->ruangan[i][j].pasienID == NULL){
-                return FALSE; // FAIL
-            }
-            
-            // Kasih mark buat slot yang masih kosong
-            for (int k = 0; k < rumahSakit->kapasitas; k++){
-                rumahSakit->ruangan[i][j].pasienID[k] = UNEXISTS;
-            }
-
-            rumahSakit->ruangan[i][j].jumlahPasien = 0;
-
             int spek = 0;
-
+            queuePasien antrean;
             while(token != NULL){
                 // printf("%s ", token);
+                int value = atoi(token);
                 if(spek == 0){ // ID dokter
-                    if (atoi(token) == 0){
-                        rumahSakit->ruangan[i][j].dokterID = UNEXISTS; // artinya ga ada dokter
+                    if (value == 0){
+                        rumahSakit->dokterID[i][j] = UNEXISTS; // artinya ga ada dokter
                     } else {
-                        rumahSakit->ruangan[i][j].dokterID = atoi(token);
+                        rumahSakit->dokterID[i][j] = value; 
+                        createQueue(&antrean);
+                        antrean.kapasitasTotal = rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar;
+                        antrean.kapasitasRuangan = rumahSakit->kapasitasDalam;
                     }
-                } else if (spek <= rumahSakit->kapasitas){ // ID pasien
-                    if (atoi(token) != 0){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
-                        rumahSakit->ruangan[i][j].pasienID[spek - 1] = atoi(token);
-                        rumahSakit->ruangan[i][j].jumlahPasien++;
+                } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar )){ 
+                    if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                        enqueue(&antrean, value);
                     }
-                } else { // Ga valid
+                } else {
                     break;
                 }
                 spek ++;
                 token = strTokenize(NULL, " \n");
-            }    
+            }
+            
+            // masukkan ke map
+            if(!(rumahSakit->dokterID[i][j] == UNEXISTS)){
+                if (!(insertHashMapDokterKeQueue(map, rumahSakit->dokterID[i][j], antrean))){
+                    printf("Insert data ke hash map gagal\n");
+                    return FALSE;
+                }
+            }
         }
     }
     // Ambil info tentang obat

@@ -4,6 +4,7 @@
         "struct.h": "c",
         "random": "c",
         "string_handler.h": "c",
-        "validator.h": "c"
+        "validator.h": "c",
+        "matrix_denah.h": "c"
     }
 }

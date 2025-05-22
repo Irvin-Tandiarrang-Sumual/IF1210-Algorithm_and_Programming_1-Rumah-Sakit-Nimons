@@ -28,7 +28,7 @@ void menu_help(int status, char* name);
 void tampilkanDenah(Denah* denah);
 /* Fungsi untuk mencetak denah ke layar*/
 
-void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput);
+void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, HashMapDokterQueue map, boolean printLuar);
 /* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 
 void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
@@ -36,7 +36,7 @@ void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
 
 void cari_user(ListUser DataUser, char* role);
 
-void lihat_antrean(Denah rumahSakit, ListUser dataUser);
+void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map);
 
 // void tambah_dokter();
 void assignDokter(Denah* rumahSakit, ListUser* DataUser);
@@ -57,5 +57,5 @@ void minum_penawar();
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
 
-void master_menu(int status, ListUser* DataUser, Denah* rumahSakit);
+void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue);
 #endif

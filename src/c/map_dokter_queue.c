@@ -33,21 +33,42 @@ boolean insertHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter, queueP
 }
 
 queuePasien* getHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter){
+    // cari dmn dl indeksnya
     int indeks = hashDokterKeQueue(map->capacity, idDokter);
     int start = indeks;
 
     while (map->buffer[indeks].isOccupied)
     {
-        if(map->buffer[indeks].idDokter == idDokter){
-            return map->buffer[indeks].antrean;
+        if(map->buffer[indeks].idDokter == idDokter){//cari sampe ketemu valuenya
+            return &(map->buffer[indeks].antrean);
+        }
+        indeks = (indeks + 1) % map->capacity;
+
+        if (indeks == start){
+            break;
         }
     }
+    return NULL; // case ga ketemu
     
 }
 void createHashMapDokterKeQueue(HashMapDokterQueue* map, int kapasitas){
     map->capacity = kapasitas;
     map->nEff = 0;
     map->buffer = malloc (sizeof(DokterQueueMap) * map->capacity);
+    if(map->buffer == NULL){
+        map->capacity = 0;
+        return;
+    }
+
+    // inisiasi value" tertentu
+    for (int i = 0; i < map->capacity; i++){
+        map->buffer[i].isOccupied = FALSE;
+        map->buffer[i].antrean.addrHead = NULL;
+        map->buffer[i].antrean.addrTail = NULL;
+        map->buffer[i].antrean.kapasitasRuangan = 0;
+        map->buffer[i].antrean.kapasitasTotal = 0;
+        map->buffer[i].idDokter = UNEXISTS;
+    }
 }
 
 void freeHashMapDokterKeQueue(HashMapDokterQueue* map){
