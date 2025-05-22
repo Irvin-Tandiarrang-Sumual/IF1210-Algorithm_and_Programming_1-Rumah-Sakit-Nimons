@@ -42,15 +42,3 @@ void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col){
     *row = UNEXISTS;
     *col = UNEXISTS;
 }
-
-void masukkanPasienKeRuangan(Denah* rumahSakit, int rowRuangan, int colRuangan){
-    // pindahin kalo ga full
-    int tempIDPasien;
-    while (rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien < rumahSakit->kapasitas
-            && !queue_isEmpty(rumahSakit->ruangan[rowRuangan][colRuangan].antreanPasien))
-    {
-        dequeue(&rumahSakit->ruangan[rowRuangan][colRuangan].antreanPasien, &tempIDPasien);
-        rumahSakit->ruangan[rowRuangan][colRuangan].pasienID[rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien] = tempIDPasien;
-        rumahSakit->ruangan[rowRuangan][colRuangan].jumlahPasien++;
-    } 
-}

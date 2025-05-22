@@ -66,3 +66,8 @@ void dequeue(queuePasien *q, int *id)
     NEXT(p) = NULL;
     free(p);
 }
+
+boolean queue_isFull(queuePasien q)
+{
+    return queue_length(q) == q.caps;
+}

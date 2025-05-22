@@ -33,5 +33,5 @@ boolean queue_isEmpty(queuePasien q);
 int queue_length(queuePasien q);
 /*Memberikan panjang queue*/
 
-
+boolean queue_isFull(queuePasien q);
 #endif 

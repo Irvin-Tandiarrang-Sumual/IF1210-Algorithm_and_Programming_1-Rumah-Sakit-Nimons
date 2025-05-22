@@ -18,7 +18,4 @@ void freeMatrixRuangan(Ruangan** rumahSakit, int row);
 
 void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col);
 
-void masukkanPasienKeRuangan(Denah* rumahSakit, int rowRuangan, int colRuangan);
-/*Memindahkan pasien dari queue ke ruangan*/
-
 #endif
