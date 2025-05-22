@@ -180,7 +180,7 @@ int randomIDGenerator(ListUser* DataUser){
 
 int cekRole(ListUser* DataUser, int indeks){
     // 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)
-    if(indeks > 0){
+    if(indeks >= 0){
         if (strcmp(DataUser->buffer[indeks].role.data, "manager") == 0){
             return 1;
         } else if (strcmp(DataUser->buffer[indeks].role.data, "dokter") == 0){

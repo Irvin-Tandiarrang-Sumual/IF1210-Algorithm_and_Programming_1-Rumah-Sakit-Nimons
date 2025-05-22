@@ -19,7 +19,7 @@ int main() {
     if (
         loadDataUser("src/file/datafile/user.csv", &listuser) 
         && loadObat("src/file/datafile/obat.csv", &dataObat) 
-        // && loadPenyakit("src/file/datafile/penyakit.csv", &dataPenyakit) 
+        && loadPenyakit("src/file/datafile/penyakit.csv", &dataPenyakit) 
         && loadObatPenyakit("src/file/datafile/obat_penyakit.csv", &dataObatPenyakit) 
         && loadFileConfig("src/file/datafile/config.txt", &rumahSakit, &pengobatan, &hashMapDokQue)
     ){

@@ -594,13 +594,61 @@ void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
     // Cari nama obat untuk konfirmasi
     int idxNama = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);
     if (idxNama != UNEXISTS) {
-        printf("\nGLEKGLEKGLEK... %s berhasil diminum!!!\n", dataObat->buffer[idxNama].nama_obat.data);
+        stripNewLine(dataObat->buffer[idxNama].nama_obat.data);
+        printf("GLEKGLEKGLEK... %s berhasil diminum!!!\n", dataObat->buffer[idxNama].nama_obat.data);
     } else {
-        printf("\nGLEKGLEKGLEK... Obat ID=%d berhasil diminum!!!\n", idObat);
+        printf("GLEKGLEKGLEK... Obat ID=%d berhasil diminum!!!\n", idObat);
     }
 }
 
-void minum_penawar();
+void minum_penawar(ListPengobatan* list, int id_pasien, ListObat* dataObat) {
+    // Validasi pointer list
+    if (list == NULL || list->buffer == NULL) {
+        printf("[ERROR] List pengobatan tidak valid!\n");
+        return;
+    }
+
+    // Cari indeks pasien
+    int idx = binarySearchPengobatanByID(list->buffer, 0, list->jumlahPemilikObat - 1, id_pasien);
+    if (idx == UNEXISTS) {
+        printf("Perut kosong!! Belum ada obat yang dimakan.\n");
+        return;
+    }
+
+    pengobatan* p = &list->buffer[idx];
+
+    // Cek apakah stack perut kosong
+    if (p->obatDiminum.top == 0) {
+        printf("Perut kosong!! Belum ada obat yang dimakan.\n");
+        return;
+    }
+
+    // Ambil ID obat dari stack
+    int topIdx = p->obatDiminum.top - 1;
+    int idObat = p->obatDiminum.idObat[topIdx];
+
+    // Kurangi stack (pop manual)
+    p->obatDiminum.top--;
+
+    // Tambahkan kembali ke inventory
+    if (p->obatDimiliki.jumlahObat >= p->obatDimiliki.kapasitas) {
+        if (!expandInventory(&p->obatDimiliki)) {
+            printf("[ERROR] Gagal expand inventory saat menambahkan kembali obat.\n");
+            return;
+        }
+    }
+    p->obatDimiliki.idObat[p->obatDimiliki.jumlahObat++] = idObat;
+
+    // Cari nama obat
+    int idxObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);
+    if (idxObat != UNEXISTS) {
+        stripNewLine(dataObat->buffer[idxObat].nama_obat.data);
+        printf("Uwekkk!!! %s keluar dan kembali ke inventory\n", dataObat->buffer[idxObat].nama_obat.data);
+    } else {
+        printf("Uwekkk!!! Obat ID=%d keluar dan kembali ke inventory\n", idObat);
+    }
+}
+
 
 void exitProgram(const char* fileUser, ListUser* DataUser){
     // Nanya mau save atau ga
@@ -677,7 +725,10 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokte
     String commandMinumObat;
     createString(&commandMinumObat);
     setString(&commandMinumObat, "minum_obat");
-
+    String commandMinumPenawar;
+    createString(&commandMinumPenawar);
+    setString(&commandMinumPenawar, "minum_penawar");
+    
 
     int id = UNEXISTS;
     printf("=======================================================\n");
@@ -786,10 +837,17 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokte
             }
         }
         else if (compareInSensitive(command, commandMinumObat) == 0) {
-            if (status == 2) { // hanya pasien
+            if (status == 3) { // hanya pasien
                 minum_obat(pengobatan, id, DataObat);
             } else {
                 printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
+            }
+        }
+        else if (compareInSensitive(command, commandMinumPenawar) == 0) {
+            if (status == 3) { // hanya pasien
+                minum_penawar(pengobatan, id, DataObat);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_PENAWAR\n");
             }
         }
         else {

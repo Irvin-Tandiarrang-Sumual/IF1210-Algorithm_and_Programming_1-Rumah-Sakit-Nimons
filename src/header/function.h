@@ -54,7 +54,7 @@ void antrean_saya();
 
 void minum_obat(ListPengobatan* list, int id_pasien, ListObat* dataObat);
 
-void minum_penawar();
+void minum_penawar(ListPengobatan * pengobatan, int id_pasien, ListObat *obat);
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
 
