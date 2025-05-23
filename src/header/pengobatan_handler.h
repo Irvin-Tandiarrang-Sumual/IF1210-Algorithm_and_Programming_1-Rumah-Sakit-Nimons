@@ -1,7 +1,6 @@
 #ifndef PENGOBATAN_HANDLER_H
 #define PENGOBATAN_HANDLER_H
 
-#include "stack_perut.h"
 #include "algorithm.h"
 #include "creator.h"
 #include "display.h"

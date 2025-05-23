@@ -1,7 +1,6 @@
 #ifndef FUNCTION_H
 #define FUNCTION_H
 
-#include "stack_perut.h"
 #include "algorithm.h"
 #include "creator.h"
 #include "display.h"

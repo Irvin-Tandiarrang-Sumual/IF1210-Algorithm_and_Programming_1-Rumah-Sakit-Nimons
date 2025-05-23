@@ -9,7 +9,6 @@
 #include "queue.h"
 #include "pengobatan_handler.h"
 #include "string_handler.h"
-#include "stack_perut.h"
 #include "struct.h"
 #include "validator.h"
 
