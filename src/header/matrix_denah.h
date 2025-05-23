@@ -12,7 +12,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 int** alokasiMatrixIdDokter(int row, int col);
 
 void freeMatrixIdDokter(int** rumahSakit, int row);

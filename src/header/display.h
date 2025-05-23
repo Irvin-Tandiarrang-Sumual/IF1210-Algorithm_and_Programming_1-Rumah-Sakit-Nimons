@@ -12,7 +12,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 void tampilkanHelpBelumLogin();
 /* Menampilkan pesan untuk membantu yang belum login pada menu & help*/
 

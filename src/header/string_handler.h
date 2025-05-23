@@ -12,7 +12,7 @@
 #include "queue.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 void freeString(String* str);
 /* Membebaskan String agar tidak mengakibatkan memmory leak*/
 

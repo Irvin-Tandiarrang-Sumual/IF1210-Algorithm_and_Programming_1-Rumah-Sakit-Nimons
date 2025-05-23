@@ -12,7 +12,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending);
 /* Fungsi untuk melakukan merge berdasarkan ID */
 

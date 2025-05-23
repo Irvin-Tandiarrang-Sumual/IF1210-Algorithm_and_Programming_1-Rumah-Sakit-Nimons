@@ -12,7 +12,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 char toLower(char c);
 /* Fungsi untuk membuat suatu char menjadi lowercase */
 

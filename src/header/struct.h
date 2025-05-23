@@ -153,6 +153,7 @@ typedef struct {
 
 typedef struct {
     int* idObat;
+    int kapasitas;
     int top;
 } stackPerut;
 

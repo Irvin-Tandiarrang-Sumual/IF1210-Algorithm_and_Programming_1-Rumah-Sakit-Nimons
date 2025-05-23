@@ -62,7 +62,7 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik){
 }
 
 boolean validateUrutanMinumObat(pengobatan milikPasien){
-    int lenDiMinum = stackPerut_length(milikPasien.obatDiminum);
+    int lenDiMinum = stackPerutLength(milikPasien.obatDiminum);
     if (milikPasien.obatDimiliki.jumlahObat != lenDiMinum){
         printf("Masih ada obat yang belum kamu habiskan, minum semuanya dulu yukk!\n");
         return FALSE;

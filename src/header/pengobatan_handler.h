@@ -11,7 +11,7 @@
 #include "string_handler.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 boolean expandInventory(inventory* penyimpanan);
 /*Melakukan expand terhadap inventory obat jika sudah penuh*/
 

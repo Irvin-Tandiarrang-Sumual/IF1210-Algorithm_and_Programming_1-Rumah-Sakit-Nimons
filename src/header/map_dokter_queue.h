@@ -11,7 +11,7 @@
 #include "validator.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
-
+#include "stack_perut.h"
 int hashDokterKeQueue(int kapasitas, int idDokter);
 
 boolean insertHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter, queuePasien antrean);

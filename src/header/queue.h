@@ -9,7 +9,7 @@
 #include "matrix_denah.h"
 #include "struct.h"
 #include "validator.h"
-
+#include "stack_perut.h"
 queueAddress newNodePasien(int id);
 
 void createQueue(queuePasien *q);

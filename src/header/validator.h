@@ -12,7 +12,7 @@
 #include "queue.h"
 #include "string_handler.h"
 #include "struct.h"
-
+#include "stack_perut.h"
 boolean validateUsernameSyntax(String username);
 /* Fungsi untuk memvalidasi syntax username
 username valid terdiri hanya dari huruf kecil dan huruf besar */

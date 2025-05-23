@@ -482,7 +482,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
     /* Diasumsikan yg masuk ni udh pasti cm dokter aja*/
 
     // Ambil queue yg dimiliki dokter terkait
-    queuePasien* antrean = getHashMapDokterKeQueue(&mapDokQue, idDokter);
+    queuePasien* antrean = getHashMapDokterKeQueue(mapDokQue, idDokter);
 
     if (queue_isEmpty(*antrean)){
         printf("Tidak ada pasien untuk diperiksa\n");
@@ -501,7 +501,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
     // Minta input mau diagnosis brp
     int banyakPasien;
     do{
-        prinf("Masukkan banyak pasien yang ingin diperiksa (0 - %i): ", diDalamRuangan);
+        printf("Masukkan banyak pasien yang ingin diperiksa (0 - %i): ", diDalamRuangan);
         scanf("%i", &banyakPasien);
 
     } while(!(0 <= banyakPasien <= diDalamRuangan));
@@ -518,7 +518,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
     while (banyakPasien > 0)
     {
         dequeue(antrean, &idPasien);
-        indeksPasien = binarySearchID(&dataUser, 0, dataUser->nEff - 1, idPasien);
+        indeksPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, idPasien);
         indeksPenyakit = cariPenyakitDiDerita(dataUser->buffer[indeksPasien], dataPenyakit);
         if (indeksPenyakit == -1){ // ga sakit, kasih "sehat sj"
             setString(&dataUser->buffer[indeksPasien].riwayat_penyakit, "sehat");
@@ -549,7 +549,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
 
 void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan){
     // cek apakah sdh terima diagnosis atau blm
-    int indeksPasien = binarySearchID(dataUser, 0, dataUser->nEff -1, idPasien);
+    int indeksPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff -1, idPasien);
     if (dataUser->buffer[indeksPasien].riwayat_penyakit.data == NULL){
         printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
         return;
