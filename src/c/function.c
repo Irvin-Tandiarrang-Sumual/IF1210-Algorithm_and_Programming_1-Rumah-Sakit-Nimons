@@ -478,39 +478,102 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
     }
 }
 
-// void diagnosis(int idPengakses, ListUser* dataUser, ListPenyakit dataPenyakit, Denah rumahSakit){
+void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan){
+    /* Diasumsikan yg masuk ni udh pasti cm dokter aja*/
 
-//     /* Diasumsikan yg masuk ni udh pasti cm dokter aja*/
-//     // Cari dulu dia di ruangan mana
-//     int row;
-//     int col;
-//     findRuanganDokter(idPengakses, rumahSakit, &row, &col);
+    // Ambil queue yg dimiliki dokter terkait
+    queuePasien* antrean = getHashMapDokterKeQueue(&mapDokQue, idDokter);
 
-//     if (row == -1 && col == -1 ){
-//         printf("Dokter belum di-assign ke ruangan manapun\n");
-//         return;
-//     }
+    if (queue_isEmpty(*antrean)){
+        printf("Tidak ada pasien untuk diperiksa\n");
+        return;
+    }
 
-//     // udh punya ruangan, cek dulu kosong atau engga yg ada di ruangan sm queuenya
-//     if (rumahSakit.ruangan[row][col].jumlahPasien == 0 
-//         && queue_length(rumahSakit.ruangan[row][col].antreanPasien) == 0){
-//         printf("Tidak ada pasien untuk diperiksa\n");
-//     }
+    int lenQ = queue_length(*antrean); // length awal queue
+    int diDalamRuangan; // pasien yg bs diperiksa
+    if (lenQ > antrean->kapasitasRuangan){
+        diDalamRuangan = antrean->kapasitasRuangan;
+    } else {
+        diDalamRuangan = lenQ;
+    }
 
-//     // Siapin status kalo dia sehat
-//     String sehat;
-//     setString(&sehat, "sehat");
+    // Cek skrg pasiennya sakit apa sj
+    // Minta input mau diagnosis brp
+    int banyakPasien;
+    do{
+        prinf("Masukkan banyak pasien yang ingin diperiksa (0 - %i): ", diDalamRuangan);
+        scanf("%i", &banyakPasien);
 
-//     // Cek skrg pasiennya sakit apa sj
-//     while (rumahSakit.ruangan[row][col].jumlahPasien != 0) // loop selama ga kosong
-//     {
-//         /* code */
-//     }
+    } while(!(0 <= banyakPasien <= diDalamRuangan));
+
+    if (banyakPasien == 0){
+        printf("Tidak jadi memeriksa pasien :v\n");
+        return;
+    }
+
+    // lakukan proses diagnosis sesuai banyaknya pasien yg didiagnosis
+    int idPasien;
+    int indeksPasien;
+    int indeksPenyakit;
+    while (banyakPasien > 0)
+    {
+        dequeue(antrean, &idPasien);
+        indeksPasien = binarySearchID(&dataUser, 0, dataUser->nEff - 1, idPasien);
+        indeksPenyakit = cariPenyakitDiDerita(dataUser->buffer[indeksPasien], dataPenyakit);
+        if (indeksPenyakit == -1){ // ga sakit, kasih "sehat sj"
+            setString(&dataUser->buffer[indeksPasien].riwayat_penyakit, "sehat");
+            printf("%s tidak terdiagnosa penyakit apapun!\n", dataUser->buffer[indeksPasien].username.data);
+        } else {
+            setString(&dataUser->buffer[indeksPasien].riwayat_penyakit, dataPenyakit.buffer[indeksPenyakit].nama_penyakit.data);
+            printf("%s terdiagnosa penyakit %s\n", dataUser->buffer[indeksPasien].username.data, 
+                dataPenyakit.buffer[indeksPenyakit].nama_penyakit.data);
+            // yang terdiagnosa dimasukkan ke list sj
+            insertNewPemilikObat(dataPengobatan, idPasien);
+        }
+        banyakPasien--;
+    }
+    printf("Selamat!! Kamu telah sukses dalam mendiagnosis penyakit sejumlah pasien :)\n");
+    int lenSisa = queue_length(*antrean);
+    if (lenSisa > antrean->kapasitasRuangan){
+        diDalamRuangan = antrean->kapasitasRuangan;
+    } else {
+        diDalamRuangan = lenSisa - antrean->kapasitasRuangan;
+    }
+    printf("%i pasien telah dipanggil lagi ke ruanganmu dan tersisa %i pasien di luar", diDalamRuangan, lenSisa - diDalamRuangan);
+    printf("Semangatt!! kerjanya :)\n");
+}
+
+// void ngobatin(ListUser dataUser, ListMapPenyakitObat mapPObat, ListObat dataObat, ListPengobatan){
+
 // }
 
-void ngobatin();
+void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan){
+    // cek apakah sdh terima diagnosis atau blm
+    int indeksPasien = binarySearchID(dataUser, 0, dataUser->nEff -1, idPasien);
+    if (dataUser->buffer[indeksPasien].riwayat_penyakit.data == NULL){
+        printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
+        return;
+    } else if (strcmp(dataUser->buffer[indeksPasien].riwayat_penyakit.data, "sehat")){
+        printf("Dokter sedang memeriksa keadaanmu . . .\n");
+        printf("Selamat! kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+    }
 
-void aku_boleh_pulang_ga_dok();
+    // cari indeksnya di dataPengobatan dl
+    int indeksPemilik = cariIndeksPemilikPengobatan(dataPengobatan, idPasien);
+    if (indeksPemilik == UNEXISTS){
+        printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
+        return;
+    }
+
+    // cek minum obatnya bener atau ga
+    if (!(validateUrutanMinumObat(dataPengobatan.buffer[indeksPemilik]))){
+        return;
+    }
+
+    // minumnya bener artinya bs pulang
+    printf("Selamat kamu sudah sembuh!! sehat-sehat ya\n");
+    setUserSehat(&dataUser->buffer[indeksPasien],dataUser->buffer[indeksPasien]);
+}
 
 void daftar_check_up();
 

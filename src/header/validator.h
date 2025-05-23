@@ -31,4 +31,7 @@ sudah akan return index, kalau tidak akan return -1*/
 int riwayatPenyakitExists(ListUser* DataUser, String penyakit);
 /* cek apakah user dengan penyakit tertentu ada atau tidak, kalau ada akan return index,
 kalau tidak akan return -1*/
+
+int cariPenyakitDiDerita(user pasien, ListPenyakit listPenyakit);
+/* mencari penyakit yang diderita user berdasarkan suhutubuh dll*/
 #endif

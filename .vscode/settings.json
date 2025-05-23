@@ -5,6 +5,8 @@
         "random": "c",
         "string_handler.h": "c",
         "validator.h": "c",
-        "matrix_denah.h": "c"
+        "matrix_denah.h": "c",
+        "pengobatan_handler.h": "c",
+        "file_handler.h": "c"
     }
 }

@@ -41,11 +41,11 @@ void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map);
 // void tambah_dokter();
 void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue);
 
-// void diagnosis(int idPengakses, ListUser* dataUser, ListPenyakit* dataPenyakit, Denah* rumahSakit);
+void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan);
 
-void ngobatin ();
+// void ngobatin(ListUser dataUser, ListMapPenyakitObat mapPObat, ListObat dataObat);
 
-void aku_boleh_pulang_ga_dok();
+void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan);
 
 void daftar_check_up();
 

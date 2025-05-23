@@ -216,3 +216,34 @@ String nomorKeKodeRuangan(Denah* rumahSakit, int nomor) {  // hrsnya ga kepake
     setString(&result, kode);
     return result;
 }
+
+void setUserSehat(user* u, user current)
+{
+    user userSehat =
+    {
+        .id = 0,
+        .username = {0, NULL},
+        .password = {0, NULL},
+        .role = {0, NULL},
+        .riwayat_penyakit = {0, NULL},
+        .suhu_tubuh = 36.8f,
+        .tekanan_darah_sistolik = 115,
+        .tekanan_darah_diastolik = 75,
+        .detak_jantung = 75,
+        .saturasi_oksigen = 98.0f,
+        .kadar_gula_darah = 90,
+        .berat_badan = 65.0f,
+        .tinggi_badan = 170,
+        .kadar_kolesterol = 180,
+        .kadar_kolesterol_ldl = 100,
+        .trombosit = 250
+    };
+
+    userSehat.id = current.id;
+    setString(&userSehat.username, current.username.data);
+    setString(&userSehat.password, current.password.data);
+    setString(&userSehat.role, current.role.data);
+    setString(&userSehat.riwayat_penyakit, "sehat");
+
+    *u = userSehat;
+}

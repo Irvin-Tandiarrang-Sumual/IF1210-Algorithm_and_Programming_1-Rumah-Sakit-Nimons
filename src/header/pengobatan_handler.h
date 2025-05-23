@@ -15,4 +15,11 @@
 boolean expandInventory(inventory* penyimpanan);
 /*Melakukan expand terhadap inventory obat jika sudah penuh*/
 
+boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan);
+
+void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
+
+boolean validateUrutanMinumObat(pengobatan milikPasien);
+
+int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik);
 #endif

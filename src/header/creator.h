@@ -53,4 +53,6 @@ String nomorKeKodeRuangan(Denah* rumahSakit, int nomor);
 
 void freeListUser(ListUser* DataUser);
 /* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
+
+void setUserSehat(user* u, user current);
 #endif

@@ -490,6 +490,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     fgets(size, sizeof(size), file);
     token = strTokenize(size, "\n");
     pengobatan->jumlahPemilikObat = atoi(token);
+    pengobatan->kapasitas = pengobatan->jumlahPemilikObat;
     // Alokasi dulu
     pengobatan->buffer = malloc(pengobatan->jumlahPemilikObat * sizeof(pengobatan->buffer[0]));
     if (pengobatan->buffer == NULL){

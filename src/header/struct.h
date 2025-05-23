@@ -171,6 +171,7 @@ typedef struct {
 
 typedef struct {
     int jumlahPemilikObat;
+    int kapasitas;
     pengobatan* buffer;
 } ListPengobatan;
 
