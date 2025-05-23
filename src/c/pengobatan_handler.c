@@ -35,6 +35,7 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik){
     }
     dataPengobatan->buffer[dataPengobatan->jumlahPemilikObat].idPemilik = idPemilik;
     dataPengobatan->jumlahPemilikObat++;
+    createStackPerut(&dataPengobatan->buffer[idPemilik].obatDiminum, 10);
 }
 
 boolean validateUrutanMinumObat(pengobatan milikPasien){
@@ -74,6 +75,7 @@ boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemi
     for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].obatDimiliki.kapasitas; i++){
         if (dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i] == UNEXISTS){
             dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i] = idObat;
+            dataPengobatan->buffer[indeksPemilik].obatDimiliki.jumlahObat++;
             return TRUE;
         }
     }
@@ -81,18 +83,23 @@ boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemi
 
 }
 
-int hapusObatDiInventory(inventory* inventori, int pilihan) {
-    // jadikan unExists saja
-    int indeks = pilihan - 1;
-    int idObatDiHapus = inventori->idObat[indeks];
-    inventori->idObat[indeks] = UNEXISTS;
-    inventori->jumlahObat--;
-    return idObatDiHapus;
+int hapusObatDiInventory(inventory* inv, int pilihan) {
+    if (pilihan < 1 || pilihan > inv->jumlahObat) {
+        return -1;
+    }
+    int idx = pilihan - 1;
+    int id = inv->idObat[idx];
+    for (int j = idx; j < inv->jumlahObat - 1; j++) {
+        inv->idObat[j] = inv->idObat[j + 1];
+    }
+    inv->idObat[inv->jumlahObat - 1] = UNEXISTS;
+    inv->jumlahObat--;
+    return id;
 }
 
 void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat) {
     printf("============ DAFTAR OBAT ============\n");
-    for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].obatDimiliki.kapasitas; i++) {
+    for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].obatDimiliki.jumlahObat; i++) {
         int idObat = dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i];
         if (idObat != UNEXISTS){
             int indeksObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);

@@ -537,6 +537,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
                 dataPenyakit.buffer[indeksPenyakit].nama_penyakit.data);
             // yang terdiagnosa dimasukkan ke list sj
             insertNewPemilikObat(dataPengobatan, idPasien);
+            
         }
         banyakPasien--;
     }
@@ -643,13 +644,17 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
     }
 
     int idObatDiHapus = hapusObatDiInventory(&dataPengobatan->buffer[indeksPemilik].obatDimiliki, pilihan);
-    printf("id obat di hapus = %d\n", idObatDiHapus);
+
     // masukkan ke stack perut
     pushObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, idObatDiHapus);
-    printf("kocak dah\n");
     
-    // tampilkan sisa yang ada di inventory
-    tampilkanDaftarObat(dataPengobatan, indeksPemilik, dataObat);
+    int idxNama = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObatDiHapus);
+    if (idxNama != UNEXISTS) {
+        stripNewLine(dataObat->buffer[idxNama].nama_obat.data);
+        printf("GLEKGLEKGLEK... %s berhasil diminum!!!\n", dataObat->buffer[idxNama].nama_obat.data);
+    } else {
+        printf("GLEKGLEKGLEK... Obat ID=%d berhasil diminum!!!\n", idObatDiHapus);
+    }
 }
 
 void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* dataObat){
@@ -660,7 +665,7 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
         return;
     }
     if (stackPerutIsEmpty(dataPengobatan->buffer[indeksPemilik].obatDiminum)){
-        printf("Perut kosong!! Belum ada obat yang dimakan");
+        printf("Perut kosong!! Belum ada obat yang dimakan\n");
         return;
     }
 
@@ -673,7 +678,7 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
 
     // Masukkan ke inventory
     if (!(kembalikanObatKeInventory(dataPengobatan, indeksPemilik, idObatDikeluarkan))){
-        printf("Gagak mengembalikan obat ke inventory\n");
+        printf("Gagal mengembalikan obat ke inventory\n");
         pushObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, idObatDikeluarkan);
         return;
     }
