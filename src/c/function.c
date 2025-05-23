@@ -577,7 +577,38 @@ void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan da
 
 void daftar_check_up();
 
-void antrean_saya();
+void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUser dataUser){
+    // MERGE SORT BASED ON ID GA MERUBAH DI LUAR
+    mergeSortID(&dataUser, 0, dataUser.nEff - 1, TRUE);
+    for (int i = 0; i < rumahSakit.baris; i++){
+        for (int j = 0; j < rumahSakit.kolom; j++){
+            // cari di ruangan yg ada dokternya
+            int idDokter = rumahSakit.dokterID[i][j];
+            if (idDokter != UNEXISTS){
+                queuePasien* antrean = getHashMapDokterKeQueue(&map, idDokter);
+                int urutanDariKeseluruhan = urutanDiLuarRuangan(*antrean, idPasien);     
+                // proses kalo urutan valid sj
+                if (urutanDariKeseluruhan ==0){ // dlm ruangan
+                    printf("Kamu sudah di dalam ruangan\n");
+                    return;
+                } else if (urutanDariKeseluruhan > 0){ // di luar ruangan 
+                    // cari indeks dokter di dalam dataUser
+                    int indeksDokter = binarySearchID(dataUser.buffer, 0, dataUser.nEff - 1, idDokter);
+                    char kodeRuangan[16];
+                    sprintf(kodeRuangan, "%c%d", 'A' + i, j + 1);
+                    printf("Status antrean Anda: \n");
+                    printf("Dokter: %s\n", dataUser.buffer[indeksDokter].username.data);
+                    printf("Ruangan: %s\n", kodeRuangan);
+                    printf("Posisi Antrean: %i dari %i\n", urutanDariKeseluruhan, (antrean->kapasitasTotal - antrean->kapasitasRuangan));    
+                    return;   
+                }              
+            }
+        }
+    }
+    // default kalo blm ada
+    printf("Anda belum terdaftar dalam antrean check-up!\n");
+    printf("Silakan daftar terlebih dahulu dengan command DAFTAR_CHECKUP.\n");
+}
 
 void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat){
     int indeksPemilik = cariIndeksPemilikPengobatan(*dataPengobatan, idPasien);

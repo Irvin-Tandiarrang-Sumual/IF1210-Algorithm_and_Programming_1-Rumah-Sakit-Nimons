@@ -29,4 +29,6 @@ int queue_length(queuePasien q);
 boolean queue_isFull(queuePasien q);
 
 void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
+
+int urutanDiLuarRuangan(queuePasien antrean, int idUser);
 #endif 

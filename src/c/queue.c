@@ -117,3 +117,21 @@ void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar){
     }
     printf("---\n");
 }
+
+int urutanDiLuarRuangan(queuePasien antrean, int idUser){
+    queueAddress current = antrean.addrHead;
+    int urutanDariKeseluruhan =  1;// urutan secara keseluruhan
+    while (current != NULL)
+    {
+        if (current->id == idUser){
+            if (urutanDariKeseluruhan > antrean.kapasitasRuangan){
+                return urutanDariKeseluruhan - antrean.kapasitasRuangan; 
+            }
+            return 0; // dah di dalam ruangan
+        }
+        current = current->next;
+        urutanDariKeseluruhan++;
+    }
+    return UNEXISTS;
+    
+}
