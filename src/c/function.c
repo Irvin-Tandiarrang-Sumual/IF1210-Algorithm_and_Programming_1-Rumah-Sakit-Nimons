@@ -537,7 +537,6 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
                 dataPenyakit.buffer[indeksPenyakit].nama_penyakit.data);
             // yang terdiagnosa dimasukkan ke list sj
             insertNewPemilikObat(dataPengobatan, idPasien);
-            
         }
         banyakPasien--;
     }

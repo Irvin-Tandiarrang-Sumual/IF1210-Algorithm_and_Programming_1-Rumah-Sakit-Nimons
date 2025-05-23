@@ -522,6 +522,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                 }
                 pengobatan->buffer[i].obatDimiliki.idObat[pengobatan->buffer[i].obatDimiliki.jumlahObat] = atoi(token);
                 pengobatan->buffer[i].obatDimiliki.jumlahObat++;
+                createStackPerut(&pengobatan->buffer[i].obatDiminum, 10);
             }
             spek++;
             token = strTokenize(NULL, " \n");
