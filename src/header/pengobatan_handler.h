@@ -22,4 +22,10 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
 boolean validateUrutanMinumObat(pengobatan milikPasien);
 
 int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik);
+
+boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemilik, int idObat);
+
+int hapusObatDiInventory(inventory* inventori, int pilihan);
+
+void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat);
 #endif

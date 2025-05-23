@@ -38,7 +38,6 @@ void cari_user(ListUser DataUser, char* role);
 
 void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map);
 
-// void tambah_dokter();
 void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue);
 
 void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan);
@@ -51,9 +50,9 @@ void daftar_check_up();
 
 void antrean_saya();
 
-void minum_obat();
+void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat);
 
-void minum_penawar();
+void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* dataObat);
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
 

@@ -9,6 +9,7 @@
         "pengobatan_handler.h": "c",
         "file_handler.h": "c",
         "map_dokter_queue.h": "c",
-        "stack_perut.h": "c"
+        "stack_perut.h": "c",
+        "map_penyakit_handler.h": "c"
     }
 }

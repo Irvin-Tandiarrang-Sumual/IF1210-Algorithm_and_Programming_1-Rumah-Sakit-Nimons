@@ -26,30 +26,6 @@ boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan) {
     return TRUE;
 }
 
-/*
-typedef struct {
-    int* idObat;
-    int top;
-} stackPerut;
-
-typedef struct {
-    int* idObat;
-    int jumlahObat;
-    int kapasitas;
-} inventory;
-
-typedef struct {
-    stackPerut obatDiminum;
-    inventory  obatDimiliki;
-    int* aturanMinumObat;
-    int idPemilik;
-} pengobatan;
-
-typedef struct {
-    int jumlahPemilikObat;
-    pengobatan* buffer;
-} ListPengobatan;
-*/
 void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik){
     if (dataPengobatan->jumlahPemilikObat + 1 > dataPengobatan->kapasitas) {
         if (!(expandPengobatanBuffer(dataPengobatan))){
@@ -86,4 +62,45 @@ int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik){
         }
     }
     return UNEXISTS;
+}
+
+boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemilik, int idObat){
+    if (dataPengobatan->buffer[indeksPemilik].obatDimiliki.jumlahObat == dataPengobatan->buffer[indeksPemilik].obatDimiliki.kapasitas) {
+        if (!expandInventory(&dataPengobatan->buffer[indeksPemilik].obatDimiliki)) {
+            printf("[ERROR] Gagal expand inventory saat menambahkan kembali obat.\n");
+            return FALSE;
+        }
+    }
+    for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].obatDimiliki.kapasitas; i++){
+        if (dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i] == UNEXISTS){
+            dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i] = idObat;
+            return TRUE;
+        }
+    }
+    return FALSE;    
+
+}
+
+int hapusObatDiInventory(inventory* inventori, int pilihan) {
+    // jadikan unExists saja
+    int indeks = pilihan - 1;
+    int idObatDiHapus = inventori->idObat[indeks];
+    inventori->idObat[indeks] = UNEXISTS;
+    inventori->jumlahObat--;
+    return idObatDiHapus;
+}
+
+void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat) {
+    printf("============ DAFTAR OBAT ============\n");
+    for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].obatDimiliki.kapasitas; i++) {
+        int idObat = dataPengobatan->buffer[indeksPemilik].obatDimiliki.idObat[i];
+        if (idObat != UNEXISTS){
+            int indeksObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);
+            if (indeksObat != UNEXISTS) {
+                printf("%d. %s\n", i + 1, dataObat->buffer[indeksObat].nama_obat.data);
+            } else {
+                printf("%d. Obat ID = %d (nama tidak ditemukan)\n", i + 1, idObat);
+            }
+        }
+    }
 }
