@@ -48,4 +48,6 @@ void tampilkanPilihanCariUser(char* role);
 
 void tampilkanAntrean(queuePasien antrianPasien, ListUser dataUser);
 /* Menampilan isi antrean di suatu ruangan*/
+
+void PilihTampilkanDokterAvaible(ListUser DataUser, Denah RumahSakit, HashMapDokterQueue map, int *IdDokterPilihan);
 #endif

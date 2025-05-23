@@ -583,7 +583,78 @@ void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan da
     setUserSehat(&dataUser->buffer[indeksPasien],dataUser->buffer[indeksPasien]);
 }
 
-void daftar_check_up();
+void daftar_check_up(int id, ListUser *DataUser, Denah *DenahRumahSakit, HashMapDokterQueue *map)
+{
+    float input1, input2;
+    boolean valid = FALSE;
+    boolean datakosong = FALSE;
+    printf("Hallo selamat datang %s di Rumah Sakit Nimons!\n", DataUser->buffer[id].username.data);
+
+    if (CekDataUserTidakLengkap(DataUser->buffer[id])) {
+        printf("\n");
+        printf("Kamu ingin melakukan registrasi dokter yaa? Sebelum itu isilah form ini terlebih dahulu!\n");
+        printf("\n");
+        printf("==============================FORM DATA CHECK UP=============================\n");
+        printf("\n");
+        printf("Silakan mengisi form data dibawah ini!\n");
+        if (DataUser->buffer[id].suhu_tubuh == '\0' || DataUser->buffer[id].suhu_tubuh <= 0) {
+            DataUser->buffer[id].suhu_tubuh = (int)hasilvalidasiInputPengguna("Suhu tubuh", 10, 50, "(Celsius)");
+        }
+        if (DataUser->buffer[id].tekanan_darah_sistolik == '\0' || DataUser->buffer[id].tekanan_darah_sistolik == '\0' || DataUser->buffer[id].tekanan_darah_diastolik <= 0 || DataUser->buffer[id].tekanan_darah_diastolik <= 0) {
+            while (!valid) {
+                printf("Tekanan Darah (sistol/diastol, contoh 120 80): ");
+                scanf("%f %f", &input1, &input2);
+                if (input1 >= 50 && input2 >= 30) {
+                    valid = TRUE;
+                }
+                else if (input1 < 0 || input2 < 0) {
+                    printf("Tekanan Darah tidak valid, harus berupa bilangan positif\n");
+                }
+                else if (input1 < 50) {
+                    printf("Tekanan Darah tidak valid, Tekanan Darah sistol tidak mungkin di bawah 50\n");
+                }
+                else if (input2 < 30) {
+                    printf("Tekanan Darah tidak valid, Tekanan Darah distol tidak mungkin di bawah 30\n");
+                }
+            }
+            DataUser->buffer[id].tekanan_darah_sistolik = input1;
+            DataUser->buffer[id].tekanan_darah_diastolik = input2;
+        }
+        if (DataUser->buffer[id].detak_jantung == '\0' || DataUser->buffer[id].detak_jantung <= 0) {
+            DataUser->buffer[id].detak_jantung = hasilvalidasiInputPengguna("Detak jantung", 40, 230, "(bpm)");
+        }
+        if (DataUser->buffer[id].saturasi_oksigen == '\0' || DataUser->buffer[id].saturasi_oksigen <= 0) {
+            DataUser->buffer[id].saturasi_oksigen = hasilvalidasiInputPengguna("Saturasi Oksigen", 70, 100, "%%");
+        }
+        if (DataUser->buffer[id].kadar_gula_darah == '\0' || DataUser->buffer[id].kadar_gula_darah <= 0) {
+            DataUser->buffer[id].kadar_gula_darah = hasilvalidasiInputPengguna("Kadar gula darah", 240, 700, "(md/dl)");
+        }
+        if (DataUser->buffer[id].berat_badan == '\0' || DataUser->buffer[id].berat_badan <= 0) {
+            DataUser->buffer[id].berat_badan = hasilvalidasiInputPengguna("Berat badan", 0, 1000, "(kg)");
+        }
+        if (DataUser->buffer[id].tinggi_badan == '\0' || DataUser->buffer[id].tinggi_badan <= 0) {
+            DataUser->buffer[id].tinggi_badan = hasilvalidasiInputPengguna("Tinggi badan", 10, 300, "(cm)");
+        }
+        if (DataUser->buffer[id].kadar_kolesterol == '\0' || DataUser->buffer[id].kadar_kolesterol <= 0) {
+
+            DataUser->buffer[id].kadar_kolesterol = hasilvalidasiInputPengguna("Kolesterol", 50, 300, "(mg/dl)");
+        }
+        if (DataUser->buffer[id].kadar_kolesterol_ldl == '\0' || DataUser->buffer[id].kadar_kolesterol_ldl <= 0) {
+            DataUser->buffer[id].kadar_kolesterol_ldl = hasilvalidasiInputPengguna("Kadar Kolesterol LDL", 50, 300, "(mg/dl)");
+        }
+        if (DataUser->buffer[id].trombosit == '\0' || DataUser->buffer[id].trombosit <= 0) {
+            DataUser->buffer[id].trombosit = (int)hasilvalidasiInputPengguna("trombosit", 100000, 600000, "(ribu/µL)");
+        }
+
+        int pilihanUser = 0;
+        printf("Dokter yang available: \n");
+        PilihTampilkanDokterAvaible(*DataUser, *DenahRumahSakit, *map, &pilihanUser);
+        queuePasien *Qproses;
+        Qproses = getHashMapDokterKeQueue(map, pilihanUser);
+        enqueue(Qproses, id);
+    }
+    printf("Sepertinya Kamu sudah mengisi daftar check up, tunggu dokternya yaa!\n");
+}
 
 void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUser dataUser){
     // MERGE SORT BASED ON ID GA MERUBAH DI LUAR
@@ -776,7 +847,12 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandMinumPenawar;
     createString(&commandMinumPenawar);
     setString(&commandMinumPenawar, "minum_penawar");
-
+    String DaftarCheckUp;
+    createString(&DaftarCheckUp);
+    setString(&DaftarCheckUp, "daftar_checkup");
+    String AntrianSaya;
+    createString(&AntrianSaya);
+    setString(&AntrianSaya, "antrian");
 
     int id = UNEXISTS;
     printf("=======================================================\n");
@@ -909,6 +985,20 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         else if (compareInSensitive(command, commandMinumPenawar) == 0) {
             if (status == 3) { // hanya pasien
                 minum_penawar(pengobatan, id, DataObat);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_PENAWAR\n");
+            }
+        }
+        else if (compareInSensitive(command, DaftarCheckUp) == 0) {
+            if (status == 3) { // hanya pasien
+                daftar_check_up(id, DataUser, rumahSakit, hashMapDokQue);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_PENAWAR\n");
+            }
+        }
+        else if (compareInSensitive(command, AntrianSaya) == 0) {
+            if (status == 3) { // hanya pasien
+                antrean_saya(id, *rumahSakit, *hashMapDokQue, *DataUser);
             } else {
                 printf("Hanya pasien yang dapat menggunakan fitur MINUM_PENAWAR\n");
             }

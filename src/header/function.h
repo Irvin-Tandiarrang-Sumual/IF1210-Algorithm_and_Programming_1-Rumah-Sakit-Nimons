@@ -46,7 +46,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
 
 void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan);
 
-void daftar_check_up();
+void daftar_check_up(int id, ListUser *DataUser, Denah *DenahRumahSakit, HashMapDokterQueue *map);
 
 void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUser dataUser);
 

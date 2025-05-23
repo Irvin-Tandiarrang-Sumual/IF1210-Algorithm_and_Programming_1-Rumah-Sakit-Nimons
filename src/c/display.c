@@ -128,3 +128,38 @@ void tampilkanPilihanCariUser(char* role){
     }
     printf(">>> Pilihan: ");
 }
+
+void PilihTampilkanDokterAvaible(ListUser DataUser, Denah RumahSakit, HashMapDokterQueue map, int *IdDokterPilihan)
+{
+    int kapasitas_ruangan = RumahSakit.kapasitasDalam + RumahSakit.kapasitasLuar;
+    queuePasien *QProses;
+    String dokter;
+    int barisLokasi = 0;
+    int kolomLokasi = 0;
+    createString(&dokter);
+    setString(&dokter, "dokter");
+    int dokteravailble[DataUser.jumlah_dokter];
+    int counter = 1;
+    for (int i = 1; i < DataUser.nEff; i++) {
+        if (compareInSensitive(DataUser.buffer[i].role, dokter) == 0) {
+            QProses = getHashMapDokterKeQueue(&map, i);
+            for (int p = 0; p < RumahSakit.baris; p++) {
+                for (int q = 0; q < RumahSakit.kolom; q++) {
+                    if (RumahSakit.dokterID[p][q] == i) {
+                        barisLokasi = p;
+                        kolomLokasi = q;
+                    }
+                }
+            }
+            if (i == RumahSakit.dokterID[barisLokasi][kolomLokasi]) {
+                if (queue_length(*QProses) < kapasitas_ruangan) {
+                    printf("    %d. %s - Spesialis Umum ( ID : %d) - ruangan %c%d - (Antrian : %d orang)\n", counter, DataUser.buffer[i].username.data, i,barisLokasi + 'A', kolomLokasi + 1, queue_length(*QProses));
+                    dokteravailble[counter] = i; 
+                    counter++;
+                }
+            }
+        }
+    }
+    int x =  hasilvalidasiInputPengguna("Pilih dokter", 1, counter , "");
+    *IdDokterPilihan = dokteravailble[x];
+}

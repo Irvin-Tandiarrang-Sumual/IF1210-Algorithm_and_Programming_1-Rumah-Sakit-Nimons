@@ -34,4 +34,10 @@ kalau tidak akan return -1*/
 
 int cariPenyakitDiDerita(user pasien, ListPenyakit listPenyakit);
 /* mencari penyakit yang diderita user berdasarkan suhutubuh dll*/
+
+float hasilvalidasiInputPengguna(char *DataInputan, float BatasInputMin, float BatasInputMax, char *satuan);
+
+int CekDataUserTidakLengkap(user u);
+
+
 #endif
