@@ -44,9 +44,10 @@ void setString(String* str, const char* token){
     }
 }
 
-void stripNewLine(char* s){
-    int len = strlen(s);
-    if (len > 0 && s[len-1] == '\n'){
-        s[len-1] = '\0';
+void stripNewLine(char* str) {
+    size_t len = strlen(str);
+    while (len > 0 && (str[len - 1] == '\n' || str[len - 1] == '\r')) {
+        str[len - 1] = '\0';
+        len--;
     }
 }

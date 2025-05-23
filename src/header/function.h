@@ -56,5 +56,5 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
 
 void exitProgram(const char* fileUser, ListUser* DataUser);
 
-void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue);
+void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan);
 #endif
