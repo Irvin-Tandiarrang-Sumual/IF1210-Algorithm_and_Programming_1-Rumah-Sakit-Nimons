@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "pengobatan_handler.h"
@@ -23,4 +24,6 @@ void getString(String* str);
 
 void setString(String* str, const char* token);
 /* Fungsi untuk membuat suatu String sesuai dengan token */
+
+void stripNewLine(char* s);
 #endif

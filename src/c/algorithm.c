@@ -516,3 +516,4 @@ int binarySearchPenyakitByID(ListPenyakit* dataPenyakit, int left, int right, in
     }
     return UNEXISTS; 
 }
+

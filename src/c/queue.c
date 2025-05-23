@@ -4,25 +4,25 @@
 
 queueAddress newNodePasien(int id)
 {
-    queueAddress new = (queueAddress)malloc(sizeof(queuePasien));
+    queueAddress new = malloc(sizeof(QueueNode));
     if (new != NULL) {
-        INFO(new) = UNEXISTS;
-        NEXT(new) = NULL;
+        new->id = id;
+        new->next = NULL;
     }
     return new;
 }
 
-void createQueue(queuePasien *q, int caps, int queueInRoom)
+void createQueue(queuePasien *q, int caps, int queueInRoomMax)
 {
-    ADDR_HEAD(*q) = NULL;
-    ADDR_TAIL(*q) = NULL;
-    q->caps = caps;
-    q->diruangan = queueInRoom;
+    q->addrHead = NULL;
+    q->addrTail = NULL;
+    q->kapasitasTotal = caps;
+    q->kapasitasRuangan = queueInRoomMax;
 }
 
 boolean queue_isEmpty(queuePasien q)
 {
-    return (ADDR_HEAD(q) == NULL && ADDR_TAIL(q) == NULL);
+    return (q.addrHead == NULL && q.addrTail == NULL);
 }
 
 int queue_length(queuePasien q)
@@ -31,11 +31,11 @@ int queue_length(queuePasien q)
         return 0;
     }
     else {
-        queueAddress p = ADDR_HEAD(q);
-        int count = 1;
-        while (p != ADDR_TAIL(q)) {
+        int count = 0;
+        queueAddress p = q.addrHead;
+        while (p != NULL) {
             count++;
-            p = NEXT(p);
+            p = p->next;
         }
         return count;
     }
@@ -43,32 +43,83 @@ int queue_length(queuePasien q)
 
 void enqueue(queuePasien *q, int id)
 {
-    queueAddress p;
-    p = newNodePasien(id);
+    queueAddress p = newNodePasien(id);
     if (p != NULL) {
         if (queue_isEmpty(*q)) {
-            ADDR_HEAD(*q) = p;
+           q->addrHead = p;
+           q->addrTail = p;
+        } else {
+            q->addrTail->next = p;
+            q->addrTail = p;
         }
     }
-    else {
-        NEXT(ADDR_TAIL(*q)) = p;
-    }
-    ADDR_TAIL(*q) = p;
 }
 
 void dequeue(queuePasien *q, int *id)
 {
-    queueAddress p;
-    *id = HEAD(*q);
-    p = ADDR_HEAD(*q);
-    ADDR_HEAD(*q) = NEXT(ADDR_HEAD(*q));
-    if (ADDR_HEAD(*q) == NULL) {
-        ADDR_TAIL(*q) = NULL;
+    if (!queue_isEmpty(*q)){
+        queueAddress temp = q->addrHead;
+        *id = temp->id;
+        q->addrHead = temp->next;
+        if(q->addrHead == NULL){
+            q->addrTail = NULL;
+        }
+        free(temp);
+
     }
-    NEXT(p) = NULL;
-    free(p);
 }
-boolean queue_isFull(queuePasien q)
+
+boolean queue_isFull_total(queuePasien q)
 {
-    return queue_length(q) == q.caps;
+    return queue_length(q) == q.kapasitasTotal;
+}
+
+void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar){
+    queueAddress current = antrean.addrHead;
+    int nomor = 1;
+    int kapasitasDalam = antrean.kapasitasRuangan;
+
+    printf(">> Pasien dalam ruangan:\n");
+    while (nomor <= kapasitasDalam && current != NULL)
+    {
+        // cari id user
+        int idPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, current->id);
+        if (idPasien!= UNEXISTS) {
+            printf("  %d. %s (ID %d)\n", nomor, dataUser->buffer[idPasien].username.data, current->id);
+        } else {
+            printf("  %d. (ID %d tidak ditemukan)\n", nomor, current->id);
+        }
+        current = current->next;
+        nomor++;
+    }
+
+    if (nomor == 1) { // artinya kosong
+        printf("  (Tidak ada pasien dalam ruangan)\n");
+    }
+
+
+    if (printLuar){
+        printf(">> Pasien di antrean:\n");
+        int luarNomor = 1;
+        while (current != NULL) {
+            int idx = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, current->id);
+            if (idx != UNEXISTS) {
+                printf("  %d. %s (ID %d)\n", luarNomor, dataUser->buffer[idx].username.data, current->id);
+            } else {
+                printf("  %d. (ID %d tidak ditemukan)\n", luarNomor, current->id);
+            }
+            current = current->next;
+            luarNomor++;
+        }
+
+        if (luarNomor == 1) {
+            printf("  (Tidak ada pasien di antrean)\n");
+        }
+        return;
+    }
+    printf("---\n");
+}
+boolean queue_isFull_ruangan(queuePasien q)
+{   
+    return queue_length(q) == q.kapasitasRuangan;
 }

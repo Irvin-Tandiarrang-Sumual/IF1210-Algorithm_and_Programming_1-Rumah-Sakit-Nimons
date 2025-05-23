@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "pengobatan_handler.h"
 #include "matrix_denah.h"
@@ -30,4 +31,9 @@ sudah akan return index, kalau tidak akan return -1*/
 int riwayatPenyakitExists(ListUser* DataUser, String penyakit);
 /* cek apakah user dengan penyakit tertentu ada atau tidak, kalau ada akan return index,
 kalau tidak akan return -1*/
+
+float hasilvalidasiInputPengguna(char *DataInputan, float BatasInputMin, float BatasInputMax, char *satuan);
+
+int CekDataUserTidakLengkap(user u);
+
 #endif

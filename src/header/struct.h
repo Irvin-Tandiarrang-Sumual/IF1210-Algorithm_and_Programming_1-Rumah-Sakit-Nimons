@@ -123,25 +123,32 @@ typedef struct queuenode {
 
 /* Queue yang berisi alamat Node queue*/
 typedef struct {
+    int kapasitasTotal;
+    int kapasitasRuangan;
     queueAddress addrHead; /* alamat penghapusan */
     queueAddress addrTail; /* alamat penambahan */
-    int caps;
-    int diruangan;
 } queuePasien;
 
+typedef struct 
+{
+    int idDokter;
+    queuePasien antrean;
+    boolean isOccupied; // buat ksh tahu sudah terisi atau engga
+} DokterQueueMap;
 
-typedef struct {
-    int dokterID;
-    int jumlahPasien;
-    int* pasienID;
-    queuePasien antreanPasien;
-} Ruangan;
+typedef struct
+{
+    DokterQueueMap* buffer;
+    int nEff;
+    int capacity;
+} HashMapDokterQueue;
 
 typedef struct {
     int kolom; // Panjang
     int baris; // Lebar
-    int kapasitas;
-    Ruangan** ruangan;
+    int kapasitasDalam;
+    int kapasitasLuar;
+    int** dokterID;
 } Denah;
 
 typedef struct {
@@ -166,7 +173,5 @@ typedef struct {
     int jumlahPemilikObat;
     pengobatan* buffer;
 } ListPengobatan;
-
-
 
 #endif

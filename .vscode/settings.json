@@ -5,9 +5,9 @@
 =======
         "function.h": "c",
         "struct.h": "c",
-        "creator.h": "c",
-        "__locale": "c",
-        "locale": "c"
->>>>>>> Stashed changes
+        "random": "c",
+        "string_handler.h": "c",
+        "validator.h": "c",
+        "matrix_denah.h": "c"
     }
 }

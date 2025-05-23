@@ -6,6 +6,7 @@
 #include "display.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "string_handler.h"
@@ -28,7 +29,7 @@ boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps);
 /* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 
-boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan);
+boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan, HashMapDokterQueue* map);
 /* Fungsi untuk melakukan load data config ke masing-masing adt terkait
 TRUE -> Sukses, FALSE -> Gagal */
 

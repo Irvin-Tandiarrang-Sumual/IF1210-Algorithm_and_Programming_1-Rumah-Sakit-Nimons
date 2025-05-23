@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "file_handler.h"
 #include "matrix_denah.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
@@ -47,4 +48,8 @@ void tampilkanPilihanCariUser(char* role);
 
 void tampilkanAntrean(queuePasien antrianPasien, ListUser dataUser);
 /* Menampilan isi antrean di suatu ruangan*/
+
+void PilihTampilkanDokterAvaible(ListUser DataUser, Denah RumahSakit, HashMapDokterQueue map, int *IdDokterPilihan);
+/* Menampilkan dan memberikan pilihan kepada dokter yang bisa diakses */
+
 #endif

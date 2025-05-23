@@ -5,21 +5,14 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "matrix_denah.h"
 #include "struct.h"
 #include "validator.h"
 
-
-#define NEXT(p) (p)->next
-#define INFO(p) (p)->id
-#define ADDR_HEAD(q) (q).addrHead
-#define ADDR_TAIL(q) (q).addrTail
-#define      HEAD(q) (q).addrHead->id
-
 queueAddress newNodePasien(int id);
 
 void createQueue(queuePasien *q, int caps, int queueInRoom);
-/*Membuat queue dengan size minimal cari dari file dan masukan total queue di ruangan*/
 
 void enqueue(queuePasien *q, int id);
 /*Melakukan enqueue*/
@@ -33,7 +26,11 @@ boolean queue_isEmpty(queuePasien q);
 int queue_length(queuePasien q);
 /*Memberikan panjang queue*/
 
+boolean queue_isFull_ruangan(queuePasien q);
 
+boolean queue_isFull_total(queuePasien q);
+
+void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
 #endif 
 
 

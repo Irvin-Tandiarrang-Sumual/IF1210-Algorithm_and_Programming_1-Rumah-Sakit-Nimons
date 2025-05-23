@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "display.h"
 #include "file_handler.h"
+#include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
 #include "pengobatan_handler.h"
