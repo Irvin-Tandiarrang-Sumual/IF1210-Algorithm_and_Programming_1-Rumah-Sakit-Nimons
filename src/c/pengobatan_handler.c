@@ -98,9 +98,7 @@ void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, List
             int indeksObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);
             if (indeksObat != UNEXISTS) {
                 printf("%d. %s\n", i + 1, dataObat->buffer[indeksObat].nama_obat.data);
-            } else {
-                printf("%d. Obat ID = %d (nama tidak ditemukan)\n", i + 1, idObat);
-            }
+            } 
         }
     }
 }

@@ -74,7 +74,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // Create pengguna
     user pengguna;
     createUser(&pengguna);
-    pengguna.id = randomIDGenerator(DataUser);
+    pengguna.id = DataUser->nEff + 1;
     pengguna.username = usrname;
     pengguna.password = pword;
 
@@ -248,7 +248,7 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
     int idRuanganDokterDiTampilkan = denah->dokterID[barisIdx][kolomIdx];
 
     printf("\n--- Detail Ruangan %s ---\n", ruanganInput);
-    printf("Kapasitas : %d\n", denah->kapasitasDalam + denah->kapasitasLuar);
+    printf("Kapasitas : %d\n", denah->kapasitasDalam);
 
     // Cari data dokter
     if (idRuanganDokterDiTampilkan != 0) {
@@ -257,9 +257,17 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
             printf("Dokter : %s\n", dataUser->buffer[idxDokter].username.data);
         } else {
             printf("Dokter : -\n");
+            printf(">> Pasien di antrean:\n");
+            printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+            printf("----------------------------------\n");
+            return;
         }
     } else {
         printf("Dokter : -\n");
+        printf(">> Pasien di antrean:\n");
+        printf("   Tidak ada pasien dalam ruangan saat ini.\n");
+        printf("----------------------------------\n");
+        return;
     }
 
     // Tampilkan pasien
@@ -581,7 +589,7 @@ void antrean_saya();
 
 void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat){
     int indeksPemilik = cariIndeksPemilikPengobatan(*dataPengobatan, idPasien);
-    if (indeksPemilik = UNEXISTS){
+    if (indeksPemilik == UNEXISTS){
         printf("Pasien tidak terdaftar di data pengobatan!\n");
         return;
     }
@@ -604,18 +612,19 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
     }
 
     int idObatDiHapus = hapusObatDiInventory(&dataPengobatan->buffer[indeksPemilik].obatDimiliki, pilihan);
+    printf("id obat di hapus = %d\n", idObatDiHapus);
     // masukkan ke stack perut
     pushObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, idObatDiHapus);
-
+    printf("kocak dah\n");
+    
     // tampilkan sisa yang ada di inventory
     tampilkanDaftarObat(dataPengobatan, indeksPemilik, dataObat);
-
 }
 
 void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* dataObat){
     // cari indeks di list pengobatan
     int indeksPemilik = cariIndeksPemilikPengobatan(*dataPengobatan, idPemilik);
-    if (indeksPemilik = UNEXISTS){
+    if (indeksPemilik == UNEXISTS){
         printf("Pasien tidak terdaftar di data pengobatan!\n");
         return;
     }
@@ -666,7 +675,7 @@ void exitProgram(const char* fileUser, ListUser* DataUser){
     printf("Keluar dari program...\n");
 }
 
-void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue)
+void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -720,6 +729,18 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokte
     String commandCariDokter;
     createString(&commandCariDokter);
     setString(&commandCariDokter, "cari_dokter");
+    String commandDiagnosis;
+    createString(&commandDiagnosis);
+    setString(&commandDiagnosis, "diagnosis");
+    String commandAkuBolehPulangGaDok;
+    createString(&commandAkuBolehPulangGaDok);
+    setString(&commandAkuBolehPulangGaDok, "pulangdok");
+    String commandMinumObat;
+    createString(&commandMinumObat);
+    setString(&commandMinumObat, "minum_obat");
+    String commandMinumPenawar;
+    createString(&commandMinumPenawar);
+    setString(&commandMinumPenawar, "minum_penawar");
 
 
     int id = UNEXISTS;
@@ -826,6 +847,35 @@ void master_menu(int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokte
             }
             else {
                 printf("Kamu bukan manager, tidak dapat mengakses fitur ASSIGN_DOKTER\n");
+            }
+        }
+        else if (compareInSensitive(command, commandDiagnosis) == 0) {
+            if (status == 2) { // hanya dokter
+                // (int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan)
+                diagnosis(id, DataUser, *DataPenyakit, hashMapDokQue, pengobatan);
+            } else {
+                printf("Hanya dokter yang dapat menggunakan fitur DIAGNOSIS\n");
+            }
+        }
+        else if (compareInSensitive(command, commandAkuBolehPulangGaDok) == 0) {
+            if (status == 3) { // hanya pasien
+                aku_boleh_pulang_ga_dok(DataUser, id, *pengobatan);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
+            }
+        }
+        else if (compareInSensitive(command, commandMinumObat) == 0) {
+            if (status == 3) { // hanya pasien
+                minum_obat(pengobatan, id, DataObat);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
+            }
+        }
+        else if (compareInSensitive(command, commandMinumPenawar) == 0) {
+            if (status == 3) { // hanya pasien
+                minum_penawar(pengobatan, id, DataObat);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur MINUM_PENAWAR\n");
             }
         }
         else {
