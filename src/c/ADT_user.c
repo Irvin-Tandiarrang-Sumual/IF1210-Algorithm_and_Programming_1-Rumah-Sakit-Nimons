@@ -107,7 +107,7 @@ void freeListUser(ListUser* DataUser){
 }
 
 void inputDataMedis(user* pengguna) {
-    pengguna->suhu_tubuh = inputFloatPositif("Suhu Tubuh (Celcius): ");
+    pengguna->suhu_tubuh = inputFloatPositif("Suhu Tubuh (Celcius): ", 0,70,"°C");
     
     printf("  Tekanan Darah (sistol/diastol, contoh 120 80): ");
     do {
@@ -118,14 +118,14 @@ void inputDataMedis(user* pengguna) {
         }
     } while (pengguna->tekanan_darah_sistolik <= 0 || pengguna->tekanan_darah_diastolik <= 0);
 
-    pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ");
-    pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (%%): ");
-    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ");
-    pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ");
-    pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ");
-    pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ");
-    pengguna->kadar_kolesterol_ldl = inputIntPositif("Kadar Kolesterol LDL (mg/dL): ");
-    pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ");
+    pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ", 40, 240, "bpm");
+    pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (%%): ", 10,100,"%%");
+    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 240, 700, "mg/dL");
+    pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ", 10,10000,"kg");
+    pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ", 10, 500,"cm");
+    pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ", 30,300,"Mg/dl");
+    pengguna->kadar_kolesterol_ldl = inputIntPositif("Kadar Kolesterol LDL (mg/dL): ", 100,500,"mg/dl");
+    pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ", 100000, 600000, "ribu/µL");
 }
 
 int userExists(ListUser* DataUser, String username){

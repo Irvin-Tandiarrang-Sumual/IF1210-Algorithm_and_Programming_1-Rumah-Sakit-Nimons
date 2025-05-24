@@ -40,7 +40,9 @@ boolean validatePasswordSyntax(String password);
 /* Fungsi untuk memvalidasi syntax username
 username password terdiri hanya dari huruf kecil dan huruf besar */
 
-float inputFloatPositif(const char* perintah);
+float inputFloatPositif(const char* perintah, float BatasInputMin, float BatasInputMax, char *satuan);
 
-int inputIntPositif(const char* perintah);
+int inputIntPositif(const char* perintah, int BatasInputMin, int BatasInputMax, char *satuan);
+
+int CekDataUserTidakLengkap(user user);
 #endif

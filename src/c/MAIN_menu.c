@@ -105,6 +105,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     setString(&AntrianSaya, "antrian");
 
 
+
     int id = UNEXISTS;
     printf("=======================================================\n");
     printf("|\\ ._ _  _ ._  _     _   |\\/| _ _o _ _ |  |~) _ |_|\n");
@@ -139,7 +140,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             login(DataUser, &status, &id);
         }
         else if (compareInSensitive(command, commandLogin) == 0 && status > 0) {
-            printf("Kamu sudah login and bisa ketik HELP untuk menampilkan bantuan.\n");
+            printf("Kamu sudah login and bisa ketik HELP untuk menampilkan fitur yang bisa dilakukan.\n");
         }
         else if (compareInSensitive(command, commandLogout) == 0) {
             logout(&status, &id);
@@ -278,5 +279,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         else {
             printf("waduhh itu apa yaa?\n");
         }
+        printf("%d %d , %s \n", status, id, DataUser->buffer[id-1].username.data);
     }
+    
 }
