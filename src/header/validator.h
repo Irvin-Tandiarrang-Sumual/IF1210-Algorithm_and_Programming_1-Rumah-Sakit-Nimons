@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "list_dinamik.h"
 #include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "pengobatan_handler.h"
@@ -34,4 +35,10 @@ kalau tidak akan return -1*/
 
 int cariPenyakitDiDerita(user pasien, ListPenyakit listPenyakit);
 /* mencari penyakit yang diderita user berdasarkan suhutubuh dll*/
+
+float inputFloatPositif(const char* perintah);
+
+int inputIntPositif(const char* perintah);
+
+void inputDataMedis(user* pengguna);
 #endif

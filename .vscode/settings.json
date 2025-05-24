@@ -11,6 +11,9 @@
         "map_dokter_queue.h": "c",
         "stack_perut.h": "c",
         "map_penyakit_handler.h": "c",
-        "algorithm.h": "c"
+        "algorithm.h": "c",
+        "list_dinamik.h": "c",
+        "map": "c",
+        "format": "c"
     }
 }

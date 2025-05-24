@@ -85,3 +85,49 @@ int cariPenyakitDiDerita(user pasien, ListPenyakit listPenyakit){
     }
     return UNEXISTS; // tidak cocok penyakit apapun
 }
+
+float inputFloatPositif(const char* perintah) {
+    float val;
+    do {
+        printf("  %s", perintah);
+        scanf("%f", &val);
+        if (val <= 0) {
+            printf("  Nilai harus berupa bilangan positif.\n");
+        }
+    } while (val <= 0);
+    return val;
+}
+
+int inputIntPositif(const char* perintah) {
+    int val;
+    do {
+        printf("  %s", perintah);
+        scanf("%d", &val);
+        if (val <= 0) {
+            printf("  Nilai harus berupa bilangan positif.\n");
+        }
+    } while (val <= 0);
+    return val;
+}
+
+void inputDataMedis(user* pengguna) {
+    pengguna->suhu_tubuh = inputFloatPositif("Suhu Tubuh (Celcius): ");
+    
+    printf("  Tekanan Darah (sistol/diastol, contoh 120 80): ");
+    do {
+        scanf("%d %d", &(pengguna->tekanan_darah_sistolik), &(pengguna->tekanan_darah_diastolik));
+        if (pengguna->tekanan_darah_sistolik <= 0 || pengguna->tekanan_darah_diastolik <= 0) {
+            printf("  Keduanya harus berupa bilangan positif.\n");
+            printf("  Tekanan Darah (sistol/diastol, contoh 120 80): ");
+        }
+    } while (pengguna->tekanan_darah_sistolik <= 0 || pengguna->tekanan_darah_diastolik <= 0);
+
+    pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ");
+    pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (%%): ");
+    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ");
+    pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ");
+    pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ");
+    pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ");
+    pengguna->kadar_kolesterol_ldl = inputIntPositif("Kadar Kolesterol LDL (mg/dL): ");
+    pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ");
+}

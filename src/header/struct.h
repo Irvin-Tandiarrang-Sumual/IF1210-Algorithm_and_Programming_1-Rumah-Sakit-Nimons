@@ -23,6 +23,13 @@ typedef struct
     String nama_obat;
 } obat;
 
+typedef struct 
+{
+    int nEff;
+    int capacity;
+    int* buffer;
+} ListDinamik;
+
 typedef struct
 {
     int id;
@@ -123,8 +130,7 @@ typedef struct queuenode {
 
 /* Queue yang berisi alamat Node queue*/
 typedef struct {
-    int kapasitasTotal;
-    int kapasitasRuangan;
+    int kapasitas; // cuma yg di luar aja
     queueAddress addrHead; /* alamat penghapusan */
     queueAddress addrTail; /* alamat penambahan */
 } queuePasien;
@@ -133,6 +139,7 @@ typedef struct
 {
     int idDokter;
     queuePasien antrean;
+    ListDinamik dalamRuangan; // yg dlm ruangan
     boolean isOccupied; // buat ksh tahu sudah terisi atau engga
 } DokterQueueMap;
 

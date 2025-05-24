@@ -4,6 +4,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "list_dinamik.h"
 #include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
@@ -63,4 +64,10 @@ void mergePenyakitByID(ListPenyakit* dataPenyakit, int left, int mid, int right)
 void mergeSortPenyakitByID(ListPenyakit* dataPenyakit, int left, int right);
 
 int binarySearchPenyakitByID(ListPenyakit* dataPenyakit, int left, int right, int target);
+
+void mergeStringPenyakit(ListPenyakit* dataPenyakit, int left, int mid, int right);
+
+void mergeSortStringPenyakit(ListPenyakit* dataPenyakit, int left, int right);
+
+int binarySearchStringPenyakit(penyakit* data, int left, int right, String target);
 #endif

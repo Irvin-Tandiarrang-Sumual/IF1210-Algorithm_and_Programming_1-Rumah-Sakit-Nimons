@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "list_dinamik.h"
 #include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
 #include "matrix_denah.h"
@@ -42,11 +43,11 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
 
 void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan);
 
-// void ngobatin(ListUser dataUser, ListMapPenyakitObat mapPObat, ListObat dataObat);
+void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit);
 
-void aku_boleh_pulang_ga_dok(ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan);
+void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan, HashMapDokterQueue* mapDokQue);
 
-void daftar_check_up();
+void daftar_check_up(int idPasien, ListUser* dataUser, Denah rumahSakit, HashMapDokterQueue* mapDokQue);
 
 void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUser dataUser);
 

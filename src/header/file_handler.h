@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "creator.h"
 #include "display.h"
+#include "list_dinamik.h"
 #include "pengobatan_handler.h"
 #include "queue.h"
 #include "map_dokter_queue.h"

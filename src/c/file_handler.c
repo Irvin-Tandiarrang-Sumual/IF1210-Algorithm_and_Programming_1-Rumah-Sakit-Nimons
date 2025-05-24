@@ -461,9 +461,13 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                         rumahSakit->dokterID[i][j] = UNEXISTS; // artinya ga ada dokter
                     } else {
                         rumahSakit->dokterID[i][j] = value; 
+                        
                         createQueue(&antrean);
-                        antrean.kapasitasTotal = rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar;
-                        antrean.kapasitasRuangan = rumahSakit->kapasitasDalam;
+                        antrean.kapasitas = rumahSakit->kapasitasLuar;
+                    }
+                } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar )){ 
+                    if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                        enqueue(&antrean, value);
                     }
                 } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar )){ 
                     if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien

@@ -4,6 +4,7 @@
 #include "algorithm.h"
 #include "creator.h"
 #include "file_handler.h"
+#include "list_dinamik.h"
 #include "matrix_denah.h"
 #include "map_dokter_queue.h"
 #include "map_penyakit_handler.h"
@@ -46,6 +47,7 @@ void tampilkanPasien(ListUser DataUser, char* tugas, int indeks, char* penyakit)
 void tampilkanPilihanCariUser(char* role);
 /* Menampilkan pilihan saat mau mencari user berdasarkan role*/
 
-void tampilkanAntrean(queuePasien antrianPasien, ListUser dataUser);
-/* Menampilan isi antrean di suatu ruangan*/
+void tampilkanPasienDalamRuangan(ListDinamik pasien, ListUser dataUser);
+
+
 #endif

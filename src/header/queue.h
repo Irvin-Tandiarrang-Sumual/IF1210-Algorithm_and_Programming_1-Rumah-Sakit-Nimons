@@ -5,6 +5,7 @@
 #include "creator.h"
 #include "display.h"
 #include "file_handler.h"
+#include "list_dinamik.h"
 #include "map_dokter_queue.h"
 #include "matrix_denah.h"
 #include "struct.h"
@@ -28,7 +29,7 @@ int queue_length(queuePasien q);
 
 boolean queue_isFull(queuePasien q);
 
-void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
+void printQueue(queuePasien antrean, ListUser* dataUser);
 
-int urutanDiLuarRuangan(queuePasien antrean, int idUser);
+int urutanAntrean(queuePasien antrean, int idUser);
 #endif 
