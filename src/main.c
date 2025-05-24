@@ -27,7 +27,7 @@ int main() {
         mergeSortMapPenyakitByID(&dataObatPenyakit, 0, dataObatPenyakit.nEff - 1);
         mergeSortPenyakitByID(&dataPenyakit, 0, dataPenyakit.nEff - 1);
         mergeSortObatByID(&dataObat, 0, dataObat.nEff - 1);
-        master_menu(status, &dataPenyakit, &listuser, &rumahSakit, &hashMapDokQue, &dataObat, &pengobatan);
+        master_menu(status, &dataPenyakit, &listuser, &rumahSakit, &hashMapDokQue, &dataObat, &pengobatan, &dataObatPenyakit);
     }
     else {
         printf("GABISA JALAN");

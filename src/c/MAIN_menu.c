@@ -23,7 +23,7 @@ void menu_help(int status, char* name){
     tampilkanFootnote();
 }
 
-void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan)
+void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, ListMapPenyakitObat* DataObatPenyakit)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -31,7 +31,6 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     createString(&command);
     String command2;
     createString(&command2);
-
     String commandHelp;
     createString(&commandHelp);
     setString(&commandHelp, "help");
@@ -44,6 +43,9 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandLogout;
     createString(&commandLogout);
     setString(&commandLogout, "logout");
+    String commandLupaPassword;
+    createString(&commandLupaPassword);
+    setString(&commandLupaPassword, "lupa_password");
     String commandLihatDenah;
     createString(&commandLihatDenah);
     setString(&commandLihatDenah, "lihat_denah");
@@ -53,12 +55,6 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandRegister;
     createString(&commandRegister);
     setString(&commandRegister, "register");
-    String commandTambahDokter;
-    createString(&commandTambahDokter);
-    setString(&commandTambahDokter, "tambah_dokter");
-    String commandAssignDokter;
-    createString(&commandAssignDokter);
-    setString(&commandAssignDokter, "assign_dokter");
     String commandLihatUser;
     createString(&commandLihatUser);
     setString(&commandLihatUser, "lihat_user");
@@ -77,9 +73,21 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandCariDokter;
     createString(&commandCariDokter);
     setString(&commandCariDokter, "cari_dokter");
+    String commandLihatAntrian;
+    createString(&commandLihatAntrian);
+    setString(&commandLihatAntrian, "lihat_semua_antrian");
+    String commandTambahDokter;
+    createString(&commandTambahDokter);
+    setString(&commandTambahDokter, "tambah_dokter");
+    String commandAssignDokter;
+    createString(&commandAssignDokter);
+    setString(&commandAssignDokter, "assign_dokter");
     String commandDiagnosis;
     createString(&commandDiagnosis);
     setString(&commandDiagnosis, "diagnosis");
+    String commandNgobatin;
+    createString(&commandNgobatin);
+    setString(&commandNgobatin, "ngobatin");
     String commandAkuBolehPulangGaDok;
     createString(&commandAkuBolehPulangGaDok);
     setString(&commandAkuBolehPulangGaDok, "pulangdok");
@@ -89,6 +97,12 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandMinumPenawar;
     createString(&commandMinumPenawar);
     setString(&commandMinumPenawar, "minum_penawar");
+    String DaftarCheckUp;
+    createString(&DaftarCheckUp);
+    setString(&DaftarCheckUp, "daftar_checkup");
+    String AntrianSaya;
+    createString(&AntrianSaya);
+    setString(&AntrianSaya, "antrian");
 
 
     int id = UNEXISTS;
@@ -126,6 +140,9 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandLogout) == 0) {
             logout(&status, &id);
+        }
+        else if (compareInSensitive(command, commandLupaPassword) == 0) {
+            lupa_password(DataUser);
         }
         else if (compareInSensitive(command, commandLihatDenah) == 0) {
             tampilkanDenah(rumahSakit);
@@ -189,6 +206,14 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
                 printf("Kamu bukan manager, tidak dapat mengakses fitur %s\n", command.data);
             }
         }
+        else if (compareInSensitive(command, commandLihatAntrian) == 0) {
+            if (status == 1) {
+                lihat_antrean(*rumahSakit, *DataUser, *hashMapDokQue);
+            }
+            else {
+                printf("Kamu bukan manager, tidak dapat mengakses fitur LIHAT_SEMUA_ANTRIAN\n");
+            }
+        }
         else if (compareInSensitive(command, commandAssignDokter) == 0) {
             if (status == 1) {
                 assignDokter(rumahSakit, DataUser, hashMapDokQue);
@@ -199,17 +224,38 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandDiagnosis) == 0) {
             if (status == 2) { // hanya dokter
-                // (int status, ListUser *DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan)
                 diagnosis(id, DataUser, *DataPenyakit, hashMapDokQue, pengobatan);
             } else {
                 printf("Hanya dokter yang dapat menggunakan fitur DIAGNOSIS\n");
             }
         }
+        else if (compareInSensitive(command, commandNgobatin) == 0) {
+            if (status == 2) { // hanya dokter
+                ngobatin(id, *DataUser, *DataObatPenyakit, *DataObat, pengobatan, hashMapDokQue, *DataPenyakit);
+            } else {
+                printf("Hanya dokter yang dapat menggunakan fitur NGOBATIN\n");
+            }
+        }
+        // void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit)
         else if (compareInSensitive(command, commandAkuBolehPulangGaDok) == 0) {
             if (status == 3) { // hanya pasien
                 aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, *pengobatan, hashMapDokQue);
             } else {
-                printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
+                printf("Hanya pasien yang dapat menggunakan fitur PULANGDOK\n");
+            }
+        }
+        else if (compareInSensitive(command, DaftarCheckUp) == 0) {
+            if (status == 3) { // hanya pasien
+                daftar_check_up(id, DataUser, *rumahSakit, hashMapDokQue);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur DAFTAR_CHECKUP\n");
+            }
+        }
+        else if (compareInSensitive(command, AntrianSaya) == 0) {
+            if (status == 3) { // hanya pasien
+                antrean_saya(id, *rumahSakit, *hashMapDokQue, *DataUser);
+            } else {
+                printf("Hanya pasien yang dapat menggunakan fitur ANTRIAN\n");
             }
         }
         else if (compareInSensitive(command, commandMinumObat) == 0) {

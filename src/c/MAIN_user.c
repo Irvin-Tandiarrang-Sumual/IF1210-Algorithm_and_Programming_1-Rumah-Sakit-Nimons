@@ -21,6 +21,8 @@ void lihat_user_berdasarkan_role(ListUser DataUser, char* role){
     } else { // dah pasti general
         tampilkanUser(DataUser, "lihat", UNEXISTS); // Anggap aja indeksnya sembarang
     }
+
+    mergeSortID(&DataUser, 0, DataUser.nEff - 1, TRUE);
 }
 
 void cari_user(ListUser DataUser, char* role){

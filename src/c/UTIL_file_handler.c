@@ -410,24 +410,20 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     fgets(size, sizeof(size), file);
     char* token = strTokenize(size, " \n");
     rumahSakit->baris = atoi(token); // baris
-    printf("Baris: %i\n", rumahSakit->baris);
     token = strTokenize(NULL, " \n");
     rumahSakit->kolom = atoi(token); // kolom
-    printf("Kolom: %i\n", rumahSakit->kolom);
     // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     // Take second line
     fgets(size, sizeof(size), file); 
     token = strTokenize(size, " \n"); // dlm ruangan maks kapasitasnya
     rumahSakit->kapasitasDalam = atoi(token);
-    printf("KapDalam : %i\n", rumahSakit->kapasitasDalam);
     token = strTokenize(NULL, " \n");
     if (token == NULL){
         printf("FAILED to get kapasitas luar :v\n");
         return FALSE;
     }
     rumahSakit->kapasitasLuar = atoi(token);
-    printf("KapLuar : %i\n", rumahSakit->kapasitasLuar);
     // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
 
     // Create map based on kapasitas
