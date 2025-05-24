@@ -50,7 +50,7 @@ void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitOb
         printf("Tidak ada pasien yang dapat diobati, silahkan diagnosis pasien yang ada di antrean kamu dulu\n");
 
     }
-    for (int i = 0; i < dalamRuangan->capacity; i++){
+    for (int i = 0; i < dalamRuangan->capacity - 1; i++){
         if (dalamRuangan->buffer[i] != UNEXISTS){
             // cari dulu nama penyakit si pasien
             int indeksDataUserPasien = binarySearchID(dataUser.buffer, 0, dataUser.nEff - 1, dalamRuangan->buffer[i]);
@@ -78,6 +78,7 @@ void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitOb
                     int indeksDiDataObat = binarySearchObatByID(&dataObat, 0, dataObat.nEff - 1, mapPenyakitObat.buffer[indeksDiMapPenyakitObat].obatID[i]);
                     dataPengobatan->buffer[indeksPengobatanPasien].aturanMinumObat[i] = mapPenyakitObat.buffer[indeksDiMapPenyakitObat].obatID[i];
                     printf("%i. %s\n", nomor, dataObat.buffer[indeksDiDataObat].nama_obat.data);
+                    nomor++;
                 }
             }
         }

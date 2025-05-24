@@ -43,7 +43,7 @@ void daftar_check_up(int idPasien, ListUser* dataUser, Denah rumahSakit, HashMap
     inputDataMedis(&dataUser->buffer[indeksDiDataUser]);
 
     // pilih dokter
-    printf("Berikut adalah daftar dokter yang tersedia: ");
+    printf("Berikut adalah daftar dokter yang tersedia: \n");
     int nomor = 1;
     for (int i = 0; i < rumahSakit.baris; i++){
         for (int j = 0; j < rumahSakit.kolom; j++){

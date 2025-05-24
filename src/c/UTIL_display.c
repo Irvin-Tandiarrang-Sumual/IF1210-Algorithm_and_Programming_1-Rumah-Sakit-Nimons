@@ -13,28 +13,35 @@ void tampilkanHelpManager(char* name){
     printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
     printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
     printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
-    printf("    3. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
-    printf("    4. CARI_USER: Mencari user di suatu ruangan\n");
-    printf("    5. EXIT: Keluar dari Program\n");
+    printf("    3. LIHAT_DENAH: Menampilkan denah rumah sakit\n");
+    printf("    4. LIHAT_RUANGAN: Menampilkan ruangan pada lokasi tertentu \n");
+    printf("    5. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
+    printf("    6. CARI_USER: Mencari user di suatu ruangan\n");
+    printf("    7. LIHAT_SEMUA_ANTRIAN: Menampilkan semua antrian dan ruangan pada rumah sakit\n");
+    printf("    8. EXIT: Keluar dari Program\n");
 }
 
 void tampilkanHelpDokter(char* name){
     printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
     printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-    printf("    2. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
-    printf("    3. NGOBATIN: memberi obat kepada pasien secara terurut\n");
-    printf("    4. EXIT: Keluar dari Program\n");
+    printf("    2. LIHAT_DENAH: Menampilkan denah rumah sakit\n");
+    printf("    3. LIHAT_RUANGAN: Menampilkan ruangan pada lokasi tertentu \n");
+    printf("    4. DIAGNOSIS: Melakukan diagnosis penyakit pasien berdasarkan kondisi tubuh pasien\n");
+    printf("    5. NGOBATIN: memberi obat kepada pasien secara terurut\n");
+    printf("    6. EXIT: Keluar dari Program\n");
 }
 
 void tampilkanHelpPasien(char* name){
     printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
     printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
-    printf("    2. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
-    printf("    3. PULANGDOK: Menanyakan apakah boleh pulang\n");
-    printf("    4. ANTRIAN: Melihat antrean anda sekarang\n");
-    printf("    5. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
-    printf("    6. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
-    printf("    7. EXIT: Keluar dari Program\n");
+    printf("    2. LIHAT_DENAH: Menampilkan denah rumah sakit\n");
+    printf("    3. LIHAT_RUANGAN: Menampilkan ruangan pada lokasi tertentu \n");
+    printf("    4. DAFTAR_CHECKUP: Mendaftarkan diri untuk pemeriksaan dokter\n");
+    printf("    5. PULANGDOK: Menanyakan apakah boleh pulang\n");
+    printf("    6. ANTRIAN: Melihat antrean anda sekarang\n");
+    printf("    7. MINUM_OBAT: Meminum obat yang diberikan dokter\n");
+    printf("    8. PENAWAR: Mengeluarkan obat yang dikonsumsi\n");
+    printf("    9. EXIT: Keluar dari Program\n");
 }
 
 void tampilkanFootnote(){

@@ -105,9 +105,6 @@ void registrasi(ListUser* DataUser, boolean pasien){
         printf("Dokter %s berhasil ditambahkan!\n", pengguna.username.data);
     }
 
-    // Free supaya ga memmory leak
-    freeString(&usrname);
-    freeString(&pword);
 }
 
 void logout (int* state, int* idPengakses)

@@ -138,6 +138,9 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
             login(DataUser, &status, &id);
         }
+        else if (compareInSensitive(command, commandLogin) == 0 && status > 0) {
+            printf("Kamu sudah login and bisa ketik HELP untuk menampilkan bantuan.\n");
+        }
         else if (compareInSensitive(command, commandLogout) == 0) {
             logout(&status, &id);
         }
