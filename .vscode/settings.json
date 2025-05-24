@@ -14,6 +14,26 @@
         "algorithm.h": "c",
         "list_dinamik.h": "c",
         "map": "c",
-        "format": "c"
+        "format": "c",
+        "display.h": "c",
+        "creator.h": "c",
+        "adt_list_dinamik.h": "c",
+        "adt_map_penyakit_handler.h": "c",
+        "adt_linked_list_queue.h": "c",
+        "adt_stack_perut.h": "c",
+        "adt_matrix_denah.h": "c",
+        "adt_string.h": "c",
+        "MAIN_authenticator.C": "cpp",
+        "main_antrean.h": "c",
+        "util_file_handler.h": "c",
+        "main_denah.h": "c",
+        "main_end.h": "c",
+        "main_minum.h": "c",
+        "main_auth.h": "c",
+        "adt_user_algorithm.h": "c",
+        "main_menu.h": "c",
+        "main_user.h": "c",
+        "util_validator.h": "c",
+        "main_pengobatan.h": "c"
     }
 }

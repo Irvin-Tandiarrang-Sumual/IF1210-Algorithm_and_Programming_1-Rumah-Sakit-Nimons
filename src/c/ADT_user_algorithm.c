@@ -1,0 +1,221 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "ADT_user_algorithm.h"
+void mergeID(ListUser* DataUser, int left, int mid, int right, boolean ascending){
+    // Nentuin size masing-masing sublist
+    int leftSub = mid - left + 1;
+    int rightSub = right - mid;
+
+    // Mindahin dari list utama ke bagian kiri maupun kanan
+    user* leftUser = malloc (leftSub* sizeof(user));
+    user* rightUser = malloc (rightSub* sizeof(user));
+
+    for (int i = 0; i < leftSub; i++){
+        leftUser[i] = DataUser->buffer[left + i];
+    }
+
+    for (int i = 0; i < rightSub; i++){
+        rightUser[i] = DataUser->buffer[mid + 1 + i];
+    }
+
+    // Merge listnya kembali
+    int i = 0;
+    int j = 0;
+    int k = left;
+
+    // Masukkan balik ke list awal
+    while (i < leftSub && j < rightSub){
+        if (ascending) {
+            if (leftUser[i].id <= rightUser[j].id){
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        } else{
+            if (leftUser[i].id >= rightUser[j].id) {
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        }
+        k++;
+    }
+
+    // Masukkan sisanya
+    while (i < leftSub){
+        DataUser->buffer[k] = leftUser[i];
+        i++;
+        k++;
+    }
+
+    while (j < rightSub){
+        DataUser->buffer[k] = rightUser[j];
+        j++;
+        k++;
+    }
+
+    // Free biar ga memmory leak;
+    free(leftUser);
+    free(rightUser);
+}
+
+void mergeSortID(ListUser* DataUser, int left, int right, boolean ascending){
+    // Recursive
+    if (left < right){
+        int mid = (left + right) / 2;
+        mergeSortID(DataUser, left, mid, ascending); // kiri
+        mergeSortID(DataUser, mid + 1, right, ascending); // kanan
+        mergeID(DataUser, left, mid, right, ascending);
+    }
+}
+
+void mergeString(ListUser* DataUser, int left, int mid, int right, boolean ascending, char* field){
+    // Nentuin size masing-masing sublist
+    int leftSub = mid - left + 1;
+    int rightSub = right - mid;
+
+    // Mindahin dari list utama ke bagian kiri maupun kanan
+    user *leftUser = malloc (leftSub * sizeof(user));
+    user *rightUser = malloc (rightSub * sizeof(user));
+
+    for (int i = 0; i < leftSub; i++){
+        leftUser[i] = DataUser->buffer[left + i];
+    }
+
+    for (int i = 0; i < rightSub; i++){
+        rightUser[i] = DataUser->buffer[mid + 1 + i];
+    }
+
+    // Merge listnya kembali
+    int i = 0;
+    int j = 0;
+    int k = left;
+
+    // Masukkan balik ke list awal
+    while (i < leftSub && j < rightSub){
+        // Cek dulu mau berdasarkan username atau role atau riwayat_penyakit
+        String fromLeft;
+        String fromRight;
+        if (strcmp(field, "username") == 0){
+            fromLeft = leftUser[i].username;
+            fromRight = rightUser[j].username;
+        } else if (strcmp(field, "role") == 0){
+            fromLeft = leftUser[i].role;
+            fromRight = rightUser[j].role;
+        } else if (strcmp(field, "riwayat_penyakit") == 0){
+            fromLeft = leftUser[i].riwayat_penyakit;
+            fromRight = rightUser[j].riwayat_penyakit;
+        } else {
+            return;
+        }
+
+        // Nentuin mau menarik atau menurun
+        if (ascending){
+            if (compareInSensitive(fromLeft, fromRight) <= 0){
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        } else {
+            if (compareInSensitive(fromLeft, fromRight) >= 0){
+                DataUser->buffer[k] = leftUser[i];
+                i++;
+            } else {
+                DataUser->buffer[k] = rightUser[j];
+                j++;
+            }
+        }
+        k++;
+    }
+
+    while (i < leftSub){
+        DataUser->buffer[k] = leftUser[i];
+        i++;
+        k++;
+    }
+
+    while (j < rightSub){
+        DataUser->buffer[k] = rightUser[j];
+        j++;
+        k++;
+    }
+
+    // Masukkan sisanya
+    free (leftUser);
+    free (rightUser);
+
+}
+
+void mergeSortString(ListUser* DataUser, int left, int right, boolean ascending, char* field){
+    // Recursive
+    if (left < right){
+        int mid = (left + right) / 2;
+        mergeSortString(DataUser, left, mid, ascending, field); // kiri
+        mergeSortString(DataUser, mid + 1, right, ascending, field); // kanan
+        mergeString(DataUser, left, mid, right, ascending, field);
+    }
+}
+
+int binarySearchID(user* DataUser, int left, int right, int target){
+    while (left <= right){
+        int mid = (left + right) / 2;
+        if (DataUser[mid].id == target){
+            return mid; // Found
+        } else if (DataUser[mid].id > target){
+            right = mid - 1; // Cari di sebelah kiri
+        } else {
+            left = mid + 1; // Cari di sebelah kanan
+        }
+     }
+     return UNEXISTS;
+}
+
+int binarySearchString(user* DataUser, int left, int right, String target, char* field){
+    // Precondition : Ascending Array
+    while (left <= right){
+        int mid = (left + right) / 2;
+
+        int compareResult = 0;
+
+        // Compare sesuai field
+        if (strcmp(field, "username") == 0){
+            compareResult = compareInSensitive(target, DataUser[mid].username);
+            } else if (strcmp(field, "riwayat_penyakit") == 0) {
+                compareResult = compareInSensitive(target, DataUser[mid].riwayat_penyakit);
+            }
+
+        // Nentuin apakah ketemu atau ga
+        if (compareResult == 0){
+            return mid;
+        } else if(compareResult < 0){
+            // Cari di sebelah kiri
+            right = mid - 1;
+        } else {
+            // Cari di sebelah kanan
+            left = mid + 1;
+        }
+    }
+    return UNEXISTS; // Not found
+}
+
+int sortBasedOn(ListUser* DataUser,int choice, int order, char* role){
+    if(choice == 1 && order == 1){ // Berdasarkan ID dan menaik
+        mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
+        printf("\nMenampilkan %s dengan ID terurut ascending...\n", role);
+    } else if (choice == 1 && order == 2){ // Berdasarkan ID dan menurun
+        mergeSortID(DataUser, 0, DataUser->nEff - 1, FALSE);
+        printf("\nMenampilkan %s dengan ID terurut descending...\n", role);     
+    } else if (choice == 2 && order == 1) {// Berdasrkan Nama dan menaik
+        mergeSortString(DataUser, 0, DataUser->nEff - 1, TRUE, "username");
+        printf("\nMenampilkan %s dengan Nama terurut ascending...\n", role);
+    } else { // Berdasarkan nama dan menurun
+        mergeSortString(DataUser, 0, DataUser->nEff - 1, FALSE, "username");
+        printf("\nMenampilkan %s dengan Nama terurut descending...\n", role);
+    }    
+}

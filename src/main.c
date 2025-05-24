@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "header/function.h"
+#include "header/rumah_sakit_nimons.h"
 
 #include "string.h"
 
