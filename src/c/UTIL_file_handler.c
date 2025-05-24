@@ -1,0 +1,536 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include "UTIL_file_handler.h"
+
+boolean loadDataUser(const char* filename, ListUser* dataUser)
+{
+    // FALSE -> Gagal untuk load file | True - > Berhasil untuk load file
+    // Default buat 100 orang
+    dataUser->capacity = 1;
+    dataUser->buffer = malloc(dataUser->capacity * sizeof(user));
+    dataUser->jumlah_manager = 1;
+    dataUser->jumlah_pasien = 0;
+    dataUser->jumlah_dokter = 0;
+    dataUser->nEff = 0;
+
+    FILE *file = fopen(filename, "r");
+    if (file == NULL){
+        return FALSE;
+    }
+
+    char buffer[MAX_READLINE];
+    fgets(buffer, sizeof(buffer), file); // Skip header filenya
+
+    // Urutan user
+    while (fgets(buffer, sizeof(buffer), file)){
+        // Cek apakah full atau engga, kalo full reallocate memmory
+        if (dataUser->nEff == dataUser->capacity){
+            if(!expandUserBuffer(dataUser)){
+                printf("Data User Telah Penuh\n");
+                break;
+            }
+        }
+
+        char *token = strTokenize(buffer, ",");
+        int spek = 0;
+
+        while (token != NULL)
+        {
+            switch (spek) {
+                case 0:  // ID
+                    dataUser->buffer[dataUser->nEff].id = atoi(token); 
+                    break;
+                case 1:  // Username
+                    setString(&dataUser->buffer[dataUser->nEff].username, token); 
+                    break;
+                case 2:  // Password
+                    setString(&dataUser->buffer[dataUser->nEff].password, token); 
+                    break;
+                case 3:  // Role
+                    setString(&dataUser->buffer[dataUser->nEff].role, token); 
+                    if (strcmp(token, "pasien") == 0) {
+                        dataUser->jumlah_pasien += 1;
+                    } else if (strcmp(token, "dokter") == 0) {
+                        dataUser->jumlah_dokter += 1;
+                    }
+                    break;
+                case 4:  // Riwayat penyakit
+                    setString(&dataUser->buffer[dataUser->nEff].riwayat_penyakit, token); 
+                    break;
+                case 5:  // Suhu tubuh
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].suhu_tubuh = strtof(token, NULL);
+                    }
+                    break;
+                case 6:  // Tekanan darah sistolik
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].tekanan_darah_sistolik = atoi(token);
+                    }
+                    break;
+                case 7:  // Tekanan darah diastolik
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].tekanan_darah_diastolik = atoi(token);
+                    }
+                    break;
+                case 8:  // Detak jantung
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].detak_jantung = atoi(token);
+                    }
+                    break;
+                case 9:  // Saturasi oksigen
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].saturasi_oksigen = strtof(token, NULL);
+                    }
+                    break;
+                case 10: // Kadar gula darah
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].kadar_gula_darah = atoi(token);
+                    }
+                    break;
+                case 11: // Berat badan
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].berat_badan = strtof(token, NULL);
+                    }
+                    break;
+                case 12: // Tinggi badan
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].tinggi_badan = atoi(token);
+                    }
+                    break;
+                case 13: // Kadar kolesterol
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].kadar_kolesterol = atoi(token);
+                    }
+                    break;
+                case 14: // Kadar kolesterol LDL
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].kadar_kolesterol_ldl = atoi(token);
+                    }
+                    break;
+                case 15: // Trombosit
+                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
+                        dataUser->buffer[dataUser->nEff].trombosit = atoi(token);
+                    }
+                    break;
+                default: break;
+            }
+            spek++;
+            token = strTokenize(NULL, ",");
+        }
+        dataUser->nEff++;
+    }
+    fclose(file);
+    return TRUE;
+}
+
+boolean loadPenyakit(const char* filename, ListPenyakit* dataPenyakit) {
+    // False -> gagal untuk load file | True -> berhasil untuk load file
+    dataPenyakit->capacity = 1; // biarin expand kelipatan 2 terus
+    dataPenyakit->buffer = malloc(dataPenyakit->capacity * sizeof(penyakit));
+    dataPenyakit->nEff = 0;
+
+    // Buka file
+    FILE* file = fopen(filename, "r");
+    if (file == NULL) {
+        return FALSE;
+    }
+
+    char buffer[MAX_READLINE];
+    fgets(buffer, sizeof(buffer), file); // Skip header file
+
+    // Urutan entri
+    while (fgets(buffer, sizeof(buffer), file)) {
+        // Cek apakah full atau engga, kalo full reallocate memory
+        if (dataPenyakit->nEff == dataPenyakit->capacity) {
+            if (!expandPenyakitBuffer(dataPenyakit)) {
+                printf("Data Penyakit Telah Penuh\n");
+                break;
+            } 
+        }
+
+        char* token = strTokenize(buffer, ",");
+        int spek = 0;
+
+        while (token != NULL) {
+            switch (spek) {
+                case 0:  dataPenyakit->buffer[dataPenyakit->nEff].id = atoi(token); break;
+                case 1:  setString(&dataPenyakit->buffer[dataPenyakit->nEff].nama_penyakit, token); break;
+                case 2:  dataPenyakit->buffer[dataPenyakit->nEff].suhu_tubuh_min = strtof(token, NULL); break;
+                case 3:  dataPenyakit->buffer[dataPenyakit->nEff].suhu_tubuh_max = strtof(token, NULL); break;
+                case 4:  dataPenyakit->buffer[dataPenyakit->nEff].tekanan_darah_sistolik_min = atoi(token); break;
+                case 5:  dataPenyakit->buffer[dataPenyakit->nEff].tekanan_darah_sistolik_max = atoi(token); break;
+                case 6:  dataPenyakit->buffer[dataPenyakit->nEff].tekanan_darah_diastolik_min = atoi(token); break;
+                case 7:  dataPenyakit->buffer[dataPenyakit->nEff].tekanan_darah_diastolik_max = atoi(token); break;
+                case 8:  dataPenyakit->buffer[dataPenyakit->nEff].detak_jantung_min = atoi(token); break;
+                case 9:  dataPenyakit->buffer[dataPenyakit->nEff].detak_jantung_max = atoi(token); break;
+                case 10: dataPenyakit->buffer[dataPenyakit->nEff].saturasi_oksigen_min = strtof(token, NULL); break;
+                case 11: dataPenyakit->buffer[dataPenyakit->nEff].saturasi_oksigen_max = strtof(token, NULL); break;
+                case 12: dataPenyakit->buffer[dataPenyakit->nEff].kadar_gula_darah_min = atoi(token); break;
+                case 13: dataPenyakit->buffer[dataPenyakit->nEff].kadar_gula_darah_max = atoi(token); break;
+                case 14: dataPenyakit->buffer[dataPenyakit->nEff].berat_badan_min = strtof(token, NULL); break;
+                case 15: dataPenyakit->buffer[dataPenyakit->nEff].berat_badan_max = strtof(token, NULL); break;
+                case 16: dataPenyakit->buffer[dataPenyakit->nEff].tinggi_badan_min = atoi(token); break;
+                case 17: dataPenyakit->buffer[dataPenyakit->nEff].tinggi_badan_max = atoi(token); break;
+                case 18: dataPenyakit->buffer[dataPenyakit->nEff].kadar_kolesterol_min = atoi(token); break;
+                case 19: dataPenyakit->buffer[dataPenyakit->nEff].kadar_kolesterol_max = atoi(token); break;
+                case 20: dataPenyakit->buffer[dataPenyakit->nEff].trombosit_min = atoi(token); break;
+                case 21: dataPenyakit->buffer[dataPenyakit->nEff].trombosit_max = atoi(token); break;
+                default: break;
+            }
+            spek++;
+            token = strTokenize(NULL, ",");
+        }
+        dataPenyakit->nEff++;
+    }
+    // printf("=== Daftar Penyakit ===\n");
+    // printf("Capacity: %d, nEff: %d\n", dataPenyakit->capacity, dataPenyakit->nEff);
+    
+    // for (int i = 0; i < dataPenyakit->nEff; i++) {
+    //     printf("\nPenyakit #%d\n", i + 1);
+    //     printf("ID: %d\n", dataPenyakit->buffer[i].id);
+    //     printf("Nama: %s\n", dataPenyakit->buffer[i].nama_penyakit.data);
+    //     printf("Suhu Tubuh: %.2f - %.2f\n", 
+    //            dataPenyakit->buffer[i].suhu_tubuh_min, 
+    //            dataPenyakit->buffer[i].suhu_tubuh_max);
+    //     printf("Tekanan Darah: %d/%d - %d/%d\n",
+    //            dataPenyakit->buffer[i].tekanan_darah_sistolik_min,
+    //            dataPenyakit->buffer[i].tekanan_darah_diastolik_min,
+    //            dataPenyakit->buffer[i].tekanan_darah_sistolik_max,
+    //            dataPenyakit->buffer[i].tekanan_darah_diastolik_max);
+    //     printf("Detak Jantung: %d - %d\n",
+    //            dataPenyakit->buffer[i].detak_jantung_min,
+    //            dataPenyakit->buffer[i].detak_jantung_max);
+    //     printf("Saturasi Oksigen: %.2f - %.2f\n",
+    //            dataPenyakit->buffer[i].saturasi_oksigen_min,
+    //            dataPenyakit->buffer[i].saturasi_oksigen_max);
+    //     printf("Kadar Gula Darah: %d - %d\n",
+    //            dataPenyakit->buffer[i].kadar_gula_darah_min,
+    //            dataPenyakit->buffer[i].kadar_gula_darah_max);
+    //     printf("Berat Badan: %.2f - %.2f\n",
+    //            dataPenyakit->buffer[i].berat_badan_min,
+    //            dataPenyakit->buffer[i].berat_badan_max);
+    //     printf("Tinggi Badan: %d - %d\n",
+    //            dataPenyakit->buffer[i].tinggi_badan_min,
+    //            dataPenyakit->buffer[i].tinggi_badan_max);
+    //     printf("Kadar Kolesterol: %d - %d\n",
+    //            dataPenyakit->buffer[i].kadar_kolesterol_min,
+    //            dataPenyakit->buffer[i].kadar_kolesterol_max);
+    //     printf("Trombosit: %d - %d\n",
+    //            dataPenyakit->buffer[i].trombosit_min,
+    //            dataPenyakit->buffer[i].trombosit_max);
+    // }
+    // printf("========================\n");
+    fclose(file);
+    return TRUE;
+}
+
+boolean loadObat(const char* filename, ListObat* dataObat){
+    // printf("TEST\n");
+    // False -> gagal untuk load file | True -> berhasil untuk load file
+    // Defaul 50 obat
+    dataObat -> capacity = 1;
+    dataObat-> buffer = malloc(dataObat->capacity * sizeof(obat));
+    dataObat -> nEff = 0;
+
+    // Buka file
+    FILE* file = fopen(filename, "r");
+    if (file == NULL){
+        return FALSE;
+    }
+    char buffer[256];
+    fgets(buffer, sizeof(buffer), file); // Skip header file
+    
+    // Urutan obat
+    while (fgets(buffer, sizeof(buffer), file)){
+        // Cek apakah full atau engga, kalo full reallocate memmory
+        if (dataObat->nEff == dataObat -> capacity){
+            if(!expandObatBuffer(dataObat)){
+                printf("Data Obat Telah Penuh\n");
+                break;
+            }
+        }
+
+        dataObat->buffer[dataObat -> nEff].nama_obat.data = NULL;
+        dataObat->buffer[dataObat -> nEff].nama_obat.length = 0;
+
+        int spek = 0;
+        char *token = strTokenize(buffer, ",");
+        
+        while (token != NULL){
+            stripNewLine(token);
+            switch (spek) {
+                case 0: dataObat->buffer[dataObat -> nEff].obat_id = atoi(token); break;
+                    // printf("ID: %d\n", dataObat->buffer[dataObat -> nEff].obat_id); break;
+                case 1: setString(&dataObat->buffer[dataObat -> nEff].nama_obat, token); break;
+                    // printf("Nama: %s\n", dataObat->buffer[dataObat -> nEff].nama_obat.data); break;
+                default: break;
+            }
+            spek++;
+            token = strTokenize(NULL, ",");
+        }
+        dataObat->nEff++;
+    }
+    fclose(file);
+    return TRUE;
+}
+
+boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps) {
+    // False -> gagal untuk load file | True -> berhasil untuk load file
+    // Default 50 entri
+    maps->capacity = 1;
+    maps->buffer = malloc(maps->capacity * sizeof(PenyakitObatMap));
+    maps->nEff = 0;
+
+    // Buka file
+    FILE* file = fopen(filename, "r");
+    if (file == NULL) {
+        return FALSE;
+    }
+
+    char buffer[256];
+    fgets(buffer, sizeof(buffer), file); // Skip header file
+
+    while (fgets(buffer, sizeof(buffer), file)) {
+        char* token = strTokenize(buffer, ",");
+        int spek = 0;
+
+        int tempObatID = UNEXISTS;
+        int tempPenyakitID = UNEXISTS;
+        int urutanMinum = UNEXISTS;
+
+        // Ambil data dari file obat_penyakit
+        while (token != NULL){
+            switch (spek) {
+                case 0: tempObatID = atoi(token); break;
+                case 1: tempPenyakitID = atoi(token); break;
+                case 2: urutanMinum = atoi(token); break;
+            }
+            spek++;
+            token = strTokenize(NULL, ",");
+        }
+
+        // Cek penyakitID udh ada di ListMap atau blm
+        int foundIdx = UNEXISTS;
+        int i = 0;
+        while (i < maps->nEff && foundIdx == UNEXISTS){
+            if (maps->buffer[i].penyakitID == tempPenyakitID){
+                foundIdx = i; // ketemu
+            }
+            i++;
+        }
+
+        // kalo blmm ada, bakal perlu buat nambahin lg
+        if (foundIdx == UNEXISTS){
+            // expand kalo kepenuhan
+            if (maps->nEff == maps->capacity){
+                if(!expandObatPenyakitBuffer(maps)){
+                    printf("Data penyakit & obatnya telah penuh\n");
+                    break;
+                }
+            }
+
+            foundIdx = maps->nEff;
+            maps->buffer[foundIdx].penyakitID = tempPenyakitID;
+            maps->buffer[foundIdx].kapasitasObat = 8;
+            maps->buffer[foundIdx].jumlahObat = 0;
+            maps->buffer[foundIdx].obatID = malloc(8 * sizeof(int));
+
+            maps->nEff++;
+        }
+
+        // insert obat ke penyakit yg sesuai + urutannya bakal selalu terjaga
+        insertObatID(&maps->buffer[foundIdx], tempObatID, urutanMinum);
+    }
+    // printf("=== Daftar Mapping Penyakit-Obat ===\n");
+    // printf("Capacity: %d, nEff: %d\n", maps->capacity, maps->nEff);
+    
+    // for (int i = 0; i < maps->nEff; i++) {
+    //     printf("\nPenyakit ID: %d\n", maps->buffer[i].penyakitID);
+    //     printf("Jumlah Obat: %d, Kapasitas Obat: %d\n", 
+    //            maps->buffer[i].jumlahObat, maps->buffer[i].kapasitasObat);
+    //     printf("Daftar Obat ID (Urutan Minum): ");
+        
+    //     for (int j = 0; j < maps->buffer[i].jumlahObat; j++) {
+    //         printf("%d", maps->buffer[i].obatID[j]);
+    //         if (j < maps->buffer[i].jumlahObat - 1) {
+    //             printf(", ");
+    //         }
+    //     }
+    //     printf("\n");
+    // }
+    // printf("===================================\n");
+    fclose(file);
+    return TRUE;
+}
+
+
+void saveFileUser(const char* filename, ListUser *DataUser){
+     FILE *file = fopen(filename, "w");
+
+    // Tulis header dulu (baris pertama)
+    fprintf(file, "id,username,password,role,riwayat_penyakit,suhu_tubuh,");
+    fprintf(file, "tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,");
+    fprintf(file, "saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,");
+    fprintf(file, "kadar_kolesterol,kadar_kolesterol_ldl,trombosit\n");
+
+    // Tulis data user dari baris ke-2
+    for (int i = 0; i < DataUser->nEff; i++){
+        char line[MAX_READLINE];
+        sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d", 
+            DataUser->buffer[i].id, 
+            DataUser->buffer[i].username.data, 
+            DataUser->buffer[i].password.data, 
+            DataUser->buffer[i].role.data,
+            DataUser->buffer[i].riwayat_penyakit.data, 
+            DataUser->buffer[i].suhu_tubuh, 
+            DataUser->buffer[i].tekanan_darah_sistolik, 
+            DataUser->buffer[i].tekanan_darah_diastolik, 
+            DataUser->buffer[i].detak_jantung,
+            DataUser->buffer[i].saturasi_oksigen,
+            DataUser->buffer[i].kadar_gula_darah,
+            DataUser->buffer[i].berat_badan,
+            DataUser->buffer[i].tinggi_badan,
+            DataUser->buffer[i].kadar_kolesterol,
+            DataUser->buffer[i].kadar_kolesterol_ldl,
+            DataUser->buffer[i].trombosit);
+        fprintf(file, "%s\n", line);
+    }
+    fclose(file);
+}
+
+boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* pengobatan, HashMapDokterQueue* map){
+    FILE* file = fopen(filename, "r");
+    if (file == NULL){
+        return FALSE;
+    }
+    // Ambil input baris kolom
+    char size[64];
+
+    // Take first line
+    fgets(size, sizeof(size), file);
+    char* token = strTokenize(size, " \n");
+    rumahSakit->baris = atoi(token); // baris
+    token = strTokenize(NULL, " \n");
+    rumahSakit->kolom = atoi(token); // kolom
+    // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
+
+    // Take second line
+    fgets(size, sizeof(size), file); 
+    token = strTokenize(size, " \n"); // dlm ruangan maks kapasitasnya
+    rumahSakit->kapasitasDalam = atoi(token);
+    token = strTokenize(NULL, " \n");
+    if (token == NULL){
+        printf("FAILED to get kapasitas luar :v\n");
+        return FALSE;
+    }
+    rumahSakit->kapasitasLuar = atoi(token);
+    // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
+
+    // Create map based on kapasitas
+    createHashMapDokterKeQueue(map, rumahSakit->baris * rumahSakit->kolom);
+    
+    // // Siapin ruangan
+    int** matrixIdDokter = alokasiMatrixIdDokter(rumahSakit->baris, rumahSakit->kolom);
+
+    if (matrixIdDokter == NULL){
+        printf("Alokasi Gagal Matrix\n");
+        fclose(file);
+        return FALSE; // FAIL
+    }
+
+    rumahSakit->dokterID = matrixIdDokter;
+
+    // Ambil info untuk masing-masing ruangan
+    char buffer[MAX_READLINE];
+    for (int i = 0; i < rumahSakit->baris; i++){
+        for (int j = 0; j < rumahSakit->kolom; j++){
+            fgets(buffer, sizeof(buffer), file); // Ambil 1 line
+            token = strTokenize(buffer, " \n"); // separated by " "
+            ListDinamik dalamRuangan;
+
+
+            int spek = 0;
+            queuePasien antrean;
+            while(token != NULL){
+                // printf("%s ", token);
+                int value = atoi(token);
+                if(spek == 0){ // ID dokter
+                    if (value == 0){
+                        rumahSakit->dokterID[i][j] = UNEXISTS; // artinya ga ada dokter
+                    } else {
+                        rumahSakit->dokterID[i][j] = value;
+                        createListDinamik(&dalamRuangan,rumahSakit->kapasitasDalam); 
+                        createQueue(&antrean);
+                        antrean.kapasitas = rumahSakit->kapasitasLuar;
+                    }
+                } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam)){ 
+                    if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                        insertListDinamik(&dalamRuangan, value);
+                    }
+                } else if (spek > rumahSakit->kapasitasDalam && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar )){ 
+                    if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ 
+                        enqueue(&antrean, value);
+                    }
+                } else {
+                    break;
+                }
+                spek ++;
+                token = strTokenize(NULL, " \n");
+            }
+            
+            // masukkan ke map
+            if(!(rumahSakit->dokterID[i][j] == UNEXISTS)){
+                if (!(insertHashMapDokterKeQueue(map, rumahSakit->dokterID[i][j], antrean) 
+                      && insertHashMapDokterKeQueueDalamRuangan(map, rumahSakit->dokterID[i][j], dalamRuangan))){
+                    printf("Insert data ke hash map gagal\n");
+                    return FALSE;
+                }
+            }
+        }
+    }
+    // Ambil info tentang obat
+    // take line pertama lagi (nandain berapa banyak yang punya obat)
+    fgets(size, sizeof(size), file);
+    token = strTokenize(size, "\n");
+    pengobatan->jumlahPemilikObat = atoi(token);
+    pengobatan->kapasitas = pengobatan->jumlahPemilikObat;
+    // Alokasi dulu
+    pengobatan->buffer = malloc(pengobatan->jumlahPemilikObat * sizeof(pengobatan->buffer[0]));
+    if (pengobatan->buffer == NULL){
+        printf("Gagal mengambil data obat\n");
+        return FALSE;
+    }
+    // Ambil info untuk masing-masing pemilik obat
+    for (int i = 0; i < pengobatan->jumlahPemilikObat; i++){
+        fgets(buffer, sizeof(buffer), file); // Ambil 1 line
+        token = strTokenize(buffer, " \n"); // separated by " "
+
+        // Alokasi untuk invetory
+        pengobatan->buffer[i].obatDimiliki.idObat = malloc(sizeof(int) * 8);
+        pengobatan->buffer[i].obatDimiliki.kapasitas = 8;
+        pengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
+
+        int spek = 0;
+        while (token != NULL)
+        {
+            if(spek == 0){ // Isi id pemilik dulu
+                pengobatan->buffer[i].idPemilik = atoi(token);
+            } else { // Isi id obat yg dimiliki 
+                // Alokasi kalo kepenuhan
+                if (pengobatan->buffer[i].obatDimiliki.jumlahObat >= pengobatan->buffer[i].obatDimiliki.kapasitas){
+                    if(!(expandInventory(&pengobatan->buffer[i].obatDimiliki))){
+                        printf("Gagal Expand Inventory\n");
+                        return FALSE;
+                    }
+                }
+                pengobatan->buffer[i].obatDimiliki.idObat[pengobatan->buffer[i].obatDimiliki.jumlahObat] = atoi(token);
+                pengobatan->buffer[i].obatDimiliki.jumlahObat++;
+                createStackPerut(&pengobatan->buffer[i].obatDiminum, 10);
+            }
+            spek++;
+            token = strTokenize(NULL, " \n");
+        }        
+    }
+    fclose(file);
+    return TRUE;
+}
