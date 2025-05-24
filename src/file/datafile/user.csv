@@ -1,16 +1,51 @@
 id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit
-1,Akram,pass11,pasien,Anemia,36.1,92,77,66,93.7,127,52.4,177,193,54,328
-2,Dzaki,pass22,pasien,COVID-19,36.6,126,85,67,96.5,175,45.7,156,235,139,212
-3,Irvin,pass33,pasien,Diabetes Mellitus,36.4,96,68,94,92.3,162,64.1,158,240,63,380
-4,Irfan,pass44,pasien,COVID-19,36.9,110,85,73,98.7,152,62.8,157,184,152,390
-5,Jason,pass55,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
-6,Edo,pass66,pasien,Anemia,36.2,103,87,65,96.6,102,72.3,184,150,91,292
+1,Akram,pass11,pasien,Maag,37.5,116,76,84,92.9,115,86.0,160,233,148,308
+2,Dzaki,pass22,pasien,Liver Cirrhosis,37.2,92,90,75,91.2,163,69.7,173,205,65,213
+3,Irvin,pass33,pasien,Migren,37.7,126,63,84,96.8,175,62.2,161,191,63,325
+4,Irfan,pass44,pasien,Diabetes Mellitus,37.1,92,88,78,91.6,166,46.5,183,229,80,210
+5,Jason,pass55,pasien,Maag,37.0,122,90,69,96.2,101,48.4,164,231,146,224
+6,Edo,pass66,dokter,Hipertensi,,,,,,,,,,,
 7,Nafis,pass77,manager,Influenza,,,,,,,,,,,
-8,Endra,pass88,pasien,Diabetes Mellitus,36.7,93,87,63,97.8,136,77,172,227,64,380
-9,Argha,pass99,pasien,COVID-19,36.8,114,74,61,94.6,100,80.6,173,152,139,386
-10,Juan,Juan123,dokter,Maag,,,,,,,,,,,
-11,Fonso,Fonso123,dokter,Maag,,,,,,,,,,,
-12,Manuel,Manuel123,dokter,Anemia,,,,,,,,,,,
-13,Athilla,Athilla123,dokter,Anemia,,,,,,,,,,,
-14,Neswa,Neswa123,dokter,Anemia,,,,,,,,,,,
-15,Yusuf,Yusuf123,dokter,Anemia,,,,,,,,,,,
+8,Endra,pass88,dokter,Stroke,,,,,,,,,,,
+9,Argha,pass99,pasien,Asma,37.2,117,68,82,99.2,127,55.6,161,162,103,326
+10,Juan,pass110,dokter,Anemia,,,,,,,,,,,
+11,Fonso,pass121,dokter,Influenza,,,,,,,,,,,
+12,Manuel,pass132,dokter,Stroke,,,,,,,,,,,
+13,Athilla,pass143,dokter,Hipertensi,,,,,,,,,,,
+14,Neswa,pass154,dokter,Maag,,,,,,,,,,,
+15,Yusuf,pass165,pasien,Liver Cirrhosis,37.8,113,67,81,98.6,164,71.7,171,171,92,171
+16,Zahra,pass176,pasien,Gastritis,36.6,103,87,99,94.1,93,65.5,171,155,146,424
+17,Bagas,pass187,dokter,Influenza,,,,,,,,,,,
+18,Clara,pass198,dokter,Stroke,,,,,,,,,,,
+19,Damar,pass209,pasien,Asma,37.0,108,78,86,92.5,138,62.8,157,209,84,219
+20,Elin,pass220,pasien,Gagal Jantung,36.9,101,61,62,93.1,175,76.8,181,218,127,417
+21,Fadil,pass231,pasien,Hipertensi,37.8,116,75,81,97.3,102,71.1,170,204,80,336
+22,Genta,pass242,dokter,Stroke,,,,,,,,,,,
+23,Hana,pass253,pasien,Pneumonia,37.5,121,78,84,96.2,111,51.6,180,194,62,172
+24,Ilham,pass264,dokter,Maag,,,,,,,,,,,
+25,Jihan,pass275,dokter,Influenza,,,,,,,,,,,
+26,Kevin,pass286,dokter,Diabetes Mellitus,,,,,,,,,,,
+27,Laila,pass297,pasien,Gagal Jantung,37.2,126,85,77,91.4,133,83.0,169,177,68,255
+28,Miko,pass308,dokter,Maag,,,,,,,,,,,
+29,Nia,pass319,pasien,Migren,36.7,116,65,95,90.7,188,62.8,154,169,75,237
+30,Omar,pass330,pasien,Migren,37.9,117,81,100,97.8,150,71.5,183,153,142,267
+31,Eka,pass341,pasien,COVID-19,37.9,107,72,74,98.1,125,76.9,163,167,51,257
+32,Fahmi,pass352,dokter,Gastritis,,,,,,,,,,,
+33,Gita,pass363,pasien,Diabetes Mellitus,37.5,90,85,76,98.9,164,75.9,181,239,124,393
+34,Hani,pass374,pasien,Asma,38.3,99,78,98,98.8,154,47.6,165,239,121,153
+35,Indra,pass385,dokter,Influenza,,,,,,,,,,,
+36,Joko,pass396,pasien,Obesitas,36.4,130,70,67,96.9,124,75.5,160,198,138,287
+37,Kiki,pass407,pasien,Gagal Jantung,37.1,115,64,67,90.1,122,48.5,150,196,59,377
+38,Lutfi,pass418,dokter,Influenza,,,,,,,,,,,
+39,Mira,pass429,pasien,Diabetes Mellitus,36.0,97,87,63,99.2,177,61.5,170,159,118,323
+40,Nizar,pass440,pasien,Diabetes Mellitus,38.2,118,90,89,94.9,99,83.8,180,238,79,411
+41,Olga,pass451,pasien,Maag,37.4,110,75,94,92.6,158,87.7,162,232,137,318
+42,Pasha,pass462,pasien,Liver Cirrhosis,37.4,109,74,73,95.0,189,85.3,175,233,124,219
+43,Qila,pass473,pasien,Pneumonia,38.2,129,65,99,96.8,180,82.3,152,197,103,186
+44,Rama,pass484,dokter,Gagal Jantung,,,,,,,,,,,
+45,Salsa,pass495,dokter,Influenza,,,,,,,,,,,
+46,Tino,pass506,pasien,Tuberkulosis,37.5,90,87,73,98.0,200,76.4,175,167,134,309
+47,Ulya,pass517,pasien,Gastritis,36.5,113,90,66,91.5,177,85.6,156,238,126,306
+48,Vino,pass528,pasien,Diabetes Mellitus,36.6,129,81,89,90.2,129,50.2,166,200,101,432
+49,Wina,pass539,pasien,Asma,37.5,100,62,79,92.2,184,84.4,165,155,60,352
+50,Yogi,pass550,pasien,Gagal Jantung,38.1,122,77,63,93.5,112,53.6,150,228,57,450
