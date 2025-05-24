@@ -14,6 +14,11 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
     // Ambil queue yg dimiliki dokter terkait
     queuePasien* antrean = getHashMapDokterKeQueue(mapDokQue, idDokter);
 
+    if (queue_isEmpty(*antrean)){
+        printf("Tidak ada pasien untuk diperiksa\n");
+        return;
+    }
+
     // skrg bs proses 1 aja dulu
     int idPasien, indeksPasien, indeksPenyakit;
     dequeue(antrean, &idPasien);
@@ -32,6 +37,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
     // masukkan ke dalam ruangan
     insertListDinamik(dalamRuangan, idPasien);
 }
+
 
 void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit){
     // ambil ruangan dokter terkait dulu
@@ -76,18 +82,35 @@ void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitOb
             }
         }
     }
-
-
 }
 
 void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, ListPengobatan dataPengobatan, HashMapDokterQueue* mapDokQue){
     // cek apakah sdh terima diagnosis atau blm
     int indeksPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff -1, idPasien);
     if (dataUser->buffer[indeksPasien].riwayat_penyakit.data == NULL){
+        printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
+        return;
+    } else if (strcmp(dataUser->buffer[indeksPasien].riwayat_penyakit.data, "sehat")){
+        printf("Dokter sedang memeriksa keadaanmu . . .\n");
+        printf("Selamat! kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+    }
+
+    // cari indeksnya di dataPengobatan dl
+    int indeksPemilik = cariIndeksPemilikPengobatan(dataPengobatan, idPasien);
+    if (indeksPemilik == UNEXISTS){
+        printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
+        return;
+    }
+
+    // cek minum obatnya bener atau ga
+    if (!(validateUrutanMinumObat(dataPengobatan.buffer[indeksPemilik]))){
+        return;
+    }
+
     // minumnya bener artinya bs pulang
     printf("Selamat kamu sudah sembuh!! sehat-sehat ya\n");
     setUserSehat(&dataUser->buffer[indeksPasien],dataUser->buffer[indeksPasien]);
-    }
+
     // cari ruangan pasien terkait
     keluarinPasienDariRuangan(rumahSakit, mapDokQue, idPasien);
 
