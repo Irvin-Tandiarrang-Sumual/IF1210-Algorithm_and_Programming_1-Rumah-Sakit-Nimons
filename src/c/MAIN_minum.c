@@ -42,6 +42,7 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
 
 void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* dataObat){
     // cari indeks di list pengobatan
+    
     int indeksPemilik = cariIndeksPemilikPengobatan(*dataPengobatan, idPemilik);
     if (indeksPemilik == UNEXISTS){
         printf("Pasien tidak terdaftar di data pengobatan!\n");
@@ -51,14 +52,17 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
         printf("Perut kosong!! Belum ada obat yang dimakan\n");
         return;
     }
-
+    
     // Lanjut minum penawar
     int idObatDikeluarkan;
     if (!(popObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, &idObatDikeluarkan))){
         printf("Gagal mengeluarkan obat\n");
         return;
     }
-
+    printf("Isi perut saat ini (dari bawah ke atas):\n");
+    for (int i = 0; i <= dataPengobatan->buffer[indeksPemilik].obatDiminum.top; i++) {
+        printf(" - ID Obat: %d\n", dataPengobatan->buffer[indeksPemilik].obatDiminum.idObat[i]);
+    }
     // Masukkan ke inventory
     if (!(kembalikanObatKeInventory(dataPengobatan, indeksPemilik, idObatDikeluarkan))){
         printf("Gagal mengembalikan obat ke inventory\n");

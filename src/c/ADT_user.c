@@ -20,7 +20,6 @@ void createUser(user* u)
         .berat_badan = 0.0f,
         .tinggi_badan = 0,
         .kadar_kolesterol = 0,
-        .kadar_kolesterol_ldl = 0,
         .trombosit = 0
     };
     *u = new;
@@ -55,7 +54,6 @@ void setUserSehat(user* u, user current)
         .berat_badan = 65.0f,
         .tinggi_badan = 170,
         .kadar_kolesterol = 180,
-        .kadar_kolesterol_ldl = 100,
         .trombosit = 250
     };
 
@@ -83,7 +81,7 @@ int randomIDGenerator(ListUser* DataUser){
 
 int cekRole(ListUser* DataUser, int indeks){
     // 0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)
-    if(indeks > 0){
+    if(indeks >= 0){
         if (strcmp(DataUser->buffer[indeks].role.data, "manager") == 0){
             return 1;
         } else if (strcmp(DataUser->buffer[indeks].role.data, "dokter") == 0){
@@ -124,7 +122,6 @@ void inputDataMedis(user* pengguna) {
     pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ", 10,10000,"kg");
     pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ", 10, 500,"cm");
     pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ", 30,300,"Mg/dl");
-    pengguna->kadar_kolesterol_ldl = inputIntPositif("Kadar Kolesterol LDL (mg/dL): ", 100,500,"mg/dl");
     pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ", 100000, 600000, "ribu/µL");
 }
 

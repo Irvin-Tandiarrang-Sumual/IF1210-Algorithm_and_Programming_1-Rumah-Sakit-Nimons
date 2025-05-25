@@ -60,41 +60,29 @@ void stripNewLine(char* str) {
     }
 }
 
-char* strTokenize(char* str, const char* pemisah){
-    static char* buffer = NULL; // Inisialisasi string dengan NULL
-    if (str != NULL){
+char* strTokenize(char* str, const char* pemisah) {
+    static char* buffer = NULL;
+    if (str != NULL) {
         buffer = str;
     }
 
-    if (buffer == NULL){
-        return NULL;
-    }
-
-    // Skip pemisah yg di awal
-    while (*buffer && strchr(pemisah, *buffer)){
-        buffer++;
-    }
-
-    if (*buffer == '\0'){
+    if (buffer == NULL) {
         return NULL;
     }
 
     char* start = buffer;
+    char* delim = strpbrk(buffer, pemisah); // cari pemisah pertama
 
-    // Find the next delimiter
-    while (*buffer && !strchr(pemisah, *buffer)){
-        buffer++;
+    if (delim != NULL) {
+        *delim = '\0';
+        buffer = delim + 1;
+    } else {
+        buffer = NULL; // akhir string
     }
 
-    if (*buffer){
-        *buffer = '\0';
-        buffer++;
-    }
-    else{
-        buffer = NULL;
-    }
     return start;
 }
+
 
 String runLengthEncoding(String word){
     if (word.length == 0) {

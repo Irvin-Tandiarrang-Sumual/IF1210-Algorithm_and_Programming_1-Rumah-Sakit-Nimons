@@ -55,7 +55,14 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
                     }
                     break;
                 case 4:  // Riwayat penyakit
-                    setString(&dataUser->buffer[dataUser->nEff].riwayat_penyakit, token); 
+                    if (strlen(token) > 0) {
+                        setString(&dataUser->buffer[dataUser->nEff].riwayat_penyakit, token);
+                    } else {
+                        // Inisialisasi string kosong jika riwayat penyakit tidak ada
+                        dataUser->buffer[dataUser->nEff].riwayat_penyakit.data = malloc(1);
+                        dataUser->buffer[dataUser->nEff].riwayat_penyakit.data[0] = '\0';
+                        dataUser->buffer[dataUser->nEff].riwayat_penyakit.length = 0;
+                    }
                     break;
                 case 5:  // Suhu tubuh
                     if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
@@ -102,12 +109,7 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
                         dataUser->buffer[dataUser->nEff].kadar_kolesterol = atoi(token);
                     }
                     break;
-                case 14: // Kadar kolesterol LDL
-                    if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
-                        dataUser->buffer[dataUser->nEff].kadar_kolesterol_ldl = atoi(token);
-                    }
-                    break;
-                case 15: // Trombosit
+                case 14: // Trombosit
                     if (strcmp(dataUser->buffer[dataUser->nEff].role.data, "pasien") == 0) {
                         dataUser->buffer[dataUser->nEff].trombosit = atoi(token);
                     }
@@ -118,6 +120,28 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
             token = strTokenize(NULL, ",");
         }
         dataUser->nEff++;
+    }
+     printf("id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,trombosit\n");
+
+    // Print setiap data pasien
+    for (int i = 0; i < dataUser->nEff; i++) {
+            user u = dataUser->buffer[i];
+            printf("%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d\n",
+                u.id,
+                u.username.data,
+                u.password.data,
+                u.role.data,
+                u.riwayat_penyakit.data,
+                u.suhu_tubuh,
+                u.tekanan_darah_sistolik,
+                u.tekanan_darah_diastolik,
+                u.detak_jantung,
+                u.saturasi_oksigen,
+                u.kadar_gula_darah,
+                u.berat_badan,
+                u.tinggi_badan,
+                u.kadar_kolesterol,
+                u.trombosit);
     }
     fclose(file);
     return TRUE;
@@ -376,7 +400,7 @@ void saveFileUser(const char* filename, ListUser *DataUser){
     // Tulis data user dari baris ke-2
     for (int i = 0; i < DataUser->nEff; i++){
         char line[MAX_READLINE];
-        sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d,%d", 
+        sprintf(line, "%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d", 
             DataUser->buffer[i].id, 
             DataUser->buffer[i].username.data, 
             DataUser->buffer[i].password.data, 
@@ -391,7 +415,6 @@ void saveFileUser(const char* filename, ListUser *DataUser){
             DataUser->buffer[i].berat_badan,
             DataUser->buffer[i].tinggi_badan,
             DataUser->buffer[i].kadar_kolesterol,
-            DataUser->buffer[i].kadar_kolesterol_ldl,
             DataUser->buffer[i].trombosit);
         fprintf(file, "%s\n", line);
     }
@@ -525,11 +548,42 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                 }
                 pengobatan->buffer[i].obatDimiliki.idObat[pengobatan->buffer[i].obatDimiliki.jumlahObat] = atoi(token);
                 pengobatan->buffer[i].obatDimiliki.jumlahObat++;
-                createStackPerut(&pengobatan->buffer[i].obatDiminum, 10);
             }
             spek++;
             token = strTokenize(NULL, " \n");
         }        
+        createStackPerut(&pengobatan->buffer[i].obatDiminum, 10);
+    }
+
+    // Ambil baris jumlah pasien yang punya stack perut
+    fgets(buffer, sizeof(buffer), file);
+    token = strTokenize(buffer, "\n");
+    int jumlahPerutPasien = atoi(token);
+
+    for (int i = 0; i < jumlahPerutPasien; i++) {
+        fgets(buffer, sizeof(buffer), file);
+        token = strTokenize(buffer, " \n");
+
+        if (token == NULL) {
+            printf("Baris stack perut pasien tidak valid\n");
+            return FALSE;
+        }
+
+        int idPasien = atoi(token);
+        // Cari pasien ini di list pengobatan
+        boolean ditemukan = FALSE;
+        for (int j = 0; j < pengobatan->jumlahPemilikObat; j++) {
+            if (pengobatan->buffer[j].idPemilik == idPasien) {
+                ditemukan = TRUE;
+                token = strTokenize(NULL, " \n");
+                while (token != NULL) {
+                    int idObat = atoi(token);
+                    pushObat(&pengobatan->buffer[j].obatDiminum, idObat);
+                    token = strTokenize(NULL, " \n");
+                }
+                break;
+            }
+        }
     }
     fclose(file);
     return TRUE;

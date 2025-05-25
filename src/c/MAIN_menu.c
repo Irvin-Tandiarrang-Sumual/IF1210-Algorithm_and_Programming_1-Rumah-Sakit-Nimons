@@ -279,7 +279,6 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         else {
             printf("waduhh itu apa yaa?\n");
         }
-        printf("%d %d , %s \n", status, id, DataUser->buffer[id-1].username.data);
     }
     
 }

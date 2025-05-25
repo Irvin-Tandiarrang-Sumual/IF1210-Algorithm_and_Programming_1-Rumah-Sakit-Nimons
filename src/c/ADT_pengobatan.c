@@ -94,7 +94,6 @@ boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemi
         }
     }
     return FALSE;    
-
 }
 
 void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat) {
