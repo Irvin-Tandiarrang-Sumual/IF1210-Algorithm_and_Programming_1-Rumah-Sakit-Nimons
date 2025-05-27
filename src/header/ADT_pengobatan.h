@@ -47,4 +47,7 @@ void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, List
 void freeListPengobatan(ListPengobatan* dataPengobatan);
 
 void deletePemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
+
+void fillIDPenyakit(ListPenyakit dataPenyakit, ListUser dataUser, ListPengobatan* dataPengobatan);
+/* Mengisi ID penyakit di datapengobatan untuk user yg udh di data pengobatan pertama kali setelah load file*/
 #endif

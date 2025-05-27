@@ -152,3 +152,19 @@ void deletePemilikObat(ListPengobatan* dataPengobatan, int idPemilik) {
     }
     printf("Pemilik dengan ID %d tidak ditemukan.\n", idPemilik);
 }
+
+void fillIDPenyakit(ListPenyakit dataPenyakit, ListUser dataUser, ListPengobatan* dataPengobatan){
+    for (int i = 0; i < dataPengobatan->jumlahPemilikObat; i++){
+        int idUser = dataPengobatan->buffer[i].idPemilik;
+        int indeksUser = binarySearchID(dataUser.buffer, 0, dataUser.nEff - 1, idUser);
+
+        for (int j = 0; j < dataPenyakit.nEff; j++){
+            if (strcmp(dataPenyakit.buffer[j].nama_penyakit.data,
+                dataUser.buffer[indeksUser].riwayat_penyakit.data) == 0){
+                // masukkan id
+                dataPengobatan->buffer[i].idPenyakit = dataPenyakit.buffer[j].id;
+                break;
+            }
+        }
+    }
+}

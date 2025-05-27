@@ -157,29 +157,35 @@ int binarySearchStringPenyakit(penyakit* data, int left, int right, String targe
 
 boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     int newCapacity = dataPenyakit->capacity * 2;
-    penyakit* temp = realloc(dataPenyakit->buffer, newCapacity* sizeof(penyakit));
-    if (temp != NULL) {
-        dataPenyakit->buffer = temp;
-        dataPenyakit->capacity = newCapacity;
-        return TRUE;
-    } else {
-        return FALSE; // caller bisa handle ini
+    penyakit* newBuffer = malloc(newCapacity * sizeof(penyakit));
+    if (newBuffer == NULL){
+        return FALSE;
     }
+
+    for (int i = 0; i < dataPenyakit->nEff; i++) {
+        newBuffer[i] = dataPenyakit->buffer[i]; 
+    }
+
+    free(dataPenyakit->buffer);
+    dataPenyakit->buffer = newBuffer;
+    dataPenyakit->capacity = newCapacity;
+    return TRUE;
 }
 
 void freeListPenyakit(ListPenyakit* DataPenyakit) {
-    if (DataPenyakit == NULL) return;
-
     for (int i = 0; i < DataPenyakit->nEff; i++) {
-        freeString(&DataPenyakit->buffer[i].nama_penyakit);
+        if (DataPenyakit->buffer[i].nama_penyakit.data != NULL) {
+            free(DataPenyakit->buffer[i].nama_penyakit.data);
+            DataPenyakit->buffer[i].nama_penyakit.data = NULL;
+        }
     }
-
-    free(DataPenyakit->buffer);
-    DataPenyakit->buffer = NULL;
-    DataPenyakit->nEff = 0;
+    if (DataPenyakit->buffer != NULL) {
+        free(DataPenyakit->buffer);
+        DataPenyakit->buffer = NULL;
+    }
     DataPenyakit->capacity = 0;
+    DataPenyakit->nEff = 0;
 }
-
 void createPenyakit(penyakit* p) {
     createString(&p->nama_penyakit);
 
