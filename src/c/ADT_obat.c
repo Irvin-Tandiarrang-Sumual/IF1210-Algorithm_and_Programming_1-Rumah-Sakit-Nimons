@@ -91,3 +91,11 @@ void freeListObat(ListObat* DataObat){
     free(DataObat->buffer);
     DataObat->buffer = NULL;
 }
+
+void createObat(obat* o) {
+    obat new = {
+        .obat_id = 0,
+    };
+    *o = new;
+    createString(&o->nama_obat);
+}

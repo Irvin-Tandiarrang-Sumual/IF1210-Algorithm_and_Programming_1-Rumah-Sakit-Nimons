@@ -128,12 +128,16 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             setString(&command2, token);
         }
         if (compareInSensitive(command, commandHelp) == 0) {
-            mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
             int idx = binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, id);
-            menu_help(status, DataUser->buffer[idx].username.data);
+            // kasus kalo ga ketemu idxnya
+            if (idx == UNEXISTS){
+                menu_help(status, "NOONE");
+            } else {
+                menu_help(status, DataUser->buffer[idx].username.data);
+            }
         }
         else if (compareInSensitive(command, commandExit) == 0) {
-            exitProgram("src/file/datafile/user.csv", DataUser, hashMapDokQue, DataObat, mapPO, pengobatan, rumahSakit, DataPenyakit);
+            exitProgram("src/file/datafile/user.csv", DataUser);
             break;
         }
         else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
@@ -162,10 +166,12 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         else if (compareInSensitive(command, commandRegister) == 0 || compareInSensitive(command, commandTambahDokter) == 0) {
             if (status == 0 && compareInSensitive(command, commandRegister) == 0) {
                 registrasi(DataUser, TRUE);
+                mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
             }
             else if (compareInSensitive(command, commandTambahDokter) == 0){
                 if (status == 1){
                     registrasi(DataUser, FALSE);
+                    mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
                 }
                 else {
                     printf("Kamu bukan manager, tidak dapat mengakses fitur TAMBAH_DOKTER\n");
@@ -279,5 +285,31 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             printf("waduhh itu apa yaa?\n");
         }
     }
-    
+
+    freeString(&command);
+    freeString(&command2);
+    freeString(&commandHelp);
+    freeString(&commandExit);
+    freeString(&commandLogin);
+    freeString(&commandLogout);
+    freeString(&commandLupaPassword);
+    freeString(&commandLihatDenah);
+    freeString(&commandLihatRuangan);
+    freeString(&commandRegister);
+    freeString(&commandLihatUser);
+    freeString(&commandLihatPasien);
+    freeString(&commandLihatDokter);
+    freeString(&commandCariUser);
+    freeString(&commandCariPasien);
+    freeString(&commandCariDokter);
+    freeString(&commandLihatAntrian);
+    freeString(&commandTambahDokter);
+    freeString(&commandAssignDokter);
+    freeString(&commandDiagnosis);
+    freeString(&commandNgobatin);
+    freeString(&commandAkuBolehPulangGaDok);
+    freeString(&commandMinumObat);
+    freeString(&commandMinumPenawar);
+    freeString(&DaftarCheckUp);
+    freeString(&AntrianSaya);
 }

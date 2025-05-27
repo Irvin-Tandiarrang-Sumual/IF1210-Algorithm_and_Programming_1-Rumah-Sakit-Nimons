@@ -84,9 +84,6 @@ typedef struct
 {
     user* buffer;
     int nEff;
-    int jumlah_manager;
-    int jumlah_dokter;
-    int jumlah_pasien;
     int capacity;
 } ListUser;
 

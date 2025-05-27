@@ -7,10 +7,6 @@ void createUser(user* u)
     user new =
     { // Default value
         .id = 0,
-        .username = {0, NULL},
-        .password = {0, NULL},
-        .role = {0, NULL},
-        .riwayat_penyakit = {0, NULL},
         .suhu_tubuh = 0.0f,
         .tekanan_darah_sistolik = 0,
         .tekanan_darah_diastolik = 0,
@@ -23,6 +19,10 @@ void createUser(user* u)
         .trombosit = 0
     };
     *u = new;
+    createString(&u->username);
+    createString(&u->password);
+    createString(&u->role);
+    createString(&u->riwayat_penyakit);
 }
 
 boolean expandUserBuffer(ListUser* dataUser){

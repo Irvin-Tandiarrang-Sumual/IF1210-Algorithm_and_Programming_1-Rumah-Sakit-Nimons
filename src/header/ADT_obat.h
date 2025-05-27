@@ -44,4 +44,6 @@ dan false jika gagal*/
 
 void freeListObat(ListObat* DataObat);
 
+void createObat(obat* o);
+
 #endif

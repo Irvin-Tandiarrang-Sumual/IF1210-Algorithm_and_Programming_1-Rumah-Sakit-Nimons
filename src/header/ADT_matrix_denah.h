@@ -38,4 +38,5 @@ void freeMatrixIdDokter(int** rumahSakit, int row);
 
 void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col);
 
+void freeQueueDiRuangan(Denah rumahSakit, HashMapDokterQueue* maps);
 #endif

@@ -157,19 +157,51 @@ int binarySearchStringPenyakit(penyakit* data, int left, int right, String targe
 
 boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     int newCapacity = dataPenyakit->capacity * 2;
-    penyakit* temp = realloc(dataPenyakit->buffer, newCapacity * sizeof(penyakit));
-    if (temp == NULL) {
-        return FALSE; // Failed to expand
+    penyakit* temp = realloc(dataPenyakit->buffer, newCapacity* sizeof(penyakit));
+    if (temp != NULL) {
+        dataPenyakit->buffer = temp;
+        dataPenyakit->capacity = newCapacity;
+        return TRUE;
+    } else {
+        return FALSE; // caller bisa handle ini
     }
-    dataPenyakit->buffer = temp;
-    dataPenyakit->capacity = newCapacity;
-    return TRUE; // Success
 }
 
-void freeListPenyakit(ListPenyakit* DataPenyakit){
-    for (int i = 0; i < DataPenyakit->nEff; i++){
+void freeListPenyakit(ListPenyakit* DataPenyakit) {
+    if (DataPenyakit == NULL) return;
+
+    for (int i = 0; i < DataPenyakit->nEff; i++) {
         freeString(&DataPenyakit->buffer[i].nama_penyakit);
     }
+
     free(DataPenyakit->buffer);
     DataPenyakit->buffer = NULL;
+    DataPenyakit->nEff = 0;
+    DataPenyakit->capacity = 0;
+}
+
+void createPenyakit(penyakit* p) {
+    createString(&p->nama_penyakit);
+
+    p->id = 0;
+    p->suhu_tubuh_min = 0.0f;
+    p->suhu_tubuh_max = 0.0f;
+    p->tekanan_darah_sistolik_min = 0;
+    p->tekanan_darah_sistolik_max = 0;
+    p->tekanan_darah_diastolik_min = 0;
+    p->tekanan_darah_diastolik_max = 0;
+    p->detak_jantung_min = 0;
+    p->detak_jantung_max = 0;
+    p->saturasi_oksigen_min = 0.0f;
+    p->saturasi_oksigen_max = 0.0f;
+    p->kadar_gula_darah_min = 0;
+    p->kadar_gula_darah_max = 0;
+    p->berat_badan_min = 0.0f;
+    p->berat_badan_max = 0.0f;
+    p->tinggi_badan_min = 0;
+    p->tinggi_badan_max = 0;
+    p->kadar_kolesterol_min = 0;
+    p->kadar_kolesterol_max = 0;
+    p->trombosit_min = 0;
+    p->trombosit_max = 0;
 }

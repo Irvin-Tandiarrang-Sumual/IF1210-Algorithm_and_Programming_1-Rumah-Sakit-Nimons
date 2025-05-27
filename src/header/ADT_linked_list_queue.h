@@ -56,4 +56,5 @@ int urutanDiLuarRuangan(queuePasien antrean, int idUser);
 
 boolean isInQueue(queuePasien q, int id);
 
+void destroyQueue(queuePasien* q);
 #endif 

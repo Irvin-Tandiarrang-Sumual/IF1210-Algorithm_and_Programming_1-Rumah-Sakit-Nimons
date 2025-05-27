@@ -42,3 +42,14 @@ void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col){
     *row = UNEXISTS;
     *col = UNEXISTS;
 }
+
+void freeQueueDiRuangan(Denah rumahSakit, HashMapDokterQueue* maps){
+    for (int i = 0; i < rumahSakit.baris; i++){
+        for(int j = 0; j < rumahSakit.kolom; j++){
+            if(rumahSakit.dokterID[i][j] != UNEXISTS){
+                queuePasien* antrean = getHashMapDokterKeQueue(maps, rumahSakit.dokterID[i][j]);
+                destroyQueue(antrean);
+            }
+        }
+    }
+}

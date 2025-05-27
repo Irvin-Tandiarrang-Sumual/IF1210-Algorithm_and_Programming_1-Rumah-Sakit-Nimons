@@ -132,3 +132,10 @@ int urutanDiLuarRuangan(queuePasien antrean, int idUser){
     }
     return UNEXISTS;
 }
+
+void destroyQueue(queuePasien* q) {
+    int helpFree;
+    while (!queue_isEmpty(*q)) {
+        dequeue(q, &helpFree);
+    }
+}

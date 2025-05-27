@@ -32,8 +32,6 @@
 #include "UTIL_file_handler.h"
 #include "UTIL_validator.h"
 
-void exitProgram(const char* fileUser, ListUser* DataUser, HashMapDokterQueue* mapDokQue, 
-    ListObat* dataObat, HashMapPenyakitObat* mapPO, ListPengobatan* dataPengobatan, 
-    Denah* rumahSakit, ListPenyakit* dataPenyakit);
+void exitProgram(const char* fileUser, ListUser* DataUser);
 
 #endif

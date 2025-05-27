@@ -50,4 +50,6 @@ dan false jika gagal*/
 
 void freeListPenyakit(ListPenyakit* DataPenyakit);
 
+void createPenyakit(penyakit* p);
+
 #endif

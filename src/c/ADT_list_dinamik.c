@@ -12,6 +12,9 @@ void createListDinamik(ListDinamik* l, int capacity) {
 }
 
 void dealokasiListDinamik(ListDinamik* l) {
+    if (l == NULL){
+        return;
+    }
     free(l->buffer);
     l->buffer = NULL;
     l->capacity = 0;

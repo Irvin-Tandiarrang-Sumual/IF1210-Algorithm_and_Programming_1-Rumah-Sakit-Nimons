@@ -67,6 +67,10 @@ boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* map
 
     ListDinamik* obatSesuaiAturan = getHashMapPenyakitObat(mapPO, milikPasien.idPenyakit);
 
+    if (obatSesuaiAturan == NULL){
+        printf("Data obat untuk penyakit dengan ID %d tidak ditemukan di hash map!\n", milikPasien.idPenyakit);
+        return FALSE;
+    }
     if (lenDiminum != obatSesuaiAturan->nEff){
         printf("Masih ada obat yang belum kamu habiskan! Minum semuanya dulu yuk!\n");
         return FALSE; // beda
