@@ -27,13 +27,20 @@ boolean isFullListDinamik(ListDinamik l) {
 }
 
 void insertListDinamik(ListDinamik* l, int val) {
-    if (!isFullListDinamik(*l)) {
-        for (int i = 0; i < l->capacity; i++) {
-            if (l->buffer[i] == UNEXISTS) {
-                l->buffer[i] = val;
-                l->nEff++;
-                break;
-            }
+    // Jika penuh, expand dulu
+    if (isFullListDinamik(*l)) {
+        if (!expandListDinamik(l)) {
+            printf("Gagal expand ListDinamik\n");
+            return;
+        }
+    }
+
+    // Masukkan ke slot pertama yang kosong (UNEXISTS)
+    for (int i = 0; i < l->capacity; i++) {
+        if (l->buffer[i] == UNEXISTS) {
+            l->buffer[i] = val;
+            l->nEff++;
+            break;
         }
     }
 }
@@ -55,23 +62,20 @@ int getElmtListDinamik(ListDinamik l, int idx) {
     return UNEXISTS;
 }
 
-void setElmtListDinamik(ListDinamik* l, int idx, int val){
-    if (idx >= l->capacity){
-        while (idx >= l->capacity){
-            expandListDinamik(l);
+void setElmtListDinamik(ListDinamik* l, int idx, int val) {
+    // Expand jika kapasitas belum cukup
+    while (idx >= l->capacity) {
+        if (!expandListDinamik(l)) {
+            printf("Gagal expand ListDinamik\n");
+            return;
         }
     }
 
-    if (idx >= l->nEff){
-        // Fill the gap with UNEXISTS or dummy
-        for (int i = l->nEff; i < idx; i++){
-            l->buffer[i] = UNEXISTS;
-        }
-        l->nEff = idx + 1;
-    }
-
+    // Set elemen pada indeks
     l->buffer[idx] = val;
-    if (idx >= l->nEff){
+
+    // Perbarui nEff jika diperlukan
+    if (idx >= l->nEff) {
         l->nEff = idx + 1;
     }
 }
@@ -81,12 +85,67 @@ int lengthListDinamik(ListDinamik l) {
 }
 
 boolean expandListDinamik(ListDinamik* l) {
-    int newCapacity = l->capacity * 2;
+    int oldCapacity = l->capacity;
+    int newCapacity = oldCapacity * 2;
+    
     int* temp = realloc(l->buffer, newCapacity * sizeof(int));
     if (temp == NULL) {
         return FALSE; // gagal expand
     }
+
+    // Inisialisasi elemen tambahan ke UNEXISTS
+    for (int i = oldCapacity; i < newCapacity; i++) {
+        temp[i] = UNEXISTS;
+    }
+
     l->buffer = temp;
     l->capacity = newCapacity;
-    return TRUE; // berhasil
+    return TRUE; // berhasil expand
 }
+
+
+int deleteElmtListDinamik(ListDinamik* l, int idx) {
+    if (idx < 0 || idx >= l->nEff) {
+        return -1; // indeks tidak valid
+    }
+
+    int id = l->buffer[idx];
+
+    for (int i = idx; i < l->nEff - 1; i++) {
+        l->buffer[i] = l->buffer[i + 1];
+    }
+
+    l->buffer[l->nEff - 1] = UNEXISTS;
+    l->nEff--;
+
+    return id;
+}
+
+void copyListDinamik(ListDinamik lIn, ListDinamik* lOut) {
+    // Alokasi buffer untuk lOut
+    lOut->capacity = lIn.capacity;
+    lOut->nEff = lIn.nEff;
+    lOut->buffer = malloc(lIn.capacity * sizeof(int));
+
+    if (lOut->buffer == NULL) {
+        printf("Gagal mengalokasi memori untuk copy ListDinamik\n");
+        lOut->capacity = 0;
+        lOut->nEff = 0;
+        return;
+    }
+
+    // Salin seluruh elemen (termasuk UNEXISTS)
+    for (int i = 0; i < lIn.capacity; i++) {
+        lOut->buffer[i] = lIn.buffer[i];
+    }
+}
+
+void freeListDinamik(ListDinamik* l) {
+    if (l != NULL && l->buffer != NULL) {
+        free(l->buffer);
+        l->buffer = NULL;
+    }
+    l->capacity = 0;
+    l->nEff = 0;
+}
+

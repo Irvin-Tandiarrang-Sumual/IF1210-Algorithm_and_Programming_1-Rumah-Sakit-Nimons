@@ -61,7 +61,6 @@ void setUserSehat(user* u, user current)
     setString(&userSehat.username, current.username.data);
     setString(&userSehat.password, current.password.data);
     setString(&userSehat.role, current.role.data);
-    setString(&userSehat.riwayat_penyakit, "sehat");
 
     *u = userSehat;
 }

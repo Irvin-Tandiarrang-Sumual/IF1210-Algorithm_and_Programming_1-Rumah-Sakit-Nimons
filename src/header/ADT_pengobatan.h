@@ -34,31 +34,17 @@
 
 void createListPengobatan(ListPengobatan* list, int capacity);
 
-boolean expandInventory(inventory* penyimpanan);
-/*Melakukan expand terhadap inventory obat jika sudah penuh*/
-
-int hapusObatDiInventory(inventory* inventori, int pilihan);
-
 boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan);
 
 void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
 
-boolean validateUrutanMinumObat(pengobatan milikPasien);
+boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO);
 
 int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik);
 
-boolean kembalikanObatKeInventory(ListPengobatan* dataPengobatan, int indeksPemilik, int idObat);
-
 void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat);
 
-void mergePengobatanByID(ListPengobatan* dataPengobatan, int left, int mid, int right);
-/* Fungsi untuk melakukan merge berdasarkan ID pemilik obat */
-
-void mergeSortPengobatanByID(ListPengobatan* dataPengobatan, int left, int right);
-/* Fungsi untuk melakukan merge sort berdasarkan ID pemilik obat */
-
-int binarySearchPengobatanByID(pengobatan* dataPengobatan, int left, int right, int target);
-/* Fungsi untuk melakukan binarysearch berdasarkan id pemilik, return -1 jika not found*/
-
 void freeListPengobatan(ListPengobatan* dataPengobatan);
+
+void deletePemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
 #endif

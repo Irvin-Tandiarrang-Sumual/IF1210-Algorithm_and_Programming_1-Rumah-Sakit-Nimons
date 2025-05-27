@@ -28,7 +28,7 @@ void daftar_check_up(int idPasien, ListUser *dataUser, Denah rumahSakit, HashMap
             if (rumahSakit.dokterID[i][j] != UNEXISTS) {
                 queuePasien *antrean = getHashMapDokterKeQueue(mapDokQue, rumahSakit.dokterID[i][j]);
                 // cari ada di suatu antrean atau ga
-                int terdaftar = urutanAntrean(*antrean, idPasien);
+                int terdaftar = urutanDiLuarRuangan(*antrean, idPasien);
                 if (terdaftar != UNEXISTS || CekDataUserTidakLengkap(dataUser->buffer[idPasien]) == 0) {
                     // artinya udh ada di antrean
                     printf("Anda sudah terdaftar dalam antrean check-up\n");
@@ -107,28 +107,24 @@ void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUs
             int idDokter = rumahSakit.dokterID[i][j];
             if (idDokter != UNEXISTS) {
                 queuePasien *antrean = getHashMapDokterKeQueue(&map, idDokter);
-                ListDinamik *dalamRuangan = getHashMapDokterKeQueueDalamRuangan(&map, idDokter);
-                int urutanDariKeseluruhan = urutanAntrean(*antrean, idPasien);
+                int urutan = urutanDiLuarRuangan(*antrean, idPasien);
                 // proses kalo urutan valid sj
-                if (urutanDariKeseluruhan != UNEXISTS) { // di antrean
+                if (urutan != UNEXISTS) { // di antrean
                     // cari indeks dokter di dalam dataUser
+                    if (urutan == 0){
+                        printf("Anda sedang berada di dalam ruangan dokter\n");
+                        return;
+                    }
+
+                    // case kalo ga di ruangan
                     int indeksDokter = binarySearchID(dataUser.buffer, 0, dataUser.nEff - 1, idDokter);
                     char kodeRuangan[16];
                     sprintf(kodeRuangan, "%c%d", 'A' + i, j + 1);
                     printf("Status antrean Anda: \n");
                     printf("Dokter: %s\n", dataUser.buffer[indeksDokter].username.data);
                     printf("Ruangan: %s\n", kodeRuangan);
-                    printf("Posisi Antrean: %i dari %i\n", urutanDariKeseluruhan, queue_length(*antrean));
+                    printf("Posisi Antrean: %i dari %i\n", urutan, queue_length(*antrean) - antrean->kapasitasRuangan);
                     return;
-                }
-                else {
-                    // cek apakah dia ada di dalam ruangan atau ga
-                    for (int i = 0; i < dalamRuangan->capacity; i++) {
-                        if (dalamRuangan->buffer[i] == idPasien) {
-                            printf("Kamu sudah berada di dalam ruangan! segera lakukan pengobatan dengan benar\n");
-                            return;
-                        }
-                    }
                 }
             }
         }

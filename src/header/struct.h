@@ -117,13 +117,6 @@ typedef struct {
     int capacity;
 } HashMapPenyakitObat;
 
-typedef struct
-{
-    PenyakitObatMap* buffer;
-    int nEff;
-    int capacity;
-} ListMapPenyakitObat;
-
 /* Struct pointer Queue*/
 typedef struct queuenode* queueAddress; 
 
@@ -135,7 +128,8 @@ typedef struct queuenode {
 
 /* Queue yang berisi alamat Node queue*/
 typedef struct {
-    int kapasitas; // cuma yg di luar aja
+    int kapasitasTotal; // cuma yg di luar aja
+    int kapasitasRuangan;
     queueAddress addrHead; /* alamat penghapusan */
     queueAddress addrTail; /* alamat penambahan */
 } queuePasien;
@@ -144,7 +138,6 @@ typedef struct
 {
     int idDokter;
     queuePasien antrean;
-    ListDinamik dalamRuangan; // yg dlm ruangan
     boolean isOccupied; // buat ksh tahu sudah terisi atau engga
 } DokterQueueMap;
 
@@ -170,15 +163,9 @@ typedef struct {
 } stackPerut;
 
 typedef struct {
-    int* idObat;
-    int jumlahObat;
-    int kapasitas;
-} inventory;
-
-typedef struct {
     stackPerut obatDiminum;
-    inventory  obatDimiliki;
-    int* aturanMinumObat;
+    ListDinamik inventory;
+    int idPenyakit;
     int idPemilik;
 } pengobatan;
 

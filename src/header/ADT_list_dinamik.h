@@ -52,4 +52,9 @@ void setElmtListDinamik(ListDinamik* l, int idx, int val);
 int lengthListDinamik(ListDinamik l);
 
 boolean expandListDinamik(ListDinamik* l);
+
+int deleteElmtListDinamik(ListDinamik* l, int idx);
+
+void copyListDinamik(ListDinamik lIn, ListDinamik* lOut);
+
 #endif 

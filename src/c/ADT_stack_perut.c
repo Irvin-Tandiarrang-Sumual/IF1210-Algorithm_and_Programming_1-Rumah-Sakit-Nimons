@@ -49,9 +49,12 @@ void printStackPerut(stackPerut* s) {
 }
 
 void freeStackPerut(stackPerut* s) {
-    free(s->idObat);
-    s->top = UNEXISTS;
+    if (s != NULL && s->idObat != NULL) {
+        free(s->idObat);
+        s->idObat = NULL;
+    }
     s->kapasitas = 0;
+    s->top = UNEXISTS;
 }
 
 boolean expandStackPerut(stackPerut* s) {

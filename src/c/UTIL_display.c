@@ -135,26 +135,3 @@ void tampilkanPilihanCariUser(char* role){
     }
     printf(">>> Pilihan: ");
 }
-
-void tampilkanPasienDalamRuangan(ListDinamik pasien, ListUser dataUser) {
-    printf(">> Daftar pasien dalam ruangan:\n");
-
-    int nomor = 1;
-    for (int i = 0; i < pasien.nEff; i++) {
-        if (pasien.buffer[i] != UNEXISTS) { // bukan mark
-            int idxUser = binarySearchID(dataUser.buffer, 0, dataUser.nEff - 1, pasien.buffer[i]);
-            if (idxUser != UNEXISTS) {
-                printf("  %d. %s (ID %d)\n", nomor, dataUser.buffer[idxUser].username.data, pasien.buffer[i]);
-            } else {
-                printf("  %d. (ID %d tidak ditemukan)\n", nomor, pasien.buffer[i]);
-            }
-            nomor++;
-        }
-    }
-
-    if (nomor == 1) {
-        printf("  (Tidak ada pasien dalam ruangan)\n");
-    }
-
-    printf("---\n");
-}

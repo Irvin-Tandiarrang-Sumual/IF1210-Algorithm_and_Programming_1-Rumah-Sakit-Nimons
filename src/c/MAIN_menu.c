@@ -242,7 +242,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandAkuBolehPulangGaDok) == 0) {
             if (status == 3) { // hanya pasien
-                aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, *pengobatan, hashMapDokQue);
+                aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, pengobatan, hashMapDokQue, mapPO);
             } else {
                 printf("Hanya pasien yang dapat menggunakan fitur PULANGDOK\n");
             }

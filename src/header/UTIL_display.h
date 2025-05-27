@@ -64,7 +64,4 @@ void tampilkanPasien(ListUser DataUser, char* tugas, int indeks, char* penyakit)
 void tampilkanPilihanCariUser(char* role);
 /* Menampilkan pilihan saat mau mencari user berdasarkan role*/
 
-void tampilkanPasienDalamRuangan(ListDinamik pasien, ListUser dataUser);
-
-
 #endif

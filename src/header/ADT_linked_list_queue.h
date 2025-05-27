@@ -50,7 +50,10 @@ int queue_length(queuePasien q);
 
 boolean queue_isFull(queuePasien q);
 
-void printQueue(queuePasien antrean, ListUser* dataUser);
+void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
 
-int urutanAntrean(queuePasien antrean, int idUser);
+int urutanDiLuarRuangan(queuePasien antrean, int idUser);
+
+boolean isInQueue(queuePasien q, int id);
+
 #endif 

@@ -36,16 +36,10 @@ int hashDokterKeQueue(int kapasitas, int idDokter);
 
 boolean insertHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter, queuePasien antrean);
 
-boolean insertHashMapDokterKeQueueDalamRuangan(HashMapDokterQueue* map, int idDokter, ListDinamik dalamRuangan);
-
 queuePasien* getHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter);
-
-ListDinamik* getHashMapDokterKeQueueDalamRuangan(HashMapDokterQueue* map, int idDokter);
 
 void createHashMapDokterKeQueue(HashMapDokterQueue* map, int kapasitas);
 
 void freeHashMapDokterKeQueue(HashMapDokterQueue* map);
-
-void keluarinPasienDariRuangan(Denah rumahSakit, HashMapDokterQueue* mapDokQue, int idPasien);
 
 #endif

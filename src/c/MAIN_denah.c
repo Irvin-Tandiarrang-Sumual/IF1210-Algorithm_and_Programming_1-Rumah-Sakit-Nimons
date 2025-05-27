@@ -80,13 +80,9 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
     // Tampilkan pasien
     // cari di map
     queuePasien* pasien = getHashMapDokterKeQueue(&map, idRuanganDokterDiTampilkan);
-    ListDinamik* dalamRuangan = getHashMapDokterKeQueueDalamRuangan(&map, idRuanganDokterDiTampilkan);
 
-    // yg di dalam ruangan
-    tampilkanPasienDalamRuangan(*dalamRuangan, *dataUser);
-
-    // yg ngantre di luar
-    printQueue(*pasien, dataUser); 
+    // tampilkan queue
+    printQueue(*pasien, dataUser, printLuar); // false itu kalo tampilkan ruangan, true buat yg lihat_antrean 
 }
 
 void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue){
@@ -148,11 +144,9 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
     {
         // masukkan dokternya ke hashMap
         queuePasien antrean;
-        ListDinamik dalamRuangan;
+
         createQueue(&antrean);
-        createListDinamik(&dalamRuangan, rumahSakit->kapasitasDalam);
-        if (!(insertHashMapDokterKeQueue(mapDokQue, idDokterInput, antrean) 
-                      && insertHashMapDokterKeQueueDalamRuangan(mapDokQue, idDokterInput, dalamRuangan))){
+        if (!(insertHashMapDokterKeQueue(mapDokQue, idDokterInput, antrean))){
             printf("Gagal alokasi dokter");
             return;
         }

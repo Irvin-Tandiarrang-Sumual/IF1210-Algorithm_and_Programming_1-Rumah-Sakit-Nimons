@@ -421,8 +421,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
         for (int j = 0; j < rumahSakit->kolom; j++){
             fgets(buffer, sizeof(buffer), file); // Ambil 1 line
             token = strTokenize(buffer, " \n"); // separated by " "
-            ListDinamik dalamRuangan;
-
 
             int spek = 0;
             queuePasien antrean;
@@ -434,19 +432,15 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                         rumahSakit->dokterID[i][j] = UNEXISTS; // artinya ga ada dokter
                     } else {
                         rumahSakit->dokterID[i][j] = value;
-                        createListDinamik(&dalamRuangan,rumahSakit->kapasitasDalam); 
                         createQueue(&antrean);
-                        antrean.kapasitas = rumahSakit->kapasitasLuar;
+                        antrean.kapasitasTotal = rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar;
+                        antrean.kapasitasRuangan = rumahSakit->kapasitasDalam;
                     }
-                } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam)){ 
+                } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar)){ 
                     if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
-                        insertListDinamik(&dalamRuangan, value);
-                    }
-                } else if (spek > rumahSakit->kapasitasDalam && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar )){ 
-                    if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ 
                         enqueue(&antrean, value);
                     }
-                } else {
+                }  else {
                     break;
                 }
                 spek ++;
@@ -455,64 +449,52 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             
             // masukkan ke map
             if(!(rumahSakit->dokterID[i][j] == UNEXISTS)){
-                if (!(insertHashMapDokterKeQueue(map, rumahSakit->dokterID[i][j], antrean) 
-                      && insertHashMapDokterKeQueueDalamRuangan(map, rumahSakit->dokterID[i][j], dalamRuangan))){
+                if (!(insertHashMapDokterKeQueue(map, rumahSakit->dokterID[i][j], antrean))){
                     printf("Insert data ke hash map gagal\n");
                     return FALSE;
                 }
             }
         }
     }
+
     // Ambil info tentang obat
     // take line pertama lagi (nandain berapa banyak yang punya obat)
     fgets(size, sizeof(size), file);
     token = strTokenize(size, "\n");
-    pengobatan->jumlahPemilikObat = atoi(token);
-    pengobatan->kapasitas = pengobatan->jumlahPemilikObat;
+    pengobatan->kapasitas = atoi(token);
     // Alokasi dulu
-    createListPengobatan(pengobatan, pengobatan->jumlahPemilikObat);
+
+    createListPengobatan(pengobatan, pengobatan->kapasitas);
     if (pengobatan->buffer == NULL){
         printf("Gagal mengambil data obat\n");
         return FALSE;
     }
     // Ambil info untuk masing-masing pemilik obat
-    for (int i = 0; i < pengobatan->jumlahPemilikObat; i++){
+    for (int i = 0; i < pengobatan->kapasitas; i++){
         fgets(buffer, sizeof(buffer), file); // Ambil 1 line
         token = strTokenize(buffer, " \n"); // separated by " "
-
-        // Alokasi untuk invetory
-        pengobatan->buffer[i].obatDimiliki.idObat = malloc(sizeof(int) * 8);
-        pengobatan->buffer[i].obatDimiliki.kapasitas = 8;
-        pengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
 
         int spek = 0;
         while (token != NULL)
         {
             if(spek == 0){ // Isi id pemilik dulu
-                pengobatan->buffer[i].idPemilik = atoi(token);
+                insertNewPemilikObat(pengobatan, atoi(token));
             } else { // Isi id obat yg dimiliki 
                 // Alokasi kalo kepenuhan
-                if (pengobatan->buffer[i].obatDimiliki.jumlahObat >= pengobatan->buffer[i].obatDimiliki.kapasitas){
-                    if(!(expandInventory(&pengobatan->buffer[i].obatDimiliki))){
-                        printf("Gagal Expand Inventory\n");
-                        return FALSE;
-                    }
-                }
-                pengobatan->buffer[i].obatDimiliki.idObat[pengobatan->buffer[i].obatDimiliki.jumlahObat] = atoi(token);
-                pengobatan->buffer[i].obatDimiliki.jumlahObat++;
+                insertListDinamik(&pengobatan->buffer[pengobatan->jumlahPemilikObat - 1].inventory, atoi(token));
+                pengobatan->jumlahPemilikObat++;
             }
             spek++;
             token = strTokenize(NULL, " \n");
         }        
-        createStackPerut(&pengobatan->buffer[i].obatDiminum, 10);
     }
 
     // Ambil baris jumlah pasien yang punya stack perut
     fgets(buffer, sizeof(buffer), file);
     token = strTokenize(buffer, "\n");
-    int jumlahPerutPasien = atoi(token);
+    int pasienSudahMakan = atoi(token);
 
-    for (int i = 0; i < jumlahPerutPasien; i++) {
+    for (int i = 0; i < pasienSudahMakan; i++) {
         fgets(buffer, sizeof(buffer), file);
         token = strTokenize(buffer, " \n");
 
@@ -521,12 +503,10 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             return FALSE;
         }
 
-        int idPasien = atoi(token);
+        int idPasien = atoi(token); // id pasien yg punya (hrsnya udh ada di ListPengobatan)
         // Cari pasien ini di list pengobatan
-        boolean ditemukan = FALSE;
         for (int j = 0; j < pengobatan->jumlahPemilikObat; j++) {
             if (pengobatan->buffer[j].idPemilik == idPasien) {
-                ditemukan = TRUE;
                 token = strTokenize(NULL, " \n");
                 while (token != NULL) {
                     int idObat = atoi(token);

@@ -10,7 +10,7 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
     }
 
     // cek inventory
-    if (dataPengobatan->buffer[indeksPemilik].obatDimiliki.jumlahObat == 0){
+    if (dataPengobatan->buffer[indeksPemilik].inventory.nEff == 0){
         printf("Tidak terdapat obat di inventory\n");
         return;
     }
@@ -21,12 +21,12 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
     printf("\n>>> Pilih obat untuk diminum: ");
     int pilihan;
     scanf("%i", &pilihan);
-    if (pilihan < 1 || pilihan > dataPengobatan->buffer[indeksPemilik].obatDimiliki.jumlahObat){
+    if (pilihan < 1 || pilihan > dataPengobatan->buffer[indeksPemilik].inventory.nEff){
         printf("\nPilihan nomor tidak tersedia!\n");
         return;
     }
 
-    int idObatDiHapus = hapusObatDiInventory(&dataPengobatan->buffer[indeksPemilik].obatDimiliki, pilihan);
+    int idObatDiHapus = deleteElmtListDinamik(&dataPengobatan->buffer[indeksPemilik].inventory, pilihan - 1);
 
     // masukkan ke stack perut
     pushObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, idObatDiHapus);
@@ -64,11 +64,7 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
         printf(" - ID Obat: %d\n", dataPengobatan->buffer[indeksPemilik].obatDiminum.idObat[i]);
     }
     // Masukkan ke inventory
-    if (!(kembalikanObatKeInventory(dataPengobatan, indeksPemilik, idObatDikeluarkan))){
-        printf("Gagal mengembalikan obat ke inventory\n");
-        pushObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, idObatDikeluarkan);
-        return;
-    }
+    insertListDinamik(&dataPengobatan->buffer[indeksPemilik].inventory, idObatDikeluarkan);
 
     // berhasil dikeluarkan
     int indeksObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObatDikeluarkan);
