@@ -30,6 +30,7 @@ void insertListDinamik(ListDinamik* l, int val) {
     // Jika penuh, expand dulu
     if (isFullListDinamik(*l)) {
         if (!expandListDinamik(l)) {
+            printf("Am here\n");
             printf("Gagal expand ListDinamik\n");
             return;
         }
@@ -138,14 +139,5 @@ void copyListDinamik(ListDinamik lIn, ListDinamik* lOut) {
     for (int i = 0; i < lIn.capacity; i++) {
         lOut->buffer[i] = lIn.buffer[i];
     }
-}
-
-void freeListDinamik(ListDinamik* l) {
-    if (l != NULL && l->buffer != NULL) {
-        free(l->buffer);
-        l->buffer = NULL;
-    }
-    l->capacity = 0;
-    l->nEff = 0;
 }
 

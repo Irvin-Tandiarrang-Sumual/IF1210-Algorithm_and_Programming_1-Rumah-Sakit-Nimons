@@ -10,8 +10,8 @@ void createListPengobatan(ListPengobatan* dataPengobatan, int capacity) {
     for (int i = 0; i < capacity; i++) {
         dataPengobatan->buffer[i].idPemilik = UNEXISTS;
         dataPengobatan->buffer[i].idPenyakit = UNEXISTS;
-        createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 0);
-        createListDinamik(&dataPengobatan->buffer[i].inventory, 0);
+        createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 1);
+        createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
     }
 }
 boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan) {
@@ -30,7 +30,7 @@ boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan) {
         dataPengobatan->buffer[i].idPemilik = UNEXISTS;
         dataPengobatan->buffer[i].idPenyakit = UNEXISTS;
         createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 0);
-        createListDinamik(&dataPengobatan->buffer[i].inventory, 0);
+        createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
     }
 
     dataPengobatan->kapasitas = newCapacity;
@@ -52,8 +52,8 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik) {
             dataPengobatan->buffer[i].idPemilik = idPemilik;
             dataPengobatan->buffer[i].idPenyakit = UNEXISTS;
 
-            createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 8);
-            createListDinamik(&dataPengobatan->buffer[i].inventory, 8);
+            createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 1);
+            createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
 
             dataPengobatan->jumlahPemilikObat++;
             return;

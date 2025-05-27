@@ -121,28 +121,28 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
         }
         dataUser->nEff++;
     }
-     printf("id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,trombosit\n");
+    //  printf("id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,trombosit\n");
 
-    // Print setiap data pasien
-    for (int i = 0; i < dataUser->nEff; i++) {
-            user u = dataUser->buffer[i];
-            printf("%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d\n",
-                u.id,
-                u.username.data,
-                u.password.data,
-                u.role.data,
-                u.riwayat_penyakit.data,
-                u.suhu_tubuh,
-                u.tekanan_darah_sistolik,
-                u.tekanan_darah_diastolik,
-                u.detak_jantung,
-                u.saturasi_oksigen,
-                u.kadar_gula_darah,
-                u.berat_badan,
-                u.tinggi_badan,
-                u.kadar_kolesterol,
-                u.trombosit);
-    }
+    // // Print setiap data pasien
+    // for (int i = 0; i < dataUser->nEff; i++) {
+    //         user u = dataUser->buffer[i];
+    //         printf("%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d\n",
+    //             u.id,
+    //             u.username.data,
+    //             u.password.data,
+    //             u.role.data,
+    //             u.riwayat_penyakit.data,
+    //             u.suhu_tubuh,
+    //             u.tekanan_darah_sistolik,
+    //             u.tekanan_darah_diastolik,
+    //             u.detak_jantung,
+    //             u.saturasi_oksigen,
+    //             u.kadar_gula_darah,
+    //             u.berat_badan,
+    //             u.tinggi_badan,
+    //             u.kadar_kolesterol,
+    //             u.trombosit);
+    // }
     fclose(file);
     return TRUE;
 }
@@ -335,7 +335,7 @@ boolean loadObatPenyakit(const char* filename, HashMapPenyakitObat* maps){
         addObatToPenyakitDenganUrutan(maps, tempPenyakitID, tempObatID, urutanMinum);
     }
     fclose(file);
-    printHashMapPenyakitObat(maps);
+    // printHashMapPenyakitObat(maps);
     return TRUE;
 }
 
@@ -482,7 +482,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             } else { // Isi id obat yg dimiliki 
                 // Alokasi kalo kepenuhan
                 insertListDinamik(&pengobatan->buffer[pengobatan->jumlahPemilikObat - 1].inventory, atoi(token));
-                pengobatan->jumlahPemilikObat++;
             }
             spek++;
             token = strTokenize(NULL, " \n");
@@ -495,26 +494,36 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     int pasienSudahMakan = atoi(token);
 
     for (int i = 0; i < pasienSudahMakan; i++) {
-        fgets(buffer, sizeof(buffer), file);
-        token = strTokenize(buffer, " \n");
+        if (fgets(buffer, sizeof(buffer), file) == NULL) {
+            printf("Gagal membaca baris stack perut ke-%d\n", i + 1);
+            return FALSE;
+        }
 
+        token = strTokenize(buffer, " \n");
         if (token == NULL) {
             printf("Baris stack perut pasien tidak valid\n");
             return FALSE;
         }
 
-        int idPasien = atoi(token); // id pasien yg punya (hrsnya udh ada di ListPengobatan)
-        // Cari pasien ini di list pengobatan
+        int idPasien = atoi(token);
+        boolean ditemukan = FALSE;
+
         for (int j = 0; j < pengobatan->jumlahPemilikObat; j++) {
             if (pengobatan->buffer[j].idPemilik == idPasien) {
                 token = strTokenize(NULL, " \n");
                 while (token != NULL) {
                     int idObat = atoi(token);
-                    pushObat(&pengobatan->buffer[j].obatDiminum, idObat);
+                    pushObat(&pengobatan->buffer[j].obatDiminum, idObat); // asumsikan selalu berhasil
                     token = strTokenize(NULL, " \n");
                 }
+                ditemukan = TRUE;
                 break;
             }
+        }
+
+        if (!ditemukan) {
+            printf("ID pasien %d tidak ditemukan di data pengobatan.\n", idPasien);
+            return FALSE;
         }
     }
     fclose(file);
