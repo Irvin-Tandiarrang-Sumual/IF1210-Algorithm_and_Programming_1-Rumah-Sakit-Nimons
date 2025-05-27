@@ -2,6 +2,20 @@
 #include <stdlib.h>
 #include "ADT_pengobatan.h"
 
+void createListPengobatan(ListPengobatan* dataPengobatan, int capacity) {
+    dataPengobatan->kapasitas = capacity;
+    dataPengobatan->jumlahPemilikObat = 0;
+    dataPengobatan->buffer = malloc(capacity * sizeof(pengobatan));
+    for (int i = 0; i < capacity; i++) {
+        createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 0); // stack init
+        dataPengobatan->buffer[i].aturanMinumObat = NULL;
+        dataPengobatan->buffer[i].obatDimiliki.idObat = NULL;
+        dataPengobatan->buffer[i].obatDimiliki.jumlahObat = 0;
+        dataPengobatan->buffer[i].obatDimiliki.kapasitas = 0;
+        dataPengobatan->buffer[i].idPemilik = 0; // atau nilai default
+    }
+}
+
 boolean expandInventory(inventory* penyimpanan){
     penyimpanan->kapasitas += 4;
     int* temp = realloc(penyimpanan->idObat, penyimpanan->kapasitas* sizeof(int));
@@ -183,4 +197,39 @@ int binarySearchPengobatanByID(pengobatan* dataPengobatan, int left, int right, 
         }
     }
     return UNEXISTS;
+}
+
+void freeListPengobatan(ListPengobatan* dataPengobatan){
+    if (dataPengobatan == NULL){
+        return;
+    }
+
+    for (int i = 0; i < dataPengobatan->jumlahPemilikObat; i++){
+        // free stack
+        freeStackPerut(&dataPengobatan->buffer[i].obatDiminum);
+        // Free aturanMinumObat array
+        if (dataPengobatan->buffer[i].aturanMinumObat != NULL) {
+            free(dataPengobatan->buffer[i].aturanMinumObat);
+            dataPengobatan->buffer[i].aturanMinumObat = NULL;
+        }
+
+        // Free inventory.idObat array
+        if (dataPengobatan->buffer[i].obatDimiliki.idObat != NULL) {
+            free(dataPengobatan->buffer[i].obatDimiliki.idObat);
+            dataPengobatan->buffer[i].obatDimiliki.idObat = NULL;
+        }
+        // free aturanminum
+        // free idPemilik
+    }
+    // Free buffer of pengobatan structs
+    if (dataPengobatan->buffer != NULL) {
+        free(dataPengobatan->buffer);
+        dataPengobatan->buffer = NULL;
+    }
+
+    // Reset counters
+    dataPengobatan->jumlahPemilikObat = 0;
+    dataPengobatan->kapasitas = 0;
+
+
 }

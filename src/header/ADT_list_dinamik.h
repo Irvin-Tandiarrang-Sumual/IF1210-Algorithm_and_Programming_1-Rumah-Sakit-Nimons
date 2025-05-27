@@ -49,6 +49,7 @@ int getElmtListDinamik(ListDinamik l, int idx);
 
 void setElmtListDinamik(ListDinamik* l, int idx, int val);
 
-// Mendapatkan jumlah elemen efektif
 int lengthListDinamik(ListDinamik l);
+
+boolean expandListDinamik(ListDinamik* l);
 #endif 

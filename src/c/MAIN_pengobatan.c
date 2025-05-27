@@ -39,7 +39,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, Hash
 }
 
 
-void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit){
+void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit){
     // ambil ruangan dokter terkait dulu
     mergeSortID(&dataUser, 0, dataUser.nEff - 1, TRUE);
     mergeSortStringPenyakit(&dataPenyakit, 0, dataPenyakit.nEff - 1);
@@ -60,7 +60,7 @@ void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitOb
             int idPenyakit = dataPenyakit.buffer[indeksDataPenyakit].id;
 
             // cari di map dulu
-            int indeksDiMapPenyakitObat = binarySearchPenyakitID(&mapPenyakitObat, 0, mapPenyakitObat.nEff - 1, idPenyakit);
+            ListDinamik* obatSuatuPenyakit = getHashMapPenyakitObat(&mapPenyakitObat, idPenyakit);
 
             // cari data pengobatannya di ListPengobatan
             int indeksPengobatanPasien = cariIndeksPemilikPengobatan(*dataPengobatan, dalamRuangan->buffer[i]);
@@ -68,15 +68,15 @@ void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitOb
             // kalau jumlah obatnya ga lengkap baru ksh lagi
             if (dataPengobatan->buffer[indeksPengobatanPasien].obatDimiliki.jumlahObat + 
                 stackPerutLength(dataPengobatan->buffer[indeksPengobatanPasien].obatDiminum) <
-                mapPenyakitObat.buffer[indeksDiMapPenyakitObat].jumlahObat){
+                obatSuatuPenyakit->nEff){
                 printf("Dokter sedang mengobati pasien\n");
                 printf("Pasien memiliki penyakit %s\n", dataUser.buffer[indeksDataUserPasien].riwayat_penyakit.data);
                 printf("Obat yang harus diberikan: \n");
-                dataPengobatan->buffer[indeksPengobatanPasien].aturanMinumObat = malloc (sizeof(int) * mapPenyakitObat.buffer[indeksDiMapPenyakitObat].jumlahObat);
+                dataPengobatan->buffer[indeksPengobatanPasien].aturanMinumObat = malloc (sizeof(int) * obatSuatuPenyakit->nEff);
                 int nomor = 1;
-                for (int i = 0; i < mapPenyakitObat.buffer[indeksDiMapPenyakitObat].jumlahObat; i++){
-                    int indeksDiDataObat = binarySearchObatByID(&dataObat, 0, dataObat.nEff - 1, mapPenyakitObat.buffer[indeksDiMapPenyakitObat].obatID[i]);
-                    dataPengobatan->buffer[indeksPengobatanPasien].aturanMinumObat[i] = mapPenyakitObat.buffer[indeksDiMapPenyakitObat].obatID[i];
+                for (int i = 0; i < obatSuatuPenyakit->nEff; i++){
+                    int indeksDiDataObat = binarySearchObatByID(&dataObat, 0, dataObat.nEff - 1, obatSuatuPenyakit->buffer[i]);
+                    dataPengobatan->buffer[indeksPengobatanPasien].aturanMinumObat[i] = obatSuatuPenyakit->buffer[i];
                     printf("%i. %s\n", nomor, dataObat.buffer[indeksDiDataObat].nama_obat.data);
                     nomor++;
                 }

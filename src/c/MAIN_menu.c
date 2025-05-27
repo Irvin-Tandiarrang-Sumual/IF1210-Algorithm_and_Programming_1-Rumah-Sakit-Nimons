@@ -23,7 +23,7 @@ void menu_help(int status, char* name){
     tampilkanFootnote();
 }
 
-void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, ListMapPenyakitObat* DataObatPenyakit)
+void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, HashMapPenyakitObat* mapPO)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -133,7 +133,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             menu_help(status, DataUser->buffer[idx].username.data);
         }
         else if (compareInSensitive(command, commandExit) == 0) {
-            exitProgram("src/file/datafile/user.csv", DataUser);
+            exitProgram("src/file/datafile/user.csv", DataUser, hashMapDokQue, DataObat, mapPO, pengobatan, rumahSakit, DataPenyakit);
             break;
         }
         else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
@@ -235,12 +235,11 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandNgobatin) == 0) {
             if (status == 2) { // hanya dokter
-                ngobatin(id, *DataUser, *DataObatPenyakit, *DataObat, pengobatan, hashMapDokQue, *DataPenyakit);
+                ngobatin(id, *DataUser, *mapPO, *DataObat, pengobatan, hashMapDokQue, *DataPenyakit);
             } else {
                 printf("Hanya dokter yang dapat menggunakan fitur NGOBATIN\n");
             }
         }
-        // void ngobatin(int idDokter, ListUser dataUser, ListMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit)
         else if (compareInSensitive(command, commandAkuBolehPulangGaDok) == 0) {
             if (status == 3) { // hanya pasien
                 aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, *pengobatan, hashMapDokQue);

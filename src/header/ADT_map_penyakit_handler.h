@@ -32,18 +32,19 @@
 #include "UTIL_file_handler.h"
 #include "UTIL_validator.h"
 
-void insertObatID(PenyakitObatMap* map, int idObat, int urutanMinum);
+int hashPenyakit(int kapasitas, int penyakitID);
 
-void mergeMapPenyakitByID(ListMapPenyakitObat* dataMapPenyakit, int left, int mid, int right);
-/* Fungsi untuk melakukan merge berdasarkan ID penyakit */
+void createHashMapPenyakitObat(HashMapPenyakitObat* map, int kapasitas);
 
-void mergeSortMapPenyakitByID(ListMapPenyakitObat* dataMapPenyakit, int left, int right);
-/* Fungsi untuk melakukan merge sort berdasarkan ID penyakit*/
+boolean insertHashMapPenyakitObat(HashMapPenyakitObat* map, int penyakitID, ListDinamik obatList);
 
-int binarySearchPenyakitID(ListMapPenyakitObat* maps, int left, int right, int target);
-/* Fungsi untuk mencari map penyakit dengan id tertentu di list maps*/
+ListDinamik* getHashMapPenyakitObat(HashMapPenyakitObat* map, int penyakitID);
 
-boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps);
-/* Expand list obat penyakit jika sudah penuh, mengembalikan true jika berhasil
-dan false jika gagal*/
+void freeHashMapPenyakitObat(HashMapPenyakitObat* map);
+
+void expandHashMapPenyakitObat(HashMapPenyakitObat* map);
+
+boolean addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order);
+
+void printHashMapPenyakitObat(HashMapPenyakitObat* maps);
 #endif

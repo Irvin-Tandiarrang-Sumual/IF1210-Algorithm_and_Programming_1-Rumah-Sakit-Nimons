@@ -2,98 +2,139 @@
 #include <stdlib.h>
 #include "ADT_map_penyakit_handler.h"
 
-void insertObatID(PenyakitObatMap* map, int idObat, int urutanMinum){
-    // Kalo penuh, alokasikan ulang
-    if (map->jumlahObat == map->kapasitasObat){
-        map->kapasitasObat += 4;
-        map->obatID = realloc(map->obatID, map->kapasitasObat * sizeof(int));
-    }
-    map->obatID[urutanMinum - 1] = idObat;
-    map->jumlahObat++;
+int hashPenyakit(int kapasitas, int penyakitID){
+    return (penyakitID % kapasitas);
 }
 
-void mergeMapPenyakitByID(ListMapPenyakitObat* dataMapPenyakit, int left, int mid, int right){
-    // Nentuin size masing-masing sublist
-    int leftSub = mid - left + 1;
-    int rightSub = right - mid;
+void createHashMapPenyakitObat(HashMapPenyakitObat* map, int kapasitas){
+    map->capacity = kapasitas;
+    map->nEff = 0;
+    map->buffer = malloc(sizeof(PenyakitObatMap) * map->capacity);
 
-    // Mindahin dari list utama ke bagian kiri maupun kanan
-    PenyakitObatMap* leftArr = malloc(leftSub * sizeof(PenyakitObatMap));
-    PenyakitObatMap* rightArr = malloc(rightSub * sizeof(PenyakitObatMap));
-
-    for (int i = 0; i < leftSub; i++) {
-        leftArr[i] = dataMapPenyakit->buffer[left + i];
+    if (map->buffer == NULL){
+        map->capacity = 0;
+        return;
     }
 
-    for (int i = 0; i < rightSub; i++) {
-        rightArr[i] = dataMapPenyakit->buffer[mid + 1 + i];
+    for (int i = 0; i < map->capacity; i++){
+        map->buffer[i].isOccupied = FALSE;
+        map->buffer[i].penyakitID = UNEXISTS;
+        createListDinamik(&map->buffer[i].obatID, 0);
+    }
+}
+
+boolean insertHashMapPenyakitObat(HashMapPenyakitObat* map, int penyakitID, ListDinamik obatList){
+    if (map->nEff == map->capacity){
+        expandHashMapPenyakitObat(map);
     }
 
-    // Merge listnya kembali
-    int i = 0;
-    int j = 0;
-    int k = left;
+    int indeks = hashPenyakit(map->capacity, penyakitID);
 
-    // Masukkan balik ke list awal
-    while (i < leftSub && j < rightSub){
-        if (leftArr[i].penyakitID <= rightArr[j].penyakitID){
-            dataMapPenyakit->buffer[k] = leftArr[i];
-            i++;
-        } else {
-            dataMapPenyakit->buffer[k] = rightArr[j];
-            j++;
+    while (map->buffer[indeks].isOccupied && map->buffer[indeks].penyakitID != penyakitID){
+        indeks = (indeks + 1) % map->capacity;
+    }
+
+    if (!map->buffer[indeks].isOccupied){
+        map->nEff++;
+    } else {
+        dealokasiListDinamik(&map->buffer[indeks].obatID);
+    }
+
+    map->buffer[indeks].penyakitID = penyakitID;
+    createListDinamik(&map->buffer[indeks].obatID, obatList.capacity);
+    map->buffer[indeks].obatID.nEff = obatList.nEff;
+    
+    for (int i = 0; i < obatList.nEff; i++){
+        map->buffer[indeks].obatID.buffer[i] = obatList.buffer[i];
+    }
+
+    map->buffer[indeks].isOccupied = TRUE;
+    return TRUE;
+}
+
+
+ListDinamik* getHashMapPenyakitObat(HashMapPenyakitObat* map, int penyakitID){
+    int indeks = hashPenyakit(map->capacity, penyakitID);
+    int start = indeks;
+
+    while (map->buffer[indeks].isOccupied){
+        if (map->buffer[indeks].penyakitID == penyakitID){
+            return &(map->buffer[indeks].obatID);
         }
-        k++;
-    }
 
-    // Masukkan sisanya
-    while (i < leftSub){
-        dataMapPenyakit->buffer[k] = leftArr[i];
-        i++;
-        k++;
-    }
-
-    while (j < rightSub){
-        dataMapPenyakit->buffer[k] = rightArr[j];
-        j++;
-        k++;
-    }
-
-    // Free biar ga memory leak
-    free(leftArr);
-    free(rightArr);
-}
-
-void mergeSortMapPenyakitByID(ListMapPenyakitObat* dataMapPenyakit, int left, int right){
-    // Recursive
-    if (left < right){
-        int mid = (left + right) / 2;
-        mergeSortMapPenyakitByID(dataMapPenyakit, left, mid); // kiri
-        mergeSortMapPenyakitByID(dataMapPenyakit, mid + 1, right); // kanan
-        mergeMapPenyakitByID(dataMapPenyakit, left, mid, right); // gabungkan
-    }
-}
-
-int binarySearchPenyakitID(ListMapPenyakitObat* maps, int left, int right, int target) {
-    while (left <= right) {
-        int mid = (left + right) / 2;
-        if (maps->buffer[mid].penyakitID == target) {
-            return mid; // Found
-        } else if (maps->buffer[mid].penyakitID > target) {
-            right = mid - 1; // Cari di kiri
-        } else {
-            left = mid + 1; // Cari di kanan
+        indeks = (indeks + 1) % map->capacity;
+        if (indeks == start){
+            break;
         }
     }
-    return UNEXISTS; 
+
+    return NULL;
 }
 
-boolean expandObatPenyakitBuffer(ListMapPenyakitObat* maps){
-    maps->capacity *= 2;
-    PenyakitObatMap* temp = realloc(maps->buffer, maps->capacity * sizeof(PenyakitObatMap));
-    if (temp == NULL) {
-        return FALSE; // Failed to expand
+void freeHashMapPenyakitObat(HashMapPenyakitObat* map){
+    for (int i = 0; i < map->capacity; i++){
+        if (map->buffer[i].isOccupied){
+            dealokasiListDinamik(&map->buffer[i].obatID);
+        }
     }
-    maps->buffer = temp;
-    return TRUE; // Success
+
+    free(map->buffer);
+    map->buffer = NULL;
+    map->capacity = 0;
+    map->nEff = 0;
+}
+
+void expandHashMapPenyakitObat(HashMapPenyakitObat* map){
+    int oldCapacity = map->capacity;
+    PenyakitObatMap* oldBuffer = map->buffer;
+
+    int newCapacity = oldCapacity * 2;
+    createHashMapPenyakitObat(map, newCapacity); // reinit with new capacity
+
+    for (int i = 0; i < oldCapacity; i++){
+        if (oldBuffer[i].isOccupied){
+            insertHashMapPenyakitObat(map, oldBuffer[i].penyakitID, oldBuffer[i].obatID);
+            dealokasiListDinamik(&oldBuffer[i].obatID); // prevent memory leak
+        }
+    }
+
+    free(oldBuffer);
+}
+
+boolean addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order){
+    ListDinamik* obatList = getHashMapPenyakitObat(map, penyakitID);
+
+    if (obatList == NULL){
+        ListDinamik newList;
+        createListDinamik(&newList, order);
+        setElmtListDinamik(&newList, order - 1, obatID);
+        insertHashMapPenyakitObat(map, penyakitID, newList);
+        dealokasiListDinamik(&newList);
+    } else {
+        setElmtListDinamik(obatList, order - 1, obatID);
+    }
+
+    return TRUE;
+}
+
+void printHashMapPenyakitObat(HashMapPenyakitObat* maps) {
+    printf("=== Daftar Mapping Penyakit-Obat ===\n");
+    printf("Capacity: %d, nEff: %d\n\n", maps->capacity, maps->nEff);
+
+    for (int i = 0; i < maps->capacity; i++) {
+        if (maps->buffer[i].isOccupied) {
+            printf("Penyakit ID: %d\n", maps->buffer[i].penyakitID);
+            printf("Jumlah Obat: %d\n", maps->buffer[i].obatID.nEff);
+            printf("Daftar Obat ID (Urutan Minum): ");
+
+            for (int j = 0; j < maps->buffer[i].obatID.nEff; j++) {
+                printf("%d", maps->buffer[i].obatID.buffer[j]);
+                if (j < maps->buffer[i].obatID.nEff - 1) {
+                    printf(", ");
+                }
+            }
+            printf("\n\n");
+        }
+    }
+    printf("===================================\n");
 }

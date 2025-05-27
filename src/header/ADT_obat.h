@@ -42,4 +42,6 @@ boolean expandObatBuffer(ListObat* dataObat);
 /* Expand listobat jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
+void freeListObat(ListObat* DataObat);
+
 #endif

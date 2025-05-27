@@ -107,10 +107,15 @@ typedef struct
 typedef struct
 {
     int penyakitID;
-    int* obatID; // tersusun based on urutan minum
-    int jumlahObat;
-    int kapasitasObat;
+    ListDinamik obatID;
+    boolean isOccupied;
 } PenyakitObatMap;
+
+typedef struct {
+    PenyakitObatMap* buffer;
+    int nEff;
+    int capacity;
+} HashMapPenyakitObat;
 
 typedef struct
 {

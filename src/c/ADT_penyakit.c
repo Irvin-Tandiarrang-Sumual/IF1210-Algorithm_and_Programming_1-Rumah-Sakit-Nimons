@@ -165,3 +165,11 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     dataPenyakit->capacity = newCapacity;
     return TRUE; // Success
 }
+
+void freeListPenyakit(ListPenyakit* DataPenyakit){
+    for (int i = 0; i < DataPenyakit->nEff; i++){
+        freeString(&DataPenyakit->buffer[i].nama_penyakit);
+    }
+    free(DataPenyakit->buffer);
+    DataPenyakit->buffer = NULL;
+}

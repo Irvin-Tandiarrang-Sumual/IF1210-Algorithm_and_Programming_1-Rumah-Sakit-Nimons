@@ -32,6 +32,8 @@
 #include "UTIL_file_handler.h"
 #include "UTIL_validator.h"
 
+void createListPengobatan(ListPengobatan* list, int capacity);
+
 boolean expandInventory(inventory* penyimpanan);
 /*Melakukan expand terhadap inventory obat jika sudah penuh*/
 
@@ -57,4 +59,6 @@ void mergeSortPengobatanByID(ListPengobatan* dataPengobatan, int left, int right
 
 int binarySearchPengobatanByID(pengobatan* dataPengobatan, int left, int right, int target);
 /* Fungsi untuk melakukan binarysearch berdasarkan id pemilik, return -1 jika not found*/
+
+void freeListPengobatan(ListPengobatan* dataPengobatan);
 #endif

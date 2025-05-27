@@ -55,17 +55,38 @@ int getElmtListDinamik(ListDinamik l, int idx) {
     return UNEXISTS;
 }
 
-void setElmtListDinamik(ListDinamik* l, int idx, int val) {
-    if (idx >= 0 && idx < l->capacity) {
-        if (l->buffer[idx] == UNEXISTS && val != UNEXISTS) {
-            l->nEff++;
-        } else if (l->buffer[idx] != UNEXISTS && val == UNEXISTS) {
-            l->nEff--;
+void setElmtListDinamik(ListDinamik* l, int idx, int val){
+    if (idx >= l->capacity){
+        while (idx >= l->capacity){
+            expandListDinamik(l);
         }
-        l->buffer[idx] = val;
+    }
+
+    if (idx >= l->nEff){
+        // Fill the gap with UNEXISTS or dummy
+        for (int i = l->nEff; i < idx; i++){
+            l->buffer[i] = UNEXISTS;
+        }
+        l->nEff = idx + 1;
+    }
+
+    l->buffer[idx] = val;
+    if (idx >= l->nEff){
+        l->nEff = idx + 1;
     }
 }
 
 int lengthListDinamik(ListDinamik l) {
     return l.nEff;
+}
+
+boolean expandListDinamik(ListDinamik* l) {
+    int newCapacity = l->capacity * 2;
+    int* temp = realloc(l->buffer, newCapacity * sizeof(int));
+    if (temp == NULL) {
+        return FALSE; // gagal expand
+    }
+    l->buffer = temp;
+    l->capacity = newCapacity;
+    return TRUE; // berhasil
 }

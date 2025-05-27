@@ -14,7 +14,7 @@ int main() {
     ListPenyakit dataPenyakit;
     ListObat dataObat;
     ListPengobatan pengobatan;
-    ListMapPenyakitObat dataObatPenyakit;
+    HashMapPenyakitObat dataObatPenyakit;
     HashMapDokterQueue hashMapDokQue;
     if (
         loadDataUser("src/file/datafile/user.csv", &listuser) 
@@ -24,7 +24,6 @@ int main() {
         && loadFileConfig("src/file/datafile/config.txt", &rumahSakit, &pengobatan, &hashMapDokQue)
     ){
         printf("File berhasil dibuka\n");
-        mergeSortMapPenyakitByID(&dataObatPenyakit, 0, dataObatPenyakit.nEff - 1);
         mergeSortPenyakitByID(&dataPenyakit, 0, dataPenyakit.nEff - 1);
         mergeSortObatByID(&dataObat, 0, dataObat.nEff - 1);
         master_menu(status, &dataPenyakit, &listuser, &rumahSakit, &hashMapDokQue, &dataObat, &pengobatan, &dataObatPenyakit);

@@ -298,18 +298,17 @@ boolean loadObat(const char* filename, ListObat* dataObat){
     return TRUE;
 }
 
-boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps) {
+boolean loadObatPenyakit(const char* filename, HashMapPenyakitObat* maps){
     // False -> gagal untuk load file | True -> berhasil untuk load file
     // Default 50 entri
-    maps->capacity = 1;
-    maps->buffer = malloc(maps->capacity * sizeof(PenyakitObatMap));
-    maps->nEff = 0;
 
     // Buka file
     FILE* file = fopen(filename, "r");
     if (file == NULL) {
         return FALSE;
     }
+
+    createHashMapPenyakitObat(maps, 256);
 
     char buffer[256];
     fgets(buffer, sizeof(buffer), file); // Skip header file
@@ -333,57 +332,10 @@ boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps) {
             token = strTokenize(NULL, ",");
         }
 
-        // Cek penyakitID udh ada di ListMap atau blm
-        int foundIdx = UNEXISTS;
-        int i = 0;
-        while (i < maps->nEff && foundIdx == UNEXISTS){
-            if (maps->buffer[i].penyakitID == tempPenyakitID){
-                foundIdx = i; // ketemu
-            }
-            i++;
-        }
-
-        // kalo blmm ada, bakal perlu buat nambahin lg
-        if (foundIdx == UNEXISTS){
-            // expand kalo kepenuhan
-            if (maps->nEff == maps->capacity){
-                if(!expandObatPenyakitBuffer(maps)){
-                    printf("Data penyakit & obatnya telah penuh\n");
-                    break;
-                }
-            }
-
-            foundIdx = maps->nEff;
-            maps->buffer[foundIdx].penyakitID = tempPenyakitID;
-            maps->buffer[foundIdx].kapasitasObat = 8;
-            maps->buffer[foundIdx].jumlahObat = 0;
-            maps->buffer[foundIdx].obatID = malloc(8 * sizeof(int));
-
-            maps->nEff++;
-        }
-
-        // insert obat ke penyakit yg sesuai + urutannya bakal selalu terjaga
-        insertObatID(&maps->buffer[foundIdx], tempObatID, urutanMinum);
+        addObatToPenyakitDenganUrutan(maps, tempPenyakitID, tempObatID, urutanMinum);
     }
-    // printf("=== Daftar Mapping Penyakit-Obat ===\n");
-    // printf("Capacity: %d, nEff: %d\n", maps->capacity, maps->nEff);
-    
-    // for (int i = 0; i < maps->nEff; i++) {
-    //     printf("\nPenyakit ID: %d\n", maps->buffer[i].penyakitID);
-    //     printf("Jumlah Obat: %d, Kapasitas Obat: %d\n", 
-    //            maps->buffer[i].jumlahObat, maps->buffer[i].kapasitasObat);
-    //     printf("Daftar Obat ID (Urutan Minum): ");
-        
-    //     for (int j = 0; j < maps->buffer[i].jumlahObat; j++) {
-    //         printf("%d", maps->buffer[i].obatID[j]);
-    //         if (j < maps->buffer[i].jumlahObat - 1) {
-    //             printf(", ");
-    //         }
-    //     }
-    //     printf("\n");
-    // }
-    // printf("===================================\n");
     fclose(file);
+    printHashMapPenyakitObat(maps);
     return TRUE;
 }
 
@@ -518,7 +470,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     pengobatan->jumlahPemilikObat = atoi(token);
     pengobatan->kapasitas = pengobatan->jumlahPemilikObat;
     // Alokasi dulu
-    pengobatan->buffer = malloc(pengobatan->jumlahPemilikObat * sizeof(pengobatan->buffer[0]));
+    createListPengobatan(pengobatan, pengobatan->jumlahPemilikObat);
     if (pengobatan->buffer == NULL){
         printf("Gagal mengambil data obat\n");
         return FALSE;

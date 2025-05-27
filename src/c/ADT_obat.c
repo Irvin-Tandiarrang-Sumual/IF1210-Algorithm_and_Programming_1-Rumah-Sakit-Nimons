@@ -83,3 +83,11 @@ boolean expandObatBuffer(ListObat* dataObat){
     dataObat->buffer = temp;
     return TRUE; // Success
 }
+
+void freeListObat(ListObat* DataObat){
+    for (int i = 0; i < DataObat->nEff; i++){
+        freeString(&DataObat->buffer[i].nama_obat);
+    }
+    free(DataObat->buffer);
+    DataObat->buffer = NULL;
+}

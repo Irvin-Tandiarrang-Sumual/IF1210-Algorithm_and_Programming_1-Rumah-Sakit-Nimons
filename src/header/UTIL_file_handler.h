@@ -44,7 +44,7 @@ boolean loadObat(const char* filename, ListObat* dataObat);
 /* Fungsi untuk melakukan load data obat dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 
-boolean loadObatPenyakit(const char* filename, ListMapPenyakitObat* maps);
+boolean loadObatPenyakit(const char* filename, HashMapPenyakitObat* maps);
 /* Fungsi untuk melakukan load data obat penyakit dari file ke suatu List
 TRUE -> Sukses, FALSE -> Gagal */
 

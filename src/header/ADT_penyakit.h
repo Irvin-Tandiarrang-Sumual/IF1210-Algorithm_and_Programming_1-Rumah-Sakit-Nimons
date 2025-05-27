@@ -48,4 +48,6 @@ boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit);
 /* Expand list penyakit jika sudah penuh, mengembalikan true jika berhasil
 dan false jika gagal*/
 
+void freeListPenyakit(ListPenyakit* DataPenyakit);
+
 #endif
