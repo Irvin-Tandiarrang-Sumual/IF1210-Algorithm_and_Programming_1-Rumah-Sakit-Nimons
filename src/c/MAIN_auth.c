@@ -123,6 +123,7 @@ void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
     String usrname;
+    printf("Username: ");
     getString(&usrname);
 
     // Cari dulu ada atau engga

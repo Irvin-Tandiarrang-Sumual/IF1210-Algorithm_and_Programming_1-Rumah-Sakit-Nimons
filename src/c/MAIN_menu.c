@@ -26,7 +26,8 @@ void menu_help(int status, char* name){
 void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, 
     HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, 
     HashMapPenyakitObat* mapPO)
-{
+{   
+    /* Masukan Input */
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
     String command;
@@ -34,6 +35,8 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String command2;
     createString(&command2);
     String commandHelp;
+
+    /* Pembanding Auth */
     createString(&commandHelp);
     setString(&commandHelp, "help");
     String commandExit;
@@ -48,15 +51,21 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandLupaPassword;
     createString(&commandLupaPassword);
     setString(&commandLupaPassword, "lupa_password");
+    String commandRegister;
+    createString(&commandRegister);
+    setString(&commandRegister, "register");
+    
+
+    /* Pembanding Fitur General */
     String commandLihatDenah;
     createString(&commandLihatDenah);
     setString(&commandLihatDenah, "lihat_denah");
     String commandLihatRuangan;
     createString(&commandLihatRuangan);
     setString(&commandLihatRuangan, "lihat_ruangan");
-    String commandRegister;
-    createString(&commandRegister);
-    setString(&commandRegister, "register");
+    
+
+    /* Pembanding Fitur Manager */
     String commandLihatUser;
     createString(&commandLihatUser);
     setString(&commandLihatUser, "lihat_user");
@@ -84,12 +93,17 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandAssignDokter;
     createString(&commandAssignDokter);
     setString(&commandAssignDokter, "assign_dokter");
+
+    /* Pembanding Fitur Dokter */
     String commandDiagnosis;
     createString(&commandDiagnosis);
     setString(&commandDiagnosis, "diagnosis");
     String commandNgobatin;
     createString(&commandNgobatin);
     setString(&commandNgobatin, "ngobatin");
+
+
+    /* Pembanding Fitur Pasien */
     String commandAkuBolehPulangGaDok;
     createString(&commandAkuBolehPulangGaDok);
     setString(&commandAkuBolehPulangGaDok, "pulangdok");
@@ -99,12 +113,17 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     String commandMinumPenawar;
     createString(&commandMinumPenawar);
     setString(&commandMinumPenawar, "minum_penawar");
+    String commandMinumPenawarAlt;
+    createString(&commandMinumPenawarAlt);
+    setString(&commandMinumPenawar, "penawar");
+
     String DaftarCheckUp;
     createString(&DaftarCheckUp);
     setString(&DaftarCheckUp, "daftar_checkup");
     String AntrianSaya;
     createString(&AntrianSaya);
     setString(&AntrianSaya, "antrian");
+    
 
 
 
@@ -276,7 +295,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
                 printf("Hanya pasien yang dapat menggunakan fitur MINUM_OBAT\n");
             }
         }
-        else if (compareInSensitive(command, commandMinumPenawar) == 0) {
+        else if (compareInSensitive(command, commandMinumPenawar) == 0 || compareInSensitive(command, commandMinumPenawarAlt) == 0) {
             if (status == 3) { // hanya pasien
                 minum_penawar(pengobatan, id, DataObat);
             } else {
@@ -295,8 +314,10 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     freeString(&commandLogin);
     freeString(&commandLogout);
     freeString(&commandLupaPassword);
+
     freeString(&commandLihatDenah);
     freeString(&commandLihatRuangan);
+
     freeString(&commandRegister);
     freeString(&commandLihatUser);
     freeString(&commandLihatPasien);
@@ -304,6 +325,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     freeString(&commandCariUser);
     freeString(&commandCariPasien);
     freeString(&commandCariDokter);
+    
     freeString(&commandLihatAntrian);
     freeString(&commandTambahDokter);
     freeString(&commandAssignDokter);
@@ -312,6 +334,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     freeString(&commandAkuBolehPulangGaDok);
     freeString(&commandMinumObat);
     freeString(&commandMinumPenawar);
+    freeString(&commandMinumPenawarAlt);
     freeString(&DaftarCheckUp);
     freeString(&AntrianSaya);
 }

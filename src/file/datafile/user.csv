@@ -1,7 +1,12 @@
 id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,kadar_kolesterol_ldl,trombosit
 1,stewart,pass11,pasien,,36.1,92,77,66,93.7,127,52.4,177,193,328
+<<<<<<< Updated upstream
 2,gro,pass22,pasien,COVID-19,36.6,126,85,67,96.5,175,45.7,156,235,212
 3,kebin,pass33,pasien,,36.4,96,68,94,92.3,162,64.1,158,240,380
+=======
+2,gro,pass22,pasien,(null),36.8,115,75,75,98.0,90,65.0,170,180,250
+3,kebin,pass33,pasien,COVID-19,36.4,96,68,94,92.3,162,64.1,158,240,380
+>>>>>>> Stashed changes
 4,pop,pass44,pasien,Diabetes Mellitus,36.9,110,85,73,98.7,152,62.8,157,184,390
 5,opor,oporkanajala,pasien,,36.2,103,87,65,96.6,102,72.3,184,150,292
 6,nikeb,pnikeb,pasien,,36.4,96,68,94,92.3,162,64.1,158,240,380
@@ -17,3 +22,8 @@ id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tek
 20,popokan,passpopokan,pasien,,36.9,110,85,73,98.7,152,62.8,157,184,390
 88,zeru,pass77,manager,,0.0,0,0,0,0.0,0,0.0,0,0,0
 100,pendatang,pendatangbaru,pasien,,0.0,0,0,0,0.0,0,0.0,0,0,0
+<<<<<<< Updated upstream
+=======
+101,TesterA,ta,pasien,(null),50.0,180,20,100,98.0,250,90.0,190,300,300000
+102,TesterB,tb,pasien,(null),0.0,0,0,0,0.0,0,0.0,0,0,0
+>>>>>>> Stashed changes

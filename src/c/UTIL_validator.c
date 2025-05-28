@@ -73,7 +73,6 @@ int CekDataUserTidakLengkap(user user) {
     if (user.berat_badan == '\0') return 1;
     if (user.tinggi_badan == '\0') return 1;
     if (user.kadar_kolesterol == '\0') return 1;
-    if (user.kadar_kolesterol_ldl == '\0') return 1;
     if (user.trombosit == '\0') return 1;
 
     return 0; // Lengkap semua
