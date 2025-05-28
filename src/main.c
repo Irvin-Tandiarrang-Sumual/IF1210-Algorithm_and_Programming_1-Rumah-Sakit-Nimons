@@ -34,6 +34,7 @@ int main() {
         master_menu(status, &dataPenyakit, &listuser, &rumahSakit, &hashMapDokQue, &dataObat, &pengobatan, &dataObatPenyakit);
 
         // bagian free
+        freeListPenyakit(&dataPenyakit);
         freeListUser(&listuser);
         freeQueueDiRuangan(rumahSakit, &hashMapDokQue);
         freeMatrixIdDokter(rumahSakit.dokterID, rumahSakit.baris);

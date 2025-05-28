@@ -157,35 +157,15 @@ int binarySearchStringPenyakit(penyakit* data, int left, int right, String targe
 
 boolean expandPenyakitBuffer(ListPenyakit* dataPenyakit) {
     int newCapacity = dataPenyakit->capacity * 2;
-    penyakit* newBuffer = malloc(newCapacity * sizeof(penyakit));
-    if (newBuffer == NULL){
-        return FALSE;
+    penyakit* temp = realloc(dataPenyakit->buffer, newCapacity * sizeof(penyakit));
+    if (temp == NULL) {
+        return FALSE; // Failed to expand
     }
-
-    for (int i = 0; i < dataPenyakit->nEff; i++) {
-        newBuffer[i] = dataPenyakit->buffer[i]; 
-    }
-
-    free(dataPenyakit->buffer);
-    dataPenyakit->buffer = newBuffer;
+    dataPenyakit->buffer = temp;
     dataPenyakit->capacity = newCapacity;
-    return TRUE;
+    return TRUE; // Success
 }
 
-void freeListPenyakit(ListPenyakit* DataPenyakit) {
-    for (int i = 0; i < DataPenyakit->nEff; i++) {
-        if (DataPenyakit->buffer[i].nama_penyakit.data != NULL) {
-            free(DataPenyakit->buffer[i].nama_penyakit.data);
-            DataPenyakit->buffer[i].nama_penyakit.data = NULL;
-        }
-    }
-    if (DataPenyakit->buffer != NULL) {
-        free(DataPenyakit->buffer);
-        DataPenyakit->buffer = NULL;
-    }
-    DataPenyakit->capacity = 0;
-    DataPenyakit->nEff = 0;
-}
 void createPenyakit(penyakit* p) {
     createString(&p->nama_penyakit);
 
@@ -210,4 +190,14 @@ void createPenyakit(penyakit* p) {
     p->kadar_kolesterol_max = 0;
     p->trombosit_min = 0;
     p->trombosit_max = 0;
+}
+
+void freeListPenyakit(ListPenyakit* dataPenyakit) {
+    for (int i = 0; i < dataPenyakit->nEff; i++) {
+        freeString(&dataPenyakit->buffer[i].nama_penyakit); 
+    }
+    free(dataPenyakit->buffer);
+    dataPenyakit->buffer = NULL;
+    dataPenyakit->nEff = 0;
+    dataPenyakit->capacity = 0;
 }
