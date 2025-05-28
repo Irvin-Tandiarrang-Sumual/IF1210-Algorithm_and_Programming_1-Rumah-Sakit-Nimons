@@ -59,8 +59,8 @@ void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* data
     }
     
     // Lanjut minum penawar
-    int idObatDikeluarkan;
-    if (!(popObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum, &idObatDikeluarkan))){
+    int idObatDikeluarkan = popObat(&dataPengobatan->buffer[indeksPemilik].obatDiminum);
+    if (idObatDikeluarkan == UNEXISTS){
         printf("Gagal mengeluarkan obat\n");
         return;
     }

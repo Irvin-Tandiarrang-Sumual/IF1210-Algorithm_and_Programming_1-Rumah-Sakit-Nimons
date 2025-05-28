@@ -38,7 +38,7 @@ void createStackPerut(stackPerut* s, int kapasitasAwal);
 void pushObat(stackPerut* s, int idObat);
 // Push obat ke perut
 
-boolean popObat(stackPerut* s, int* idObat);
+int popObat(stackPerut* s);
 // Pop obat dari perut, return -1 jika kosong
 
 boolean stackPerutIsFull(stackPerut s);

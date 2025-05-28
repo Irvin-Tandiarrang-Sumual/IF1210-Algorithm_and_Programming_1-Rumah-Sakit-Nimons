@@ -22,13 +22,13 @@ void pushObat(stackPerut* s, int idObat) {
     s->top++;
     s->idObat[s->top] = idObat;
 }
-boolean popObat(stackPerut* s, int* idObat) {
+int popObat(stackPerut* s) {
     if (stackPerutIsEmpty(*s)) {
-        return FALSE;
+        return UNEXISTS;
     }
-    *idObat = s->idObat[s->top];
+    int idObat = s->idObat[s->top];
     s->top--;
-    return TRUE;
+    return idObat;
 }
 
 boolean stackPerutIsFull(stackPerut s){

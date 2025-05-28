@@ -510,7 +510,8 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             fclose(file);
             return FALSE;
         }
-
+        
+        // buat id pasien
         token = strTokenize(buffer, " \n");
         if (token == NULL) {
             printf("Baris stack perut pasien tidak valid\n");
@@ -518,18 +519,34 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             return FALSE;
         }
 
-        int idPasien = atoi(token);     
+        int idPasien = atoi(token);
+
+        token = strTokenize(NULL, " \n"); // id pertama
+        if (token == NULL) {
+            printf("ID obat di stack perut tidak valid\n");
+            fclose(file);
+            return FALSE;
+        }
+
+        stackPerut temp;
+        createStackPerut(&temp, 1);   
+        while (token != NULL) {
+            int idObat = atoi(token);
+            if (idObat > 0){
+                pushObat(&temp, idObat); // asumsikan selalu berhasil
+            }
+            token = strTokenize(NULL, " \n");
+        }        
+        
+
+        // cek pasien udh ada atau blm
         boolean ditemukan = FALSE;
 
         for (int j = 0; j < pengobatan->jumlahPemilikObat; j++) {
             if (pengobatan->buffer[j].idPemilik == idPasien) {
                 token = strTokenize(NULL, " \n");
-                while (token != NULL) {
-                    int idObat = atoi(token);
-                    if (idObat > 0){
-                        pushObat(&pengobatan->buffer[j].obatDiminum, idObat); // asumsikan selalu berhasil
-                    }
-                    token = strTokenize(NULL, " \n");
+                while (!stackPerutIsEmpty(temp)) {
+                    pushObat(&pengobatan->buffer[j].obatDiminum, popObat(&temp));
                 }
                 ditemukan = TRUE;
                 break;
@@ -540,15 +557,11 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             insertNewPemilikObat(pengobatan, idPasien);
             int indeksDiPengobatan = pengobatan->jumlahPemilikObat - 1; // asumsiin ga bolong"
             token = strTokenize(NULL, " \n");
-            while (token != NULL) {
-                int idObat = atoi(token);
-                if (idObat > 0){
-                    pushObat(&pengobatan->buffer[indeksDiPengobatan].obatDiminum, idObat); // asumsikan selalu berhasil
-                }
-                token = strTokenize(NULL, " \n");
+            while (!stackPerutIsEmpty(temp)) {
+                pushObat(&pengobatan->buffer[indeksDiPengobatan].obatDiminum, popObat(&temp));
             }
-            return FALSE;
         }
+        freeStackPerut(&temp);
     }
     fclose(file);
     return TRUE;
@@ -625,7 +638,7 @@ void saveFileConfig(const char* filename, Denah rumahSakit, HashMapDokterQueue m
     for(int i = 0; i < dataPengobatan.kapasitas; i++){
         if (!stackPerutIsEmpty(dataPengobatan.buffer[i].obatDiminum)){
             fprintf(file, "%i", dataPengobatan.buffer[i].idPemilik);
-            for(int j = 0; j <= dataPengobatan.buffer[i].obatDiminum.top; j++){
+            for(int j = dataPengobatan.buffer[i].obatDiminum.top; j >= 0; j--){
                 fprintf(file, " %i", dataPengobatan.buffer[i].obatDiminum.idObat[j]);
             }
             fprintf(file, "\n");
