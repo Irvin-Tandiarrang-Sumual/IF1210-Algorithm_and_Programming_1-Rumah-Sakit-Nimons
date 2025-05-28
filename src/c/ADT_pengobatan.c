@@ -29,7 +29,7 @@ boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan) {
     for (int i = oldCapacity; i < newCapacity; i++) {
         dataPengobatan->buffer[i].idPemilik = UNEXISTS;
         dataPengobatan->buffer[i].idPenyakit = UNEXISTS;
-        createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 0);
+        createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 1);
         createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
     }
 
@@ -99,12 +99,18 @@ void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, List
     printf("============ DAFTAR OBAT ============\n");
 
     ListDinamik *inventory = &dataPengobatan->buffer[indeksPemilik].inventory;
-    for (int i = 0; i < inventory->nEff; i++) {
+    if (inventory->nEff == 0) {
+        printf("Tidak ada obat dalam inventory.\n");
+        return;
+    }
+    int nomor = 0;
+    for (int i = 0; i < inventory->capacity; i++) {
         int idObat = inventory->buffer[i];
         if (idObat != UNEXISTS) {
             int indeksObat = binarySearchObatByID(dataObat, 0, dataObat->nEff - 1, idObat);
             if (indeksObat != UNEXISTS) {
-                printf("%d. %s\n", i + 1, dataObat->buffer[indeksObat].nama_obat.data);
+                printf("%d. %s\n", nomor + 1, dataObat->buffer[indeksObat].nama_obat.data);
+                nomor++;
             }
         }
     }

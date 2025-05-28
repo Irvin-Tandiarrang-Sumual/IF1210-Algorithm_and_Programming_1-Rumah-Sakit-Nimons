@@ -487,8 +487,11 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             if(spek == 0){ // Isi id pemilik dulu
                 insertNewPemilikObat(pengobatan, atoi(token));
             } else { // Isi id obat yg dimiliki 
-                // Alokasi kalo kepenuhan
-                insertListDinamik(&pengobatan->buffer[pengobatan->jumlahPemilikObat - 1].inventory, atoi(token));
+                int idObatInv = atoi(token);
+                if (idObatInv > 0){
+                    insertListDinamik(&pengobatan->buffer[pengobatan->jumlahPemilikObat - 1].inventory, idObatInv); 
+                    // printf("Parsing obatID: %d\n", atoi(token));   
+                }
             }
             spek++;
             token = strTokenize(NULL, " \n");
@@ -522,7 +525,9 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                 token = strTokenize(NULL, " \n");
                 while (token != NULL) {
                     int idObat = atoi(token);
-                    pushObat(&pengobatan->buffer[j].obatDiminum, idObat); // asumsikan selalu berhasil
+                    if (idObat > 0){
+                        pushObat(&pengobatan->buffer[j].obatDiminum, idObat); // asumsikan selalu berhasil
+                    }
                     token = strTokenize(NULL, " \n");
                 }
                 ditemukan = TRUE;
