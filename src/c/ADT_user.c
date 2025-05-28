@@ -109,11 +109,11 @@ void inputDataMedis(user* pengguna) {
 
     pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ", 40, 240, "bpm");
     pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (\45): ", 10,100, "\45");
-    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 240, 700, "mg/dL");
+    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 50, 500, "mg/dL");
     pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ", 10,10000,"kg");
     pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ", 10, 500,"cm");
     pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ", 30,300,"Mg/dl");
-    pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ", 100000, 600000, "ribu/µL");
+    pengguna->trombosit = inputIntPositif("Trombosit (ribu/µL): ", 100, 600, "ribu/µL");
 }
 
 int userExists(ListUser* DataUser, String username){

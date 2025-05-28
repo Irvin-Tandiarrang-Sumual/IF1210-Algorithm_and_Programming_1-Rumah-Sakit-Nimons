@@ -75,7 +75,7 @@ boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* map
     // cek ada yang salah atau ga
     int urutanMinumBenar = TRUE;
     for (int i = 0; i < lenDiminum; i++){
-        int obatDiminum = milikPasien.obatDiminum.idObat[lenDiminum-  1- i];
+        int obatDiminum = milikPasien.obatDiminum.idObat[i];
         int obatSeharusnya = obatSesuaiAturan->buffer[i];
 
         if (obatDiminum != obatSeharusnya) {
