@@ -443,6 +443,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                     }
                 } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar)){ 
                     if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
+                        // printf("value: %i\n", value);
                         enqueue(&antrean, value);
                     }
                 }  else {
