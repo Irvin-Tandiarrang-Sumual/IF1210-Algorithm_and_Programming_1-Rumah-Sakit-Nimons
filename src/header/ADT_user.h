@@ -41,7 +41,7 @@ yang berukuran lebih besar TRUE -> Sukses, FALSE -> Gagal */
 
 void setUserSehat(user* u);
 
-int randomIDGenerator(ListUser* DataUser);
+int nextIDGenerator(ListUser* DataUser);
 /* Mengembalikan angka random 7 digit sebagai id*/
 
 int cekRole(ListUser* DataUser, int indeks);

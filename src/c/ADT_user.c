@@ -55,17 +55,19 @@ void setUserSehat(user* u)
 }
 
 
-int randomIDGenerator(ListUser* DataUser){
-    // Sort dulu
-    mergeSortID(DataUser, 0, DataUser->nEff - 1,FALSE);
-    /*Menghasilkan ID random yang belum terdaftar*/
-    int min = 1000000;
-    int max = 9999999;
-    int random;
-    do{
-        random = min + rand() % (max - min + 1);
-    } while ((binarySearchID(DataUser->buffer, 0, DataUser->nEff - 1, random) != UNEXISTS));
-    return random;
+int nextIDGenerator(ListUser* DataUser) {
+    if (DataUser->nEff == 0) {
+        return 1; // ID awal jika belum ada user
+    }
+
+    int maxID = DataUser->buffer[0].id;
+    for (int i = 1; i < DataUser->nEff; i++) {
+        if (DataUser->buffer[i].id > maxID) {
+            maxID = DataUser->buffer[i].id;
+        }
+    }
+
+    return maxID + 1;
 }
 
 int cekRole(ListUser* DataUser, int indeks){

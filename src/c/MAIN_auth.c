@@ -75,7 +75,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // Create pengguna
     user pengguna;
     createUser(&pengguna);
-    pengguna.id = DataUser->nEff + 1;
+    pengguna.id = nextIDGenerator(DataUser);
     pengguna.username = usrname;
     pengguna.password = pword;
 

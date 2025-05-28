@@ -49,7 +49,7 @@ void insertListDinamik(ListDinamik* l, int val) {
         if (l->buffer[i] == UNEXISTS) {
             l->buffer[i] = val;
             l->nEff++;
-            break;
+            return;
         }
     }
 }
