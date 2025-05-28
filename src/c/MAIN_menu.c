@@ -23,7 +23,9 @@ void menu_help(int status, char* name){
     tampilkanFootnote();
 }
 
-void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, HashMapPenyakitObat* mapPO)
+void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, 
+    HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, 
+    HashMapPenyakitObat* mapPO)
 {
     char input[MAX_INPUT_MASTER_MENU];
     char *token;
@@ -248,7 +250,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandAkuBolehPulangGaDok) == 0) {
             if (status == 3) { // hanya pasien
-                aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, pengobatan, hashMapDokQue, mapPO);
+                aku_boleh_pulang_ga_dok(*rumahSakit,DataUser, id, pengobatan, hashMapDokQue, mapPO, *DataObat);
             } else {
                 printf("Hanya pasien yang dapat menggunakan fitur PULANGDOK\n");
             }

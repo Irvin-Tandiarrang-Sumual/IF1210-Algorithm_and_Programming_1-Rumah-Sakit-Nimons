@@ -86,7 +86,7 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
 }
 
 void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, ListPengobatan* dataPengobatan, 
-    HashMapDokterQueue* mapDokQue, HashMapPenyakitObat* mapPO){
+    HashMapDokterQueue* mapDokQue, HashMapPenyakitObat* mapPO, ListObat dataObat){
     // cek apakah sdh terima diagnosis atau blm
     int indeksPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff -1, idPasien);
     if (dataUser->buffer[indeksPasien].riwayat_penyakit.data == NULL){
@@ -102,7 +102,7 @@ void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, 
     }
 
     // cek minum obatnya bener atau ga
-    if (!(validateUrutanMinumObat(dataPengobatan->buffer[indeksPemilik], mapPO))){
+    if (!(validateUrutanMinumObat(dataPengobatan->buffer[indeksPemilik], mapPO, dataObat))){
         return;
     }
 

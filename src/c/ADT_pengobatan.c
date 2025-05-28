@@ -58,7 +58,7 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik) {
 }
 
 
-boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO){
+boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO, ListObat dataObat){
     int lenDiminum = stackPerutLength(milikPasien.obatDiminum);
 
     ListDinamik* obatSesuaiAturan = getHashMapPenyakitObat(mapPO, milikPasien.idPenyakit);
@@ -73,16 +73,55 @@ boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* map
     }
 
     // cek ada yang salah atau ga
+    int urutanMinumBenar = TRUE;
     for (int i = 0; i < lenDiminum; i++){
         int obatDiminum = milikPasien.obatDiminum.idObat[lenDiminum-  1- i];
         int obatSeharusnya = obatSesuaiAturan->buffer[i];
 
         if (obatDiminum != obatSeharusnya) {
-            printf("Maaf, tapi kamu masih belum bisa pulang!\n");
-            printf("Terdapat kesalahan urutan saat kamu meminum obat, silahkan meminta penawar pada dokter lain\n");
-            return FALSE;
+            urutanMinumBenar = FALSE;
         }
     }
+/*
+Urutan peminuman obat yang diharapkan:
+Paracetamol -> Oralit -> Paracetamol -> Aspirin
+
+Urutan obat yang kamu minum
+Paracetamol -> Oralit -> Aspirin -> Paracetamol
+
+*/
+
+    if (urutanMinumBenar == FALSE){
+        printf("Maaf, tapi kamu masih belum bisa pulang!\n");
+        printf("Terdapat kesalahan urutan saat kamu meminum obat\n");
+        // print yg bener
+        int nomorBenar = 1;
+        printf("Urutan minum obat yang benar:\n");
+        for (int i = 0; i < obatSesuaiAturan->capacity; i++){
+            int idObat = obatSesuaiAturan->buffer[i];
+            if (idObat != UNEXISTS){
+                int indeksDObat = binarySearchObatByID(&dataObat, 0, dataObat.nEff - 1, idObat);
+                printf("    %i. %s\n", nomorBenar, dataObat.buffer[indeksDObat].nama_obat.data);
+                nomorBenar++;
+            }
+        }
+
+        // print si pasien minumnya gmn
+        int nomorDiPasien = 1;
+        printf("Urutan obat yang kamu minum:\n");
+        for (int i = 0; i < lenDiminum; i++){
+            int idObat = milikPasien.obatDiminum.idObat[i];
+            if (idObat != UNEXISTS){
+                int indeksDObat = binarySearchObatByID(&dataObat, 0, dataObat.nEff - 1, idObat);
+                printf("    %i. %s\n", nomorDiPasien, dataObat.buffer[indeksDObat].nama_obat.data);
+                nomorDiPasien++;
+            }
+        }
+        printf("Silahkan meminta penawar pada dokter lain\n");
+        return FALSE;
+    }
+
+
     return TRUE;
 }
 

@@ -40,5 +40,6 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
     ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit);
 
 void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, ListPengobatan* dataPengobatan, 
-    HashMapDokterQueue* mapDokQue, HashMapPenyakitObat* mapPO);
+    HashMapDokterQueue* mapDokQue, HashMapPenyakitObat* mapPO, ListObat dataObat);
+
 #endif

@@ -38,7 +38,7 @@ boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan);
 
 void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
 
-boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO);
+boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO, ListObat dataObat);
 
 int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik);
 
