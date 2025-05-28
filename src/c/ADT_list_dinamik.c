@@ -3,13 +3,18 @@
 #include <stdlib.h>
 
 void createListDinamik(ListDinamik* l, int capacity) {
-    l->buffer = malloc(capacity * sizeof(int));
+    if (capacity > 0) {
+        l->buffer = malloc(capacity * sizeof(int));
+        for (int i = 0; i < capacity; i++) {
+            l->buffer[i] = UNEXISTS;
+        }
+    } else {
+        l->buffer = NULL;
+    }
     l->capacity = capacity;
     l->nEff = 0;
-    for (int i = 0; i < capacity; i++) {
-        l->buffer[i] = UNEXISTS;
-    }
 }
+
 
 void dealokasiListDinamik(ListDinamik* l) {
     if (l == NULL){
@@ -127,6 +132,9 @@ int deleteElmtListDinamik(ListDinamik* l, int idx) {
 
 void copyListDinamik(ListDinamik lIn, ListDinamik* lOut) {
     // Alokasi buffer untuk lOut
+    if (lOut->buffer != NULL) {
+        free(lOut->buffer);
+    }
     lOut->capacity = lIn.capacity;
     lOut->nEff = lIn.nEff;
     lOut->buffer = malloc(lIn.capacity * sizeof(int));

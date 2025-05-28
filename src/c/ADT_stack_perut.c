@@ -3,8 +3,12 @@
 #include "ADT_stack_perut.h"
 
 void createStackPerut(stackPerut* s, int kapasitasAwal) {
+    if (kapasitasAwal > 0) {
+        s->idObat = malloc(sizeof(int) * kapasitasAwal);
+    } else {
+        s->idObat = NULL;
+    }
     s->kapasitas = kapasitasAwal;
-    s->idObat = malloc(sizeof(int) * s->kapasitas);
     s->top = UNEXISTS;
 }
 
