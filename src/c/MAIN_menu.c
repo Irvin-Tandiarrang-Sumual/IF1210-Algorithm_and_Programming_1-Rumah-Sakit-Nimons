@@ -139,7 +139,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             }
         }
         else if (compareInSensitive(command, commandExit) == 0) {
-            exitProgram("src/file/datafile/user.csv", DataUser);
+            exitProgram("src/file/datafile/user.csv", DataUser, "src/file/datafile/config.txt", *rumahSakit, *hashMapDokQue, *pengobatan);
             break;
         }
         else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {

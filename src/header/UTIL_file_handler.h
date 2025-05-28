@@ -54,4 +54,6 @@ TRUE -> Sukses, FALSE -> Gagal */
 
 void saveFileUser(const char* filename, ListUser *DataUser);
 /* Melakukan penyimpanan data user terbaru ke csv file*/
+
+void saveFileConfig(const char* filename, Denah rumahSakit, HashMapDokterQueue mapDokQue, ListPengobatan dataPengobatan);
 #endif

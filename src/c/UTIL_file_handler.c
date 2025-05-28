@@ -518,7 +518,7 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             return FALSE;
         }
 
-        int idPasien = atoi(token);
+        int idPasien = atoi(token);     
         boolean ditemukan = FALSE;
 
         for (int j = 0; j < pengobatan->jumlahPemilikObat; j++) {
@@ -536,12 +536,101 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             }
         }
 
-        if (!ditemukan) {
-            printf("ID pasien %d tidak ditemukan di data pengobatan.\n", idPasien);
-            fclose(file);
+        if (!ditemukan) { // tambahin baru
+            insertNewPemilikObat(pengobatan, idPasien);
+            int indeksDiPengobatan = pengobatan->jumlahPemilikObat - 1; // asumsiin ga bolong"
+            token = strTokenize(NULL, " \n");
+            while (token != NULL) {
+                int idObat = atoi(token);
+                if (idObat > 0){
+                    pushObat(&pengobatan->buffer[indeksDiPengobatan].obatDiminum, idObat); // asumsikan selalu berhasil
+                }
+                token = strTokenize(NULL, " \n");
+            }
             return FALSE;
         }
     }
     fclose(file);
     return TRUE;
 }
+
+void saveFileConfig(const char* filename, Denah rumahSakit, HashMapDokterQueue mapDokQue, ListPengobatan dataPengobatan){
+    FILE* file = fopen(filename, "w");
+    if (file == NULL){
+        printf("Tidak dapat melakukan save file config\n");
+        fclose(file);
+        return;
+    }
+    // masukkan ukuran denah
+    fprintf(file, "%i %i\n",rumahSakit.baris, rumahSakit.kolom);
+
+    // masukkan maksimum pasien dlm maupun luar
+    fprintf(file, "%i %i\n", rumahSakit.kapasitasDalam, rumahSakit.kapasitasLuar);
+
+    // ruangan dokter sm pasiennya masing"
+    for (int i = 0; i < rumahSakit.baris; i++){
+        for (int j = 0; j < rumahSakit.kolom; j++){
+            int idDokter  = rumahSakit.dokterID[i][j];
+            if (idDokter == UNEXISTS) {
+                fprintf(file, "%i", 0);
+            } else {
+                fprintf(file, "%i", idDokter);
+                queuePasien* antrean = getHashMapDokterKeQueue(&mapDokQue, idDokter);
+                if (antrean != NULL && antrean->addrHead != NULL){
+                    queueAddress current = antrean->addrHead;
+                    while (current != NULL)
+                    {
+                        fprintf(file, " %i", current->id);
+                        current = current->next;
+                    }
+                } else { // kalo ga ada antrean di ruangan dokter
+                    fprintf(file, " 0");
+                }
+            }
+            fprintf(file, "\n");
+        }
+    }
+    // bagian load obat
+    // hitung dl brp yg punya
+    int jumlahPemilikInventori = 0;
+    for (int i = 0; i < dataPengobatan.kapasitas; i++) {
+        if (dataPengobatan.buffer[i].inventory.nEff > 0) {
+            jumlahPemilikInventori++;
+        }
+    }
+    fprintf(file, "%i\n", jumlahPemilikInventori);
+
+    // masukkan yg punya inventori sm obat"nya
+    for (int i = 0; i < dataPengobatan.kapasitas; i++){
+        if (dataPengobatan.buffer[i].inventory.nEff > 0){
+            fprintf(file, "%i", dataPengobatan.buffer[i].idPemilik);
+            for (int j = 0; j < dataPengobatan.buffer[i].inventory.capacity; j++){
+                if (dataPengobatan.buffer[i].inventory.buffer[j] != UNEXISTS){
+                    fprintf(file, " %i", dataPengobatan.buffer[i].inventory.buffer[j]);
+                }
+            }
+            fprintf(file, "\n");
+        }
+    }
+
+    // hitung yg punya stack
+    int jumlahSudahMinum = 0;
+    for (int i = 0; i < dataPengobatan.kapasitas; i++){
+        if (!stackPerutIsEmpty(dataPengobatan.buffer[i].obatDiminum)){
+            jumlahSudahMinum++;
+        }
+    }
+    fprintf(file, "%i\n", jumlahSudahMinum);
+    // tulis isi id yg punya stack sm isinya
+    for(int i = 0; i < dataPengobatan.kapasitas; i++){
+        if (!stackPerutIsEmpty(dataPengobatan.buffer[i].obatDiminum)){
+            fprintf(file, "%i", dataPengobatan.buffer[i].idPemilik);
+            for(int j = 0; j <= dataPengobatan.buffer[i].obatDiminum.top; j++){
+                fprintf(file, " %i", dataPengobatan.buffer[i].obatDiminum.idObat[j]);
+            }
+            fprintf(file, "\n");
+        }
+    }
+    fclose(file);
+}
+
