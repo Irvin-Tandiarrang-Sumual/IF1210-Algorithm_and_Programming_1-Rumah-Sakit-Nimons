@@ -73,9 +73,7 @@ ListDinamik* getHashMapPenyakitObat(HashMapPenyakitObat* map, int penyakitID){
 
 void freeHashMapPenyakitObat(HashMapPenyakitObat* map){
     for (int i = 0; i < map->capacity; i++){
-        if (map->buffer[i].isOccupied){
-            dealokasiListDinamik(&map->buffer[i].obatID);
-        }
+        dealokasiListDinamik(&map->buffer[i].obatID);
     }
 
     free(map->buffer);

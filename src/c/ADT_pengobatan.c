@@ -121,11 +121,8 @@ void freeListPengobatan(ListPengobatan* dataPengobatan) {
     }
 
     for (int i = 0; i < dataPengobatan->kapasitas; i++) {
-        if (dataPengobatan->buffer[i].idPemilik != UNEXISTS) {
-            // Free stack perut dan inventory hanya untuk pemilik aktif
-            freeStackPerut(&dataPengobatan->buffer[i].obatDiminum);
-            dealokasiListDinamik(&dataPengobatan->buffer[i].inventory);
-        }
+        freeStackPerut(&dataPengobatan->buffer[i].obatDiminum);
+        dealokasiListDinamik(&dataPengobatan->buffer[i].inventory);
     }
 
     // Free buffer utama
