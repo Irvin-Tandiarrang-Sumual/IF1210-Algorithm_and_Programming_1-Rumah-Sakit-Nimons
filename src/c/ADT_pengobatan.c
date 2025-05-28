@@ -51,10 +51,6 @@ void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik) {
         if (dataPengobatan->buffer[i].idPemilik == UNEXISTS) {
             dataPengobatan->buffer[i].idPemilik = idPemilik;
             dataPengobatan->buffer[i].idPenyakit = UNEXISTS;
-
-            createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 1);
-            createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
-
             dataPengobatan->jumlahPemilikObat++;
             return;
         }
@@ -138,6 +134,10 @@ void deletePemilikObat(ListPengobatan* dataPengobatan, int idPemilik) {
             // Bebaskan resource terkait
             freeStackPerut(&dataPengobatan->buffer[i].obatDiminum);
             dealokasiListDinamik(&dataPengobatan->buffer[i].inventory);
+
+            // Re-inisialisasi supaya slot bisa dipakai lagi tanpa pointer error
+            createStackPerut(&dataPengobatan->buffer[i].obatDiminum, 1);
+            createListDinamik(&dataPengobatan->buffer[i].inventory, 1);
 
             // Tandai kosong
             dataPengobatan->buffer[i].idPemilik = UNEXISTS;
