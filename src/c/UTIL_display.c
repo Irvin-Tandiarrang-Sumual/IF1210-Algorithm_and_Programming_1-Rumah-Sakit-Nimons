@@ -13,12 +13,13 @@ void tampilkanHelpManager(char* name){
     printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi yasudahlah kamu pasti sedang kebingungan. Berikut adalah hal-hal yang dapat kamu lakukan sekarang:\n", name);
     printf("    1. LOGOUT: Keluar dari akun yang sedang digunakan\n");
     printf("    2. TAMBAH_DOKTER: Mendaftarkan dokter baru ke sistem\n");
-    printf("    3. LIHAT_DENAH: Menampilkan denah rumah sakit\n");
-    printf("    4. LIHAT_RUANGAN: Menampilkan ruangan pada lokasi tertentu \n");
-    printf("    5. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
-    printf("    6. CARI_USER: Mencari user di suatu ruangan\n");
-    printf("    7. LIHAT_SEMUA_ANTRIAN: Menampilkan semua antrian dan ruangan pada rumah sakit\n");
-    printf("    8. EXIT: Keluar dari Program\n");
+    printf("    3. ASSIGN_DOKTER: Menugaskan dokter ke suatu ruangan\n");
+    printf("    4. LIHAT_DENAH: Menampilkan denah rumah sakit\n");
+    printf("    5. LIHAT_RUANGAN: Menampilkan ruangan pada lokasi tertentu \n");
+    printf("    6. LIHAT_USER: Melihat lokasi user lain di ruangan\n");
+    printf("    7. CARI_USER: Mencari user di suatu ruangan\n");
+    printf("    8. LIHAT_SEMUA_ANTRIAN: Menampilkan semua antrian dan ruangan pada rumah sakit\n");
+    printf("    9. EXIT: Keluar dari Program\n");
 }
 
 void tampilkanHelpDokter(char* name){
