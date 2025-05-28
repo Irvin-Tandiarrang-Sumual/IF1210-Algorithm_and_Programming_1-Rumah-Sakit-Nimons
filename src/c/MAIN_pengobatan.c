@@ -108,7 +108,7 @@ void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, 
 
     // minumnya bener artinya bs pulang
     printf("Selamat kamu sudah sembuh!! sehat-sehat ya\n");
-    setUserSehat(&dataUser->buffer[indeksPasien],dataUser->buffer[indeksPasien]);
+    setUserSehat(&dataUser->buffer[indeksPasien]);
 
     // mesti keluarin dari dataPengobatan
     deletePemilikObat(dataPengobatan, idPasien);

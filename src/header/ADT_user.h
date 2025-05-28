@@ -39,7 +39,7 @@ boolean expandUserBuffer(ListUser* dataUser);
 /* Fungsi untuk melakukan pemindahan ListUser ke suatu List 
 yang berukuran lebih besar TRUE -> Sukses, FALSE -> Gagal */
 
-void setUserSehat(user* u, user current);
+void setUserSehat(user* u);
 
 int randomIDGenerator(ListUser* DataUser);
 /* Mengembalikan angka random 7 digit sebagai id*/

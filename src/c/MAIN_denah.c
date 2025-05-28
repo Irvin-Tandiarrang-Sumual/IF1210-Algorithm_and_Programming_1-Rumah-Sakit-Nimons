@@ -106,6 +106,7 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
 
     if (barisIdx < 0 || barisIdx >= rumahSakit->baris || kolomIdx < 0 || kolomIdx >= rumahSakit->kolom) {
         printf("Ruangan %s tidak valid!\n", ruang);
+        freeString(&usrname);
         return;
     }
 
@@ -119,6 +120,7 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
     }
 
     if (idDokterInput == UNEXISTS){
+        freeString(&usrname);
         printf("Tidak ada dokter yang bernama %s\n", usrname.data);
         return;
     }
@@ -147,6 +149,7 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
 
         createQueue(&antrean);
         if (!(insertHashMapDokterKeQueue(mapDokQue, idDokterInput, antrean))){
+            freeString(&usrname);
             printf("Gagal alokasi dokter");
             return;
         }
@@ -171,4 +174,5 @@ void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* map
         printf("Ruangan %s juga sudah ditempati oleh dokter %s!\n",
             ruang, DataUser->buffer[idDokterPendahulu].username.data);
     }
+    freeString(&usrname);
 }

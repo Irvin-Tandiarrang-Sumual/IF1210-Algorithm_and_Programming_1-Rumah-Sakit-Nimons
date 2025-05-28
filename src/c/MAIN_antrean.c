@@ -33,6 +33,9 @@ void daftar_check_up(int idPasien, ListUser *dataUser, Denah rumahSakit, HashMap
                     // artinya udh ada di antrean
                     printf("Anda sudah terdaftar dalam antrean check-up\n");
                     printf("Silahkan selesaikan check-up yang sudah terdaftar terlebih dahulu\n");
+                        // free memori
+                    free(kodeRuanganAvailable);
+                    free(iDDokterAvailable);
                     return;
                 }
             }
@@ -67,6 +70,12 @@ void daftar_check_up(int idPasien, ListUser *dataUser, Denah rumahSakit, HashMap
     if (nomor == 1) {
         printf("Maaf ternyata tidak ada antrean yang tidak penuh.\n");
         printf("Silahkan menunggu\n");
+        // free memori
+        for (int i = 0; i < nomor - 1; i++) {
+            free(kodeRuanganAvailable[i]);
+        }
+        free(kodeRuanganAvailable);
+        free(iDDokterAvailable);
         return;
     }
     else if (nomor == 2) {

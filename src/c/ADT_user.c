@@ -36,34 +36,24 @@ boolean expandUserBuffer(ListUser* dataUser){
     return TRUE; // Success
 }
 
-void setUserSehat(user* u, user current)
+void setUserSehat(user* u)
 {
-    user userSehat =
-    {
-        .id = 0,
-        .username = {0, NULL},
-        .password = {0, NULL},
-        .role = {0, NULL},
-        .riwayat_penyakit = {0, NULL},
-        .suhu_tubuh = 36.8f,
-        .tekanan_darah_sistolik = 115,
-        .tekanan_darah_diastolik = 75,
-        .detak_jantung = 75,
-        .saturasi_oksigen = 98.0f,
-        .kadar_gula_darah = 90,
-        .berat_badan = 65.0f,
-        .tinggi_badan = 170,
-        .kadar_kolesterol = 180,
-        .trombosit = 250
-    };
+    // Reset riwayat penyakit
+    freeString(&u->riwayat_penyakit);
 
-    userSehat.id = current.id;
-    setString(&userSehat.username, current.username.data);
-    setString(&userSehat.password, current.password.data);
-    setString(&userSehat.role, current.role.data);
-
-    *u = userSehat;
+    // Reset kondisi medis ke sehat
+    u->suhu_tubuh = 36.8f;
+    u->tekanan_darah_sistolik = 115;
+    u->tekanan_darah_diastolik = 75;
+    u->detak_jantung = 75;
+    u->saturasi_oksigen = 98.0f;
+    u->kadar_gula_darah = 90;
+    u->berat_badan = 65.0f;
+    u->tinggi_badan = 170;
+    u->kadar_kolesterol = 180;
+    u->trombosit = 250;
 }
+
 
 int randomIDGenerator(ListUser* DataUser){
     // Sort dulu
