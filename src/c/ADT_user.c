@@ -42,16 +42,6 @@ void setUserSehat(user* u)
     freeString(&u->riwayat_penyakit);
 
     // Reset kondisi medis ke sehat
-    u->suhu_tubuh = 36.8f;
-    u->tekanan_darah_sistolik = 115;
-    u->tekanan_darah_diastolik = 75;
-    u->detak_jantung = 75;
-    u->saturasi_oksigen = 98.0f;
-    u->kadar_gula_darah = 90;
-    u->berat_badan = 65.0f;
-    u->tinggi_badan = 170;
-    u->kadar_kolesterol = 180;
-    u->trombosit = 250;
     u->suhu_tubuh = 0;
     u->tekanan_darah_sistolik = 0;
     u->tekanan_darah_diastolik = 0;

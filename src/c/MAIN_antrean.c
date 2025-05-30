@@ -29,7 +29,6 @@ void daftar_check_up(int idPasien, ListUser *dataUser, Denah rumahSakit, HashMap
                 queuePasien *antrean = getHashMapDokterKeQueue(mapDokQue, rumahSakit.dokterID[i][j]);
                 // cari ada di suatu antrean atau ga
                 int terdaftar = urutanDiLuarRuangan(*antrean, idPasien);
-                if (terdaftar != UNEXISTS || CekDataUserTidakLengkap(dataUser->buffer[idPasien]) == 0) {
                 if (terdaftar != UNEXISTS ) {
                     // artinya udh ada di antrean
                     printf("Anda sudah terdaftar dalam antrean check-up\n");
