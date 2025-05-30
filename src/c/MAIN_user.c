@@ -8,8 +8,10 @@ void lihat_user_berdasarkan_role(ListUser DataUser, char* role){
     int choice, order;
     tampilkanPilihanSortir();
     scanf("%i", &choice);
+    printf("\033[0m");
     tampilkanUrutanSortir();
     scanf("%i", &order);
+    printf("\033[0m");
 
     sortBasedOn(&DataUser, choice, order, role);
 
@@ -33,8 +35,9 @@ void cari_user(ListUser DataUser, char* role){
 
     if (choice == 1){ // Berdasarkan ID
         int id;
-        printf("\n>>> Masukkan nomor ID %s: ", role);
+        printf("\n>>> Masukkan nomor ID %s: \033[5;33m", role);
         scanf("%i", &id);
+        printf("\033[5;33m");
         // Bisa langsung binarysearch karena DataUser input sudah terurut based on ID secara menaik
         int idx = binarySearchID(DataUser.buffer, 0, DataUser.nEff - 1, id); 
         if (idx != UNEXISTS && strcmp(DataUser.buffer[idx].role.data, "manager") != 0){ // Selain manager
@@ -53,8 +56,9 @@ void cari_user(ListUser DataUser, char* role){
         }
     } else if (choice == 2) { // Berdasarkan username
         String nama;
-        printf("\n>>> Masukkan nama %s: ", role);
+        printf("\n>>> Masukkan nama %s: \033[5;33m", role);
         getString(&nama);
+        printf("\033[0m");
         int idx = userExists(&DataUser, nama);
         if (idx != UNEXISTS && strcmp(DataUser.buffer[idx].role.data, "manager") != 0) { // Selain manager
             printf("\nMenampilkan %s dengan nama %s...\n", role, nama.data);
@@ -75,14 +79,17 @@ void cari_user(ListUser DataUser, char* role){
     } else { // choice == 3 (khusus untuk pasien)
         // Minta input
         String penyakit;
-        printf("\n>>> Masukkan nama penyakit: ");
+        printf("\n>>> Masukkan nama penyakit: \033[5;33m");
         getString(&penyakit);
+        printf("\033[0m");
         tampilkanPilihanSortir();
         int sortChoice;
         scanf("%i", &sortChoice);
+        printf("\033[0m");
         tampilkanUrutanSortir();
         int order;
         scanf("%i", &order);
+        printf("\033[0m");
 
         // Cek dulu ada atau engga
         int idx = riwayatPenyakitExists(&DataUser, penyakit);

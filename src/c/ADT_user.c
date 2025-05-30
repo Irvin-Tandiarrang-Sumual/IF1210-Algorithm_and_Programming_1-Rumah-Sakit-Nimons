@@ -52,6 +52,16 @@ void setUserSehat(user* u)
     u->tinggi_badan = 170;
     u->kadar_kolesterol = 180;
     u->trombosit = 250;
+    u->suhu_tubuh = 0;
+    u->tekanan_darah_sistolik = 0;
+    u->tekanan_darah_diastolik = 0;
+    u->detak_jantung = 0;
+    u->saturasi_oksigen = 0;
+    u->kadar_gula_darah = 0;
+    u->berat_badan = 0;
+    u->tinggi_badan = 0;
+    u->kadar_kolesterol = 0;
+    u->trombosit = 0;
 }
 
 
@@ -110,6 +120,7 @@ void inputDataMedis(user* pengguna) {
     pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ", 40, 240, "bpm");
     pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (\45): ", 10,100, "\45");
     pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 50, 500, "mg/dL");
+    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 10, 700, "mg/dL");
     pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ", 10,10000,"kg");
     pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ", 10, 500,"cm");
     pengguna->kadar_kolesterol = inputIntPositif("Kadar Kolesterol (mg/dL): ", 30,300,"Mg/dl");

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "MAIN_menu.h"
+#include "ASCII_image.h"
 
 void menu_help(int status, char* name){
     printf("=========== HELP ===========\n");
@@ -125,23 +126,18 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     setString(&AntrianSaya, "antrian");
     
 
-
-
+    artSelamatDatang();
+    printf("\nSelamat datang di rumah sakit para nimons, kamu bisa mencoba untuk login terlebih dahulu:\n");
     int id = UNEXISTS;
-    printf("=======================================================\n");
-    printf("|\\ ._ _  _ ._  _     _   |\\/| _ _o _ _ |  |~) _ |_|\n");
-    printf("| \\| | |(_)| |(_)\\//(_|  |  |}_(_|(_(_||  |_)(_| _|\n");
-    printf("=======================================================\n");
-    printf("\n");
-    printf("Selamat datang di rumah sakit para nimons, kamu bisa mencoba untuk login terlebih dahulu:\n");
+    
     while (1) {
-
         printf(">>> ");
+        printf("\033[5;33m");
         do {
             fgets(input, sizeof(input), stdin);
             input[strcspn(input, "\r\n")] = '\0'; // menghilangkan newline
         } while (input[0] == '\0');
-
+        printf("\033[0m");
         token = strTokenize(input, " ");
         setString(&command, token);
         token = strTokenize(NULL, " ");
@@ -159,6 +155,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
         }
         else if (compareInSensitive(command, commandExit) == 0) {
             exitProgram("src/file/datafile/user.csv", DataUser, "src/file/datafile/config.txt", *rumahSakit, *hashMapDokQue, *pengobatan);
+            artSelamatTinggal();
             break;
         }
         else if (compareInSensitive(command, commandLogin) == 0 && status == 0) {
@@ -325,7 +322,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     freeString(&commandCariUser);
     freeString(&commandCariPasien);
     freeString(&commandCariDokter);
-    
+
     freeString(&commandLihatAntrian);
     freeString(&commandTambahDokter);
     freeString(&commandAssignDokter);

@@ -67,6 +67,13 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
     int indeksDataPengobatan = cariIndeksPemilikPengobatan(*dataPengobatan, currentID);
     ListDinamik* obatSuatuPenyakit = getHashMapPenyakitObat(&mapPenyakitObat, dataPengobatan->buffer[indeksDataPengobatan].idPenyakit);
 
+    if (!stackPerutIsEmpty(dataPengobatan->buffer[indeksDataPengobatan].obatDiminum))
+    {
+        printf("Pasien telah didiagnosis tolong cek pasien sudah meminum obat dengan benar!\n");
+        return;
+    }
+    
+
     if (obatSuatuPenyakit == NULL){
         printf("Tidak ditemukan obat untuk penyakit tersebut.\n");
         return;

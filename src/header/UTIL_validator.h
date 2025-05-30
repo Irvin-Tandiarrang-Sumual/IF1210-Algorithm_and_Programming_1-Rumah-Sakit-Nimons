@@ -44,5 +44,4 @@ float inputFloatPositif(const char* perintah, float BatasInputMin, float BatasIn
 
 int inputIntPositif(const char* perintah, int BatasInputMin, int BatasInputMax, char *satuan);
 
-int CekDataUserTidakLengkap(user user);
 #endif

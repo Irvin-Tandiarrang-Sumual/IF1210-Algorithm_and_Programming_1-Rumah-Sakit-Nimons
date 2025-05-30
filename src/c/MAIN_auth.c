@@ -8,9 +8,14 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
     // Minta input username dan password
     String usrname, pword;
     printf("Username: ");
+    printf("\033[5;33m");
     getString(&usrname);
+    printf("\033[0m");
     printf("Password: ");
+    printf("\033[8;33m");
     getString(&pword);
+    printf("\033[0m");
+    
 
     // Cek apakah user sudah ada atau belum
     int idx = userExists(DataUser, usrname);
@@ -25,12 +30,12 @@ void login (ListUser* DataUser, int* state, int* idPengakses)
         // Cek passwordnya
         if (strcmp(DataUser->buffer[idx].password.data, pword.data) == 0){
             // Password valid
-            printf("%s Berhasil login.\n", usrname.data);
+            printf("\033[32m%s Berhasil login.\033[37m\n", usrname.data);
             *idPengakses = DataUser->buffer[idx].id;
             *state = cekRole(DataUser, idx);
         } else {
             // Password ga valid
-            printf("Password salah! Silahkan login ulang.\n");
+            printf("\033[31mpassword salah!\033[37m Silahkan login ulang.\n");
         }
     }
     freeString(&usrname);
@@ -41,14 +46,15 @@ void registrasi(ListUser* DataUser, boolean pasien){
     // TRUE -> pasien, FALSE -> DOKTER
     // Minta input username & password
     String usrname, pword;
-    printf("Username: ");
+    printf("Username: \033[5;33m");
     getString(&usrname);
-    printf("Password: ");
+    printf("\033[0m");
+    printf("Password: \033[5;33m");
     getString(&pword);
-
+    printf("\033[0m");
     // Cekk syntax penulisan nama
     if (!(validateUsernameSyntax(usrname))){
-        printf("Registrasi gagal! Syntax username tidak valid.\n");
+        printf("\033[31mRegistrasi gagal!\033[37m Syntax username tidak valid.\n");
         freeString(&usrname);
         freeString(&pword);
         return;
@@ -56,7 +62,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
 
     // Cek syntax penulisan password
     if (!(validatePasswordSyntax(pword))){
-        printf("Registrasi gagal! Syntax password tidak valid.\n");
+        printf("\033[31mRegistrasi gagal!\033[37m Syntax password tidak valid.\n");
         freeString(&usrname);
         freeString(&pword);
         return;
@@ -66,9 +72,9 @@ void registrasi(ListUser* DataUser, boolean pasien){
     int idx = userExists(DataUser, usrname);
     if (idx != UNEXISTS){
         if (pasien == TRUE){
-            printf("Registrasi gagal! Pasien dengan usernama yang sama, %s ,sudah terdaftar.\n", usrname.data);
+            printf("\033[31mRegistrasi gagal!\033[37m Pasien dengan username yang sama, %s ,sudah terdaftar.\n", usrname.data);
         } else {
-            printf("Sudah ada Dokter bernama %s!\n", usrname.data);
+            printf("Sudah ada Dokter bernama \033[36m%s\033[37m!\n", usrname.data);
         }
         return;
     }
@@ -100,9 +106,9 @@ void registrasi(ListUser* DataUser, boolean pasien){
     mergeSortID(DataUser, 0, DataUser->nEff - 1, TRUE);
 
     if (pasien == TRUE){
-        printf("Pasien %s berhasil ditambahkan!\n", pengguna.username.data);
+        printf("Pasien \033[34m%s\033[37m berhasil ditambahkan!\n", pengguna.username.data);
     } else {
-        printf("Dokter %s berhasil ditambahkan!\n", pengguna.username.data);
+        printf("Dokter \033[36m%s\033[37m berhasil ditambahkan!\n", pengguna.username.data);
     }
 
 }
@@ -110,7 +116,7 @@ void registrasi(ListUser* DataUser, boolean pasien){
 void logout (int* state, int* idPengakses)
 {
     if (*state == 0){
-        printf("Logout gagal!\n");
+        printf("\033[31mLogout gagal!\033[37m\n");
         printf("Anda belum login, silahkan login terlebih dahulu sebelum melakukan logout\n");
     } else {
         printf("Sampai jumpa!\n");
@@ -123,9 +129,9 @@ void lupa_password(ListUser* DataUser)
 {
     // Cek username ada atau ga
     String usrname;
-    printf("Username: ");
+    printf("Username: \033[5;33m");
     getString(&usrname);
-
+    printf("\033[0m");
     // Cari dulu ada atau engga
     int idx = userExists(DataUser, usrname);
 
@@ -143,7 +149,7 @@ void lupa_password(ListUser* DataUser)
     scanf("%511s", kodeInput);
     printf("\n");
     if (strcmp(kodeUnik.data, kodeInput) != 0){
-        printf("Kode Unik Salah!\n");
+        printf("\033[31mKode Unik Salah!\033[37m\n");
         freeString(&kodeUnik);
         freeString(&usrname);
         return;
@@ -151,12 +157,12 @@ void lupa_password(ListUser* DataUser)
 
     // Minta input password
     String pword;
-    printf("Password baru: ");
+    printf("Password baru: \033[5;33m");
     getString(&pword);
-    printf("\n");
+    printf("\033[0m\n");
 
     if (!(validatePasswordSyntax(pword))){
-        printf("Penggantian password gagal! Syntax password tidak valid.\n");
+        printf("\033[31mPenggantian password gagal!\033[37m Syntax password tidak valid.\n");
         freeString(&kodeUnik);
         freeString(&usrname);
         freeString(&pword);
@@ -165,7 +171,7 @@ void lupa_password(ListUser* DataUser)
 
     // ganti password di database
     setString(&DataUser->buffer[idx].password, pword.data);
-    printf("Password berhasil diganti: \n");
+    printf("\033[32mPassword berhasil diganti: \n");
 
     // dealokasi string yang sudah tidak dipakai
     freeString(&kodeUnik);

@@ -126,7 +126,7 @@ Paracetamol -> Oralit -> Aspirin -> Paracetamol
 }
 
 int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik){
-    for (int i = 0; i < dataPengobatan.jumlahPemilikObat; i++){
+    for (int i = 0; i <= dataPengobatan.jumlahPemilikObat; i++){
         if (idPemilik == dataPengobatan.buffer[i].idPemilik){
             return i;
         }
