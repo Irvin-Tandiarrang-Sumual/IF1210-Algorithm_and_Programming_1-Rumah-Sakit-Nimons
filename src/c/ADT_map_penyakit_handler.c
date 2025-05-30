@@ -99,7 +99,7 @@ void expandHashMapPenyakitObat(HashMapPenyakitObat* map){
     free(oldBuffer);
 }
 
-boolean addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order){
+void addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order){
     ListDinamik* obatList = getHashMapPenyakitObat(map, penyakitID);
 
     if (obatList == NULL){
@@ -111,8 +111,6 @@ boolean addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, 
     } else {
         setElmtListDinamik(obatList, order - 1, obatID);
     }
-
-    return TRUE;
 }
 
 void printHashMapPenyakitObat(HashMapPenyakitObat* maps) {

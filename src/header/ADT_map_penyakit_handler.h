@@ -52,7 +52,7 @@ void freeHashMapPenyakitObat(HashMapPenyakitObat* map);
 void expandHashMapPenyakitObat(HashMapPenyakitObat* map);
 /* Memperbesar kapasitas hash map penyakit-obat dan melakukan rehash seluruh elemen */
 
-boolean addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order);
+void addObatToPenyakitDenganUrutan(HashMapPenyakitObat* map, int penyakitID, int obatID, int order);
 /* Menambahkan obat dengan ID dan urutan tertentu ke penyakit dalam hash map
    Mengembalikan true jika berhasil, false jika gagal */
 
