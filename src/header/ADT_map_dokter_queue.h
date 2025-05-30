@@ -49,4 +49,6 @@ void createHashMapDokterKeQueue(HashMapDokterQueue* map, int kapasitas);
 void freeHashMapDokterKeQueue(HashMapDokterQueue* map);
 /* Membebaskan semua memori yang digunakan oleh hash map dokter-ke-antrean */
 
+boolean isDokterInHashMap(HashMapDokterQueue* map, int idDokter);
+/* mengecek apakah dokter dengan id tertentu sudah ada di hashmap atau belum*/
 #endif

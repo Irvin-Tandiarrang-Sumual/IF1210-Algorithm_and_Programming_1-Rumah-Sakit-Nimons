@@ -4,6 +4,11 @@
 void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, 
     HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan){
     /* Diasumsikan yg masuk ni udh pasti cm dokter aja*/
+    // cek si dokter udh ada punya ruangan atau blm
+    if (!isDokterInHashMap(mapDokQue, idDokter)){
+        printf("Dokter belum memiliki ruangan, silahkan assign dokter terlebih dahulu\n");
+        return;
+    }
 
     // Ambil queue yg dimiliki dokter terkait
     queuePasien* antrean = getHashMapDokterKeQueue(mapDokQue, idDokter);
@@ -44,6 +49,12 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit,
 
 
 void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitObat, ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit){
+    // cek dokternya udh ada atau blm di hash
+    if (!isDokterInHashMap(map, idDokter)){
+        printf("Dokter belum memiliki ruangan, silahkan assign dokter terlebih dahulu\n");
+        return;
+    }    
+    
     // ambil ruangan dokter terkait dulu
     queuePasien *antrean = getHashMapDokterKeQueue(map, idDokter);
 

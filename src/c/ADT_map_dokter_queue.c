@@ -78,3 +78,22 @@ void freeHashMapDokterKeQueue(HashMapDokterQueue* map){
     map->capacity = 0;
     map->nEff = 0;
 }
+
+boolean isDokterInHashMap(HashMapDokterQueue* map, int idDokter) {
+    int kapasitas = map->capacity;
+    int indeksHash = idDokter % kapasitas;
+
+    for (int i = 0; i < kapasitas; i++) {
+        int idx = (indeksHash + i) % kapasitas;
+
+        if (!map->buffer[idx].isOccupied) {
+            return FALSE;
+        }
+
+        if (map->buffer[idx].idDokter == idDokter) {
+            return TRUE; // ketemu dokternya
+        }
+    }
+
+    return FALSE;
+}
