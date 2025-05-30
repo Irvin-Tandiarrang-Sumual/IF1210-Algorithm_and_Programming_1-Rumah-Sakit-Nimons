@@ -43,7 +43,8 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit,
             
         // yang terdiagnosa dimasukkan ke list sj
         insertNewPemilikObat(dataPengobatan, currentID);
-        dataPengobatan->buffer[dataPengobatan->jumlahPemilikObat - 1].idPenyakit = dataPenyakit.buffer[indeksPenyakit].id;
+        int indeksDataPengobatan = cariIndeksPemilikPengobatan(*dataPengobatan, currentID);
+        dataPengobatan->buffer[indeksDataPengobatan].idPenyakit = dataPenyakit.buffer[indeksPenyakit].id;
     }
 }
 
@@ -73,7 +74,6 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
         printf("Pasien belum didiagnosis, silahkan diagnosis terlebih dahulu!\n");
         return;
     }
-
     // ni sisa kasih obat aja
     int indeksDataPengobatan = cariIndeksPemilikPengobatan(*dataPengobatan, currentID);
     ListDinamik* obatSuatuPenyakit = getHashMapPenyakitObat(&mapPenyakitObat, dataPengobatan->buffer[indeksDataPengobatan].idPenyakit);
@@ -84,7 +84,6 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
         return;
     }
     
-
     if (obatSuatuPenyakit == NULL){
         printf("Tidak ditemukan obat untuk penyakit tersebut.\n");
         return;
