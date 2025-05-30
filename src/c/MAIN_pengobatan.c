@@ -74,8 +74,12 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
         printf("Pasien belum didiagnosis, silahkan diagnosis terlebih dahulu!\n");
         return;
     }
+
     // ni sisa kasih obat aja
     int indeksDataPengobatan = cariIndeksPemilikPengobatan(*dataPengobatan, currentID);
+    // for(int i = 0; i < 1000; i++){
+    //     printf("Result: %i\n", dataPengobatan->buffer[i].)
+    // }
     ListDinamik* obatSuatuPenyakit = getHashMapPenyakitObat(&mapPenyakitObat, dataPengobatan->buffer[indeksDataPengobatan].idPenyakit);
 
     if (!stackPerutIsEmpty(dataPengobatan->buffer[indeksDataPengobatan].obatDiminum))
@@ -84,6 +88,7 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
         return;
     }
     
+
     if (obatSuatuPenyakit == NULL){
         printf("Tidak ditemukan obat untuk penyakit tersebut.\n");
         return;
