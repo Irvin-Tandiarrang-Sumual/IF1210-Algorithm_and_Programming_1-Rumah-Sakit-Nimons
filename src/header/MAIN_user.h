@@ -36,5 +36,5 @@ void lihat_user_berdasarkan_role(ListUser DataUser, char* role);
 /* Fungsi untuk melihat data user berdasarkan role tertentu maupun general*/
 
 void cari_user(ListUser DataUser, char* role);
-
+/* Fungsi untuk mencari data user berdasarkan role tertentu maupun general*/
 #endif

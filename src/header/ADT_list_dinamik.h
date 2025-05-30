@@ -34,27 +34,39 @@
 
 
 void createListDinamik(ListDinamik* l, int capacity);
+/* Membuat list dinamis baru dengan kapasitas awal sebesar capacity */
 
 void dealokasiListDinamik(ListDinamik* l);
+/* Menghapus list dinamis dan membebaskan memori yang digunakan */
 
 boolean isEmptyListDinamik(ListDinamik l);
+/* Mengecek apakah list dinamis kosong */
 
 boolean isFullListDinamik(ListDinamik l);
+/* Mengecek apakah list dinamis sudah penuh */
 
 void insertListDinamik(ListDinamik* l, int val);
+/* Menambahkan elemen val ke akhir list dinamis */
 
 void deleteValListDinamik(ListDinamik* l, int val);
+/* Menghapus elemen pertama yang bernilai val dari list dinamis (jika ada) */
 
 int getElmtListDinamik(ListDinamik l, int idx);
+/* Mengambil elemen list pada indeks idx */
 
 void setElmtListDinamik(ListDinamik* l, int idx, int val);
+/* Mengubah elemen list pada indeks idx menjadi val */
 
 int lengthListDinamik(ListDinamik l);
+/* Mengembalikan jumlah elemen dalam list dinamis */
 
 boolean expandListDinamik(ListDinamik* l);
+/* Menduplikasi kapasitas list dinamis jika penuh, mengembalikan true jika berhasil */
 
 int deleteElmtListDinamik(ListDinamik* l, int idx);
+/* Menghapus elemen pada indeks idx dan mengembalikannya */
 
 void copyListDinamik(ListDinamik lIn, ListDinamik* lOut);
+/* Menyalin isi list dinamis lIn ke lOut */
 
 #endif 

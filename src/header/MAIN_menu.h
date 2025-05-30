@@ -33,6 +33,9 @@
 #include "UTIL_validator.h"
 
 void menu_help(int status, char* name);
+/* Fungsi untuk Menampilkan bantuan sesuai status user (0 = belum login, 1 = manager, 2 = dokter, 3 = pasien) dan nama user */
 
 void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Denah *rumahSakit, HashMapDokterQueue* hashMapDokQue, ListObat* DataObat, ListPengobatan* pengobatan, HashMapPenyakitObat* mapPO);
+/* Menu utama program yang menerima input user, memproses perintah sesuai status login, dan mengakses fitur-fitur sesuai peran */
+
 #endif

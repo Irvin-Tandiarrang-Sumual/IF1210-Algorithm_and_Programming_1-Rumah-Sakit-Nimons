@@ -33,13 +33,20 @@
 #include "UTIL_validator.h"
 
 int hashDokterKeQueue(int kapasitas, int idDokter);
+/* Fungsi hash untuk menentukan indeks penyimpanan berdasarkan idDokter dan kapasitas hash map */
 
 boolean insertHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter, queuePasien antrean);
+/* Menambahkan antrean pasien ke dalam hash map berdasarkan idDokter 
+   Mengembalikan true jika berhasil, false jika terjadi tabrakan tanpa penanganan */
 
 queuePasien* getHashMapDokterKeQueue(HashMapDokterQueue* map, int idDokter);
+/* Mengambil pointer ke antrean pasien berdasarkan idDokter dari hash map
+   Mengembalikan NULL jika tidak ditemukan */
 
 void createHashMapDokterKeQueue(HashMapDokterQueue* map, int kapasitas);
+/* Menginisialisasi hash map dengan kapasitas tertentu dan mengatur seluruh elemen menjadi kosong */
 
 void freeHashMapDokterKeQueue(HashMapDokterQueue* map);
+/* Membebaskan semua memori yang digunakan oleh hash map dokter-ke-antrean */
 
 #endif

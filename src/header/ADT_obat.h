@@ -33,17 +33,23 @@
 #include "UTIL_validator.h"
 
 void mergeObatByID(ListObat* dataObat, int left, int mid, int right);
+/* Melakukan merge dua subarray berdasarkan ID obat secara menaik */
 
 void mergeSortObatByID(ListObat* dataObat, int left, int right);
+/* Mengurutkan list obat berdasarkan ID obat menggunakan algoritma merge sort */
 
 int binarySearchObatByID(ListObat* dataObat, int left, int right, int target);
+/* Mencari indeks obat dengan ID tertentu menggunakan binary search
+   Mengembalikan indeks jika ditemukan, -1 jika tidak */
 
 boolean expandObatBuffer(ListObat* dataObat);
-/* Expand listobat jika sudah penuh, mengembalikan true jika berhasil
-dan false jika gagal*/
+/* Menambahkan kapasitas penyimpanan list obat jika penuh
+   Mengembalikan true jika berhasil, false jika gagal */
 
 void freeListObat(ListObat* DataObat);
+/* Membebaskan seluruh memori yang digunakan oleh list obat */
 
 void createObat(obat* o);
+/* Menginisialisasi data awal dari sebuah entitas obat */
 
 #endif

@@ -9,11 +9,6 @@ void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat
         return;
     }
 
-    // printf("Banyak obat: %i\n", dataPengobatan->buffer[indeksPemilik].inventory.nEff);
-    // for (int i = 0; i < dataPengobatan->buffer[indeksPemilik].inventory.capacity; i++){
-    //     printf("ID: %i\n", dataPengobatan->buffer[indeksPemilik].inventory.buffer[i]);
-    // }
-
     // cek inventory
     if (dataPengobatan->buffer[indeksPemilik].inventory.nEff == 0){
         printf("Tidak terdapat obat di inventory\n");

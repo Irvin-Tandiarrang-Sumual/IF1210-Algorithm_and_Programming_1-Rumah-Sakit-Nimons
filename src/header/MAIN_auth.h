@@ -33,10 +33,16 @@
 #include "UTIL_validator.h"
 
 void login(ListUser* DataUser, int* state, int* idPengakses);
+/* Fungsi Untuk Melakukan proses login user dengan input username dan password.
+   Mengubah state dan idPengakses jika login berhasil */
 
 void registrasi(ListUser* DataUser, boolean pasien);
+/* Fungsi Untuk Melakukan registrasi user baru (pasien atau dokter) dengan validasi syntax username dan password */
 
-void logout (int* state, int* idPengakses);
+void logout(int* state, int* idPengakses);
+/* Fungsi Untuk Melakukan proses logout user jika sebelumnya sudah login */
 
 void lupa_password(ListUser* DataUser);
+/* Fungsi Untuk Mengganti password user dengan verifikasi kode unik berbasis username dan validasi password baru */
+
 #endif

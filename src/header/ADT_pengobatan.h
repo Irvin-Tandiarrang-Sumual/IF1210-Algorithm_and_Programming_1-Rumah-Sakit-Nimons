@@ -33,21 +33,31 @@
 #include "UTIL_validator.h"
 
 void createListPengobatan(ListPengobatan* list, int capacity);
+/* Menginisialisasi list pengobatan dengan kapasitas tertentu */
 
 boolean expandPengobatanBuffer(ListPengobatan* dataPengobatan);
+/* Menambahkan kapasitas penyimpanan pada list pengobatan jika penuh
+   Mengembalikan true jika berhasil, false jika gagal */
 
 void insertNewPemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
+/* Menambahkan pemilik obat baru ke dalam list pengobatan */
 
 boolean validateUrutanMinumObat(pengobatan milikPasien, HashMapPenyakitObat* mapPO, ListObat dataObat);
+/* Memvalidasi urutan minum obat pasien berdasarkan penyakit dan urutan obat yang benar */
 
 int cariIndeksPemilikPengobatan(ListPengobatan dataPengobatan, int idPemilik);
+/* Mengembalikan indeks pemilik pengobatan dalam list berdasarkan ID pemilik */
 
 void tampilkanDaftarObat(ListPengobatan *dataPengobatan, int indeksPemilik, ListObat *dataObat);
+/* Menampilkan daftar obat milik pasien berdasarkan indeks pemilik */
 
 void freeListPengobatan(ListPengobatan* dataPengobatan);
+/* Membebaskan seluruh memori yang digunakan oleh list pengobatan */
 
 void deletePemilikObat(ListPengobatan* dataPengobatan, int idPemilik);
+/* Menghapus data pemilik obat dari list pengobatan berdasarkan ID */
 
 void fillIDPenyakit(ListPenyakit dataPenyakit, ListUser dataUser, ListPengobatan* dataPengobatan);
-/* Mengisi ID penyakit di datapengobatan untuk user yg udh di data pengobatan pertama kali setelah load file*/
+/* Mengisi ID penyakit ke data pengobatan untuk user yang sudah masuk setelah load file */
+
 #endif

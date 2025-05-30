@@ -33,10 +33,15 @@
 #include "UTIL_validator.h"
 
 int** alokasiMatrixIdDokter(int row, int col);
+/* Mengalokasikan matriks 2D integer berukuran row x col untuk menyimpan ID dokter */
 
 void freeMatrixIdDokter(int** rumahSakit, int row);
+/* Membebaskan memori matriks ID dokter yang telah dialokasikan */
 
-void findRuanganDokter(int idDokter, Denah rumahSakit,int* row, int* col);
+void findRuanganDokter(int idDokter, Denah rumahSakit, int* row, int* col);
+/* Mencari posisi (row, col) ruangan dokter berdasarkan ID dokter dalam denah rumah sakit */
 
 void freeQueueDiRuangan(Denah rumahSakit, HashMapDokterQueue* maps);
+/* Membebaskan antrean yang berada di seluruh ruangan rumah sakit */
+
 #endif

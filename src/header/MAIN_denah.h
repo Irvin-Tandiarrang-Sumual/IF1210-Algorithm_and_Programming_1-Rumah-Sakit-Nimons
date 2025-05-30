@@ -39,5 +39,6 @@ void tampilkanRuangan(Denah* denah, ListUser* dataUser, char* ruanganInput, Hash
 /* Fungsi untuk menampilkan isi ruangan yang dipilih ke layar*/
 
 void assignDokter(Denah* rumahSakit, ListUser* DataUser, HashMapDokterQueue* mapDokQue);
+/* Fungsi untuk Menugaskan dokter ke ruangan tertentu setelah validasi ketersediaan dan status dokter */
 
 #endif

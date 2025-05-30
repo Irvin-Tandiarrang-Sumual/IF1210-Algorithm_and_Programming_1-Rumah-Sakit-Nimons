@@ -125,28 +125,6 @@ boolean loadDataUser(const char* filename, ListUser* dataUser)
         }
         dataUser->nEff++;
     }
-    //  printf("id,username,password,role,riwayat_penyakit,suhu_tubuh,tekanan_darah_sistolik,tekanan_darah_diastolik,detak_jantung,saturasi_oksigen,kadar_gula_darah,berat_badan,tinggi_badan,kadar_kolesterol,trombosit\n");
-
-    // // Print setiap data pasien
-    // for (int i = 0; i < dataUser->nEff; i++) {
-    //         user u = dataUser->buffer[i];
-    //         printf("%d,%s,%s,%s,%s,%.1f,%d,%d,%d,%.1f,%d,%.1f,%d,%d,%d\n",
-    //             u.id,
-    //             u.username.data,
-    //             u.password.data,
-    //             u.role.data,
-    //             u.riwayat_penyakit.data,
-    //             u.suhu_tubuh,
-    //             u.tekanan_darah_sistolik,
-    //             u.tekanan_darah_diastolik,
-    //             u.detak_jantung,
-    //             u.saturasi_oksigen,
-    //             u.kadar_gula_darah,
-    //             u.berat_badan,
-    //             u.tinggi_badan,
-    //             u.kadar_kolesterol,
-    //             u.trombosit);
-    // }
     fclose(file);
     return TRUE;
 }
@@ -211,52 +189,13 @@ boolean loadPenyakit(const char* filename, ListPenyakit* dataPenyakit) {
         }
         dataPenyakit->nEff++;
     }
-    printf("=== Daftar Penyakit ===\n");
-    printf("Capacity: %d, nEff: %d\n", dataPenyakit->capacity, dataPenyakit->nEff);
-    
-    for (int i = 0; i < dataPenyakit->nEff; i++) {
-        printf("\nPenyakit #%d\n", i + 1);
-        printf("ID: %d\n", dataPenyakit->buffer[i].id);
-        printf("Nama: %s\n", dataPenyakit->buffer[i].nama_penyakit.data);
-        printf("Suhu Tubuh: %.2f - %.2f\n", 
-               dataPenyakit->buffer[i].suhu_tubuh_min, 
-               dataPenyakit->buffer[i].suhu_tubuh_max);
-        printf("Tekanan Darah: %d/%d - %d/%d\n",
-               dataPenyakit->buffer[i].tekanan_darah_sistolik_min,
-               dataPenyakit->buffer[i].tekanan_darah_diastolik_min,
-               dataPenyakit->buffer[i].tekanan_darah_sistolik_max,
-               dataPenyakit->buffer[i].tekanan_darah_diastolik_max);
-        printf("Detak Jantung: %d - %d\n",
-               dataPenyakit->buffer[i].detak_jantung_min,
-               dataPenyakit->buffer[i].detak_jantung_max);
-        printf("Saturasi Oksigen: %.2f - %.2f\n",
-               dataPenyakit->buffer[i].saturasi_oksigen_min,
-               dataPenyakit->buffer[i].saturasi_oksigen_max);
-        printf("Kadar Gula Darah: %d - %d\n",
-               dataPenyakit->buffer[i].kadar_gula_darah_min,
-               dataPenyakit->buffer[i].kadar_gula_darah_max);
-        printf("Berat Badan: %.2f - %.2f\n",
-               dataPenyakit->buffer[i].berat_badan_min,
-               dataPenyakit->buffer[i].berat_badan_max);
-        printf("Tinggi Badan: %d - %d\n",
-               dataPenyakit->buffer[i].tinggi_badan_min,
-               dataPenyakit->buffer[i].tinggi_badan_max);
-        printf("Kadar Kolesterol: %d - %d\n",
-               dataPenyakit->buffer[i].kadar_kolesterol_min,
-               dataPenyakit->buffer[i].kadar_kolesterol_max);
-        printf("Trombosit: %d - %d\n",
-               dataPenyakit->buffer[i].trombosit_min,
-               dataPenyakit->buffer[i].trombosit_max);
-    }
-    printf("========================\n");
     fclose(file);
     return TRUE;
 }
 
 boolean loadObat(const char* filename, ListObat* dataObat){
-    // printf("TEST\n");
     // False -> gagal untuk load file | True -> berhasil untuk load file
-    // Defaul 50 obat
+    // Default 50 obat
     dataObat -> capacity = 1;
     dataObat-> buffer = malloc(dataObat->capacity * sizeof(obat));
     dataObat -> nEff = 0;
@@ -288,9 +227,7 @@ boolean loadObat(const char* filename, ListObat* dataObat){
             stripNewLine(token);
             switch (spek) {
                 case 0: dataObat->buffer[dataObat -> nEff].obat_id = atoi(token); break;
-                    // printf("ID: %d\n", dataObat->buffer[dataObat -> nEff].obat_id); break;
                 case 1: setString(&dataObat->buffer[dataObat -> nEff].nama_obat, token); break;
-                    // printf("Nama: %s\n", dataObat->buffer[dataObat -> nEff].nama_obat.data); break;
                 default: break;
             }
             spek++;
@@ -339,7 +276,6 @@ boolean loadObatPenyakit(const char* filename, HashMapPenyakitObat* maps){
         addObatToPenyakitDenganUrutan(maps, tempPenyakitID, tempObatID, urutanMinum);
     }
     fclose(file);
-    // printHashMapPenyakitObat(maps);
     return TRUE;
 }
 
@@ -391,7 +327,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
     rumahSakit->baris = atoi(token); // baris
     token = strTokenize(NULL, " \n");
     rumahSakit->kolom = atoi(token); // kolom
-    // printf("Panjang: %i\nLebar: %i\n", rumahSakit->kolom, rumahSakit->baris);
 
     // Take second line
     fgets(size, sizeof(size), file); 
@@ -404,7 +339,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
         return FALSE;
     }
     rumahSakit->kapasitasLuar = atoi(token);
-    // printf("Max Pasien: %i\n", rumahSakit->kapasitas);
 
     // Create map based on kapasitas
     createHashMapDokterKeQueue(map, rumahSakit->baris * rumahSakit->kolom);
@@ -430,7 +364,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
             int spek = 0;
             queuePasien antrean;
             while(token != NULL){
-                // printf("%s ", token);
                 int value = atoi(token);
                 if(spek == 0){ // ID dokter
                     if (value == 0){
@@ -443,7 +376,6 @@ boolean loadFileConfig(const char* filename, Denah* rumahSakit, ListPengobatan* 
                     }
                 } else if (spek >= 1 && spek <= (rumahSakit->kapasitasDalam + rumahSakit->kapasitasLuar)){ 
                     if (value != 0 && rumahSakit->dokterID[i][j] != UNEXISTS){ // Nambah kalo ga 0 aja, 0 artinya ga ada pasien
-                        // printf("value: %i\n", value);
                         enqueue(&antrean, value);
                     }
                 }  else {

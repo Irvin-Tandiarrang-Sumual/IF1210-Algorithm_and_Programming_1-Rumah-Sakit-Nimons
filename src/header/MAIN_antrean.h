@@ -33,8 +33,12 @@
 #include "UTIL_validator.h"
 
 void lihat_antrean(Denah rumahSakit, ListUser dataUser, HashMapDokterQueue map);
+/* Fungsi Untuk Menampilkan denah rumah sakit beserta daftar ruangan yang memiliki dokter dan antreannya */
 
 void daftar_check_up(int idPasien, ListUser* dataUser, Denah rumahSakit, HashMapDokterQueue* mapDokQue);
+/* Fungsi Untuk Melakukan pendaftaran pasien ke antrean check-up dokter yang tersedia */
 
 void antrean_saya(int idPasien, Denah rumahSakit, HashMapDokterQueue map, ListUser dataUser);
+/* Fungsi Untuk Menampilkan status antrean check-up pasien berdasarkan id pasien */
+
 #endif
