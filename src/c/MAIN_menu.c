@@ -180,6 +180,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
             else {
                 tampilkanRuangan(rumahSakit, DataUser, command2.data, *hashMapDokQue, FALSE);
             }
+            setString(&command2, NULL);
         }
         else if (compareInSensitive(command, commandRegister) == 0 || compareInSensitive(command, commandTambahDokter) == 0) {
             if (status == 0 && compareInSensitive(command, commandRegister) == 0) {
