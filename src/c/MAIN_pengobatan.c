@@ -18,7 +18,7 @@ void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit,
     int indeksPasien = binarySearchID(dataUser->buffer, 0, dataUser->nEff - 1, currentID);
 
     // kalo udh di dalam dataPengobatan artinya udh pernah diperiksa
-    for (int i = 0; i < dataPengobatan->jumlahPemilikObat; i++){
+    for (int i = 0; i < dataPengobatan->kapasitas; i++){
         if (dataPengobatan->buffer[i].idPemilik == currentID){
             printf("%s sudah pernah didiagnosis\n", dataUser->buffer[indeksPasien].username.data);
             return;
@@ -69,7 +69,7 @@ void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitOb
 
     if (!stackPerutIsEmpty(dataPengobatan->buffer[indeksDataPengobatan].obatDiminum))
     {
-        printf("Pasien telah didiagnosis tolong cek pasien sudah meminum obat dengan benar!\n");
+        printf("Pasien telah diobati tolong cek pasien sudah meminum obat dengan benar!\n");
         return;
     }
     
