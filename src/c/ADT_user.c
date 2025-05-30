@@ -109,7 +109,6 @@ void inputDataMedis(user* pengguna) {
 
     pengguna->detak_jantung = inputIntPositif("Detak Jantung (bpm): ", 40, 240, "bpm");
     pengguna->saturasi_oksigen = inputFloatPositif("Saturasi Oksigen (\45): ", 10,100, "\45");
-    pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 50, 500, "mg/dL");
     pengguna->kadar_gula_darah = inputIntPositif("Kadar Gula Darah (mg/dL): ", 10, 700, "mg/dL");
     pengguna->berat_badan = inputFloatPositif("Berat Badan (kg): ", 10,10000,"kg");
     pengguna->tinggi_badan = inputIntPositif("Tinggi Badan (cm): ", 10, 500,"cm");
