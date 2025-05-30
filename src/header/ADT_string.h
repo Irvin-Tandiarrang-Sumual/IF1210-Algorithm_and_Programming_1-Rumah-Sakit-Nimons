@@ -48,6 +48,7 @@ void setString(String* str, const char* token);
 /* Fungsi untuk membuat suatu String sesuai dengan token */
 
 void stripNewLine(char* s);
+/* Menghapus karakter newline ('\n') dari string */
 
 char* strTokenize(char* str, const char* pemisah);
 /* strtok buatan sendiri */
@@ -60,4 +61,5 @@ String nomorKeKodeRuangan(Denah* rumahSakit, int nomor);
 
 int compareInSensitive(String a, String b);
 /* Fungsi untuk melakukan perbandingan String yang case-insensitive*/
+
 #endif

@@ -33,4 +33,6 @@
 #include "UTIL_validator.h"
 
 void exitProgram(const char* fileUser, ListUser* DataUser, const char* fileConfig, Denah rumahSakit, HashMapDokterQueue mapDokQue, ListPengobatan dataPengobatan);
+/* Fungsi untuk Menanyakan apakah ingin menyimpan data sebelum keluar, lalu melakukan proses penyimpanan dan keluar program */
+
 #endif

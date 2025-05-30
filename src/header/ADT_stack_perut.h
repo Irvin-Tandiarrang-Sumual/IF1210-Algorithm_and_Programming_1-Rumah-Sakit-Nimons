@@ -33,25 +33,32 @@
 #include "UTIL_validator.h"
 
 void createStackPerut(stackPerut* s, int kapasitasAwal);
-// Inisialisasi stack perut
+/* Inisialisasi stack perut dengan kapasitas awal tertentu */
 
 void pushObat(stackPerut* s, int idObat);
-// Push obat ke perut
+/* Menambahkan ID obat ke dalam stack perut */
 
 int popObat(stackPerut* s);
-// Pop obat dari perut, return -1 jika kosong
+/* Mengeluarkan ID obat dari stack perut
+   Mengembalikan -1 jika stack kosong */
 
 boolean stackPerutIsFull(stackPerut s);
+/* Mengecek apakah stack perut sudah penuh */
 
 boolean stackPerutIsEmpty(stackPerut s);
+/* Mengecek apakah stack perut kosong */
 
-void printStackPerut(stackPerut* s) ;
-// Lihat isi stack perut
+void printStackPerut(stackPerut* s);
+/* Menampilkan isi stack perut ke layar */
 
-void freeStackPerut(stackPerut* s) ;
-// Dealokasi stack perut
+void freeStackPerut(stackPerut* s);
+/* Dealokasi stack perut untuk mencegah memory leak */
 
 boolean expandStackPerut(stackPerut* s);
+/* Menambahkan kapasitas stack perut jika penuh
+   Mengembalikan true jika berhasil, false jika gagal */
 
 int stackPerutLength(stackPerut s);
+/* Mengembalikan jumlah elemen yang ada dalam stack perut */
+
 #endif

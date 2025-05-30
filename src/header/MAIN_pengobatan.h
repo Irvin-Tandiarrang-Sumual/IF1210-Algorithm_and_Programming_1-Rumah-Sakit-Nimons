@@ -34,12 +34,14 @@
 
 void diagnosis(int idDokter, ListUser* dataUser, ListPenyakit dataPenyakit, 
     HashMapDokterQueue* mapDokQue, ListPengobatan* dataPengobatan);
-
+/* Fungsi untuk mendiagnosis pasien di antrean dokter dan memperbarui data pengobatan */
 
 void ngobatin(int idDokter, ListUser dataUser, HashMapPenyakitObat mapPenyakitObat, 
     ListObat dataObat, ListPengobatan* dataPengobatan, HashMapDokterQueue* map, ListPenyakit dataPenyakit);
+/* Fungsi untuk memberikan obat kepada pasien sesuai diagnosis di antrean dokter */
 
 void aku_boleh_pulang_ga_dok(Denah rumahSakit,ListUser* dataUser, int idPasien, ListPengobatan* dataPengobatan, 
     HashMapDokterQueue* mapDokQue, HashMapPenyakitObat* mapPO, ListObat dataObat);
+/* Fungsi untuk memeriksa apakah pasien boleh pulang dan mengupdate status serta antrean */
 
 #endif

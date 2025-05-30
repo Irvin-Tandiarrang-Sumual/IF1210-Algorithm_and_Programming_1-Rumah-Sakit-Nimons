@@ -33,34 +33,37 @@
 #include "UTIL_validator.h"
 
 void createUser(user* u);
-/* membuat suatu user baru, di mana semua spesifikasinya dibuat default */
+/* Membuat entitas user baru dengan atribut default */
 
 boolean expandUserBuffer(ListUser* dataUser);
-/* Fungsi untuk melakukan pemindahan ListUser ke suatu List 
-yang berukuran lebih besar TRUE -> Sukses, FALSE -> Gagal */
+/* Menambahkan kapasitas list user jika sudah penuh
+   Mengembalikan true jika berhasil, false jika gagal */
 
 void setUserSehat(user* u);
+/* Menyetel kondisi user menjadi sehat */
 
 int nextIDGenerator(ListUser* DataUser);
-/* Mengembalikan id max + 1*/
+/* Mengembalikan ID berikutnya berdasarkan ID maksimum yang sudah ada */
 
 int cekRole(ListUser* DataUser, int indeks);
-/* Mengembalikan role dalam bentuk angka,
-0(bukan siapa-siapa), 1(manager), 2(dokter), 3(pasien)*/
+/* Mengembalikan role user berdasarkan indeks
+   0 = bukan siapa-siapa, 1 = manager, 2 = dokter, 3 = pasien */
 
 void freeListUser(ListUser* DataUser);
-/* Membebaskan list user secara keseluruhan agar tidak memmory leak*/
+/* Membebaskan seluruh memori yang digunakan oleh list user */
 
 void inputDataMedis(user* pengguna);
+/* Meminta input data medis untuk user tertentu */
 
 int userExists(ListUser* DataUser, String username);
-/* cek apakah user dengan username tertentu sudah ada atau belum, kalau
-sudah akan return index, kalau tidak akan return -1*/
+/* Mengecek apakah username sudah ada di list user
+   Mengembalikan indeks jika ada, -1 jika tidak */
 
 int riwayatPenyakitExists(ListUser* DataUser, String penyakit);
-/* cek apakah user dengan penyakit tertentu ada atau tidak, kalau ada akan return index,
-kalau tidak akan return -1*/
+/* Mengecek apakah penyakit tertentu pernah diderita user manapun
+   Mengembalikan indeks user jika ditemukan, -1 jika tidak */
 
 int cariPenyakitDiDerita(user pasien, ListPenyakit listPenyakit);
-/* mencari penyakit yang diderita user berdasarkan suhutubuh dll*/
+/* Menentukan penyakit yang diderita user berdasarkan suhu tubuh dan gejala lainnya */
+
 #endif

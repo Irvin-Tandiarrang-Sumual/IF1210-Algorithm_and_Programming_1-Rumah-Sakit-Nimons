@@ -33,7 +33,9 @@
 #include "UTIL_validator.h"
 
 void minum_obat(ListPengobatan* dataPengobatan, int idPasien, ListObat* dataObat);
+/* Fungsi untuk memilih dan meminum obat dari inventory pasien */
 
 void minum_penawar(ListPengobatan* dataPengobatan, int idPemilik, ListObat* dataObat);
+/* Fungsi untuk mengeluarkan obat yang sudah diminum (penawar) dan mengembalikannya ke inventory */
 
 #endif

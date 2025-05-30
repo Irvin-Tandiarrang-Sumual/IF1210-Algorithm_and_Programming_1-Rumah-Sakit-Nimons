@@ -37,11 +37,13 @@ boolean validateUsernameSyntax(String username);
 username valid terdiri hanya dari huruf kecil dan huruf besar */
 
 boolean validatePasswordSyntax(String password);
-/* Fungsi untuk memvalidasi syntax username
-username password terdiri hanya dari huruf kecil dan huruf besar */
+/* Fungsi untuk memvalidasi syntax password
+password valid terdiri hanya dari huruf kecil dan huruf besar */
 
 float inputFloatPositif(const char* perintah, float BatasInputMin, float BatasInputMax, char *satuan);
+/* Meminta input float positif dari pengguna dalam rentang tertentu */
 
 int inputIntPositif(const char* perintah, int BatasInputMin, int BatasInputMax, char *satuan);
+/* Meminta input integer positif dari pengguna dalam rentang tertentu */
 
 #endif

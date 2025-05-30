@@ -33,8 +33,10 @@
 #include "UTIL_validator.h"
 
 queueAddress newNodePasien(int id);
+/* membuat node baru untuk antrean pasien berdasarkan ID pasien */
 
 void createQueue(queuePasien *q);
+/* Membuat antrean kosong */
 
 void enqueue(queuePasien *q, int id);
 /*Melakukan enqueue*/
@@ -49,12 +51,18 @@ int queue_length(queuePasien q);
 /*Memberikan panjang queue*/
 
 boolean queue_isFull(queuePasien q);
+/* Mengecek apakah antrean penuh */
 
 void printQueue(queuePasien antrean, ListUser* dataUser, boolean printLuar);
+/* Menampilkan isi antrean ke layar */
 
 int urutanDiLuarRuangan(queuePasien antrean, int idUser);
+/* Mengembalikan urutan pasien dengan ID tertentu yang masih menunggu di luar ruangan */
 
 boolean isInQueue(queuePasien q, int id);
+/* Mengecek apakah pasien dengan ID tertentu ada dalam antrean */
 
 void destroyQueue(queuePasien* q);
+/* Mengosongkan antrean dan membebaskan semua memori yang digunakan */
+
 #endif 

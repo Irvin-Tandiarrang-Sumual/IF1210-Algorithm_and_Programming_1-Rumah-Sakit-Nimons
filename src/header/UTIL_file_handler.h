@@ -56,4 +56,5 @@ void saveFileUser(const char* filename, ListUser *DataUser);
 /* Melakukan penyimpanan data user terbaru ke csv file*/
 
 void saveFileConfig(const char* filename, Denah rumahSakit, HashMapDokterQueue mapDokQue, ListPengobatan dataPengobatan);
+/* Menyimpan data denah, antrean dokter, dan data pengobatan terbaru ke file konfigurasi dalam format CSV */
 #endif
