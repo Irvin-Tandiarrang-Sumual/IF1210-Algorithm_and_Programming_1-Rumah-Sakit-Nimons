@@ -116,7 +116,7 @@ void master_menu(int status, ListPenyakit* DataPenyakit, ListUser* DataUser, Den
     setString(&commandMinumPenawar, "minum_penawar");
     String commandMinumPenawarAlt;
     createString(&commandMinumPenawarAlt);
-    setString(&commandMinumPenawar, "penawar");
+    setString(&commandMinumPenawarAlt, "penawar");
 
     String DaftarCheckUp;
     createString(&DaftarCheckUp);
