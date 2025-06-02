@@ -37,7 +37,7 @@ void cari_user(ListUser DataUser, char* role){
         int id;
         printf("\n>>> Masukkan nomor ID %s: \033[5;33m", role);
         scanf("%i", &id);
-        printf("\033[5;33m");
+        printf("\033[0m");
         // Bisa langsung binarysearch karena DataUser input sudah terurut based on ID secara menaik
         int idx = binarySearchID(DataUser.buffer, 0, DataUser.nEff - 1, id); 
         if (idx != UNEXISTS && strcmp(DataUser.buffer[idx].role.data, "manager") != 0){ // Selain manager
